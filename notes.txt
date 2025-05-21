@@ -1,0 +1,51 @@
+Solved
+1. Logout cancel button
+2. My Field Search
+
+//MyField
+Search --
+Add Field --
+
+
+//Wallet
+Change Withdrawal Account
+Withdrawal Account Details
+
+
+
+
+
+Need to
+1. Delete Account
+4. Login
+5. 
+
+
+
+Features
+1. Login
+2. Signup
+3. Add Field and field Details
+4. Field Time Mannegment
+5. User and Role
+6. Add User
+7. Add Role
+8. Add Bank Details and Edit Bank Details
+9. Transaction Details Page (Booking, Event, Withdrawal)
+10. Create Event
+11. Event Details
+12. My Event
+13. Booking and Offline Booking Flow -------
+
+
+8-12-2024
+
+1. Offline Booking timeslot error ---
+2. Transcation Details Page -----
+3. Confirm Offline Booking Next Loading Error ---
+4. Create Event Field (Mobile) Handling ------
+
+
+
+Api Issue
+1. Booking Details (completed) status_message (bookingId:- 46)

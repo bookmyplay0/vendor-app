@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "291285145587",
+    "project_id": "bookmyplay-5097b",
+    "storage_bucket": "bookmyplay-5097b.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:291285145587:android:9cb3083917a5530e2ce486",
+        "android_client_info": {
+          "package_name": "com.ifstatic.futsal_arena"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "291285145587-2e3kaoo574slu6bpgtogkm2qdag12nfl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXs1I1C40t1sWdTokd_8OTUHHZg1kHlso"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "291285145587-2e3kaoo574slu6bpgtogkm2qdag12nfl.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "291285145587-o0jorcshak1266nt94q6dujcv5souja6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ifstatic.futsalArena.RunnerTests"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:291285145587:android:b9bc31accd866ad82ce486",
+        "android_client_info": {
+          "package_name": "com.ifstatic.futsal_arena_vendor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "291285145587-2e3kaoo574slu6bpgtogkm2qdag12nfl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXs1I1C40t1sWdTokd_8OTUHHZg1kHlso"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "291285145587-2e3kaoo574slu6bpgtogkm2qdag12nfl.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "291285145587-o0jorcshak1266nt94q6dujcv5souja6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ifstatic.futsalArena.RunnerTests"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
