@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/content_upload_model.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
+
+import '../utils/constants.dart';
+import 'content_upload_model.dart';
 
 class FieldModel {
   final String fieldName;

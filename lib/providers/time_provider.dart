@@ -193,6 +193,7 @@ class TimeProvider extends ChangeNotifier {
   DeleteDefaultTimeSlot? deleteDefaultTimeSlot;
   String defaultDeleteCode = "";
   Future<void> deleteDefaultTimeSlots(int fieldID,String id,BuildContext context) async {
+    print("Deleting timeslot");
     showDialog(
         context: context,
         builder: (context) => const LoadingDialog(Message: 'Deleting time slot...',)
@@ -203,7 +204,7 @@ class TimeProvider extends ChangeNotifier {
       int? staffId= await UserSimplePreference.getSelectedStaffId();
 
       var queryParams = {
-        'vendor_id': vendorId,
+        'vendor_id': vendorId.toString(),
         "field_id": fieldID.toString(),
         'staff_id': staffId.toString(),
         "id": id

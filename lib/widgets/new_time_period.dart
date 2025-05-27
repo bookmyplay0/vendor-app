@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/offline_booking_provider.dart';
-import 'package:futsal_arena_vendor/providers/time_period_provider.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../providers/time_period_provider.dart';
 import '../utils/constants.dart';
 
 class NewTimePeriod extends StatefulWidget {

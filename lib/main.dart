@@ -1,36 +1,38 @@
+import 'package:RegisterMyPlayOwner/providers/add_field_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/auth_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/chat_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/dashboard_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/event_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/field_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/generate_qr_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/gmap_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/my_fields_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/offline_booking_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/ongoing_match_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/roles_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/time_period_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/time_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/user_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/vendor_bookings_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/vendor_profile_provider.dart';
+import 'package:RegisterMyPlayOwner/providers/wallet_transaction_provider.dart';
+import 'package:RegisterMyPlayOwner/utils/shared_preferences.dart';
+import 'package:RegisterMyPlayOwner/view/myvendor/my_vendor_provider.dart';
+import 'package:RegisterMyPlayOwner/view/splash_screen.dart';
+import 'package:RegisterMyPlayOwner/view/staff/service/staff_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/api/firebase_api.dart';
-import 'package:futsal_arena_vendor/providers/add_field_provider.dart';
-import 'package:futsal_arena_vendor/providers/auth_provider.dart';
-import 'package:futsal_arena_vendor/providers/chat_provider.dart';
-import 'package:futsal_arena_vendor/providers/dashboard_provider.dart';
-import 'package:futsal_arena_vendor/providers/generate_qr_provider.dart';
-import 'package:futsal_arena_vendor/providers/gmap_provider.dart';
-import 'package:futsal_arena_vendor/providers/my_fields_provider.dart';
-import 'package:futsal_arena_vendor/providers/offline_booking_provider.dart';
-import 'package:futsal_arena_vendor/providers/roles_provider.dart';
-import 'package:futsal_arena_vendor/providers/time_period_provider.dart';
-import 'package:futsal_arena_vendor/providers/time_provider.dart';
-import 'package:futsal_arena_vendor/providers/user_provider.dart';
-import 'package:futsal_arena_vendor/providers/vendor_bookings_provider.dart';
-import 'package:futsal_arena_vendor/providers/vendor_profile_provider.dart';
-import 'package:futsal_arena_vendor/providers/wallet_transaction_provider.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/myvendor/my_vendor_provider.dart';
-import 'package:futsal_arena_vendor/view/splash_screen.dart';
-import 'package:futsal_arena_vendor/view/staff/service/staff_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:futsal_arena_vendor/providers/event_provider.dart';
-import 'package:futsal_arena_vendor/providers/field_provider.dart';
-import 'package:futsal_arena_vendor/providers/ongoing_match_provider.dart';
 import './providers/booking_provider.dart';
 import './utils/size_config.dart';
 import 'firebase_notification_service.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   await UserSimplePreference.init(); // Load prefs once
 
   // await FirebaseApi().initNotifications();

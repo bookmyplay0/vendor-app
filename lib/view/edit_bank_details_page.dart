@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/wallet_balance_model.dart';
 import '../providers/wallet_transaction_provider.dart';
+import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
+import '../utils/size_config.dart';
 
 class EditBankDetailsPage extends StatefulWidget {
   const EditBankDetailsPage({super.key});
@@ -33,9 +33,16 @@ class _EditBankDetailsPageState extends State<EditBankDetailsPage> {
   {
     super.initState();
     checkID();
-    aNumber.text=(Provider.of<WalletTransactionProvider>(context, listen: false).walletBalanceModel!.data as WalletData).account_number??"";
-    aName.text=(Provider.of<WalletTransactionProvider>(context, listen: false).walletBalanceModel!.data as WalletData).account_name??"";
-    ifscCode.text=(Provider.of<WalletTransactionProvider>(context, listen: false).walletBalanceModel!.data as WalletData).ifsc_code??"";
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      Provider.of<WalletTransactionProvider>(context, listen: false).checkID().then((value){
+        setState(() {
+          aNumber.text=(Provider.of<WalletTransactionProvider>(context, listen: false).walletBalanceModel!.data as WalletData).account_number??"";
+          aName.text=(Provider.of<WalletTransactionProvider>(context, listen: false).walletBalanceModel!.data as WalletData).account_name??"";
+          ifscCode.text=(Provider.of<WalletTransactionProvider>(context, listen: false).walletBalanceModel!.data as WalletData).ifsc_code??"";
+        });
+      });
+    });
   }
 
   @override

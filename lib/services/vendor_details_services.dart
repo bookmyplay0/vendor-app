@@ -1,15 +1,16 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/field_model.dart';
-import 'package:futsal_arena_vendor/models/time_model.dart';
-import 'package:futsal_arena_vendor/models/vendor_detail_model.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/field_details_page.dart';
 import 'package:http/http.dart' as http;
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/field_model.dart';
+import '../models/time_model.dart';
+import '../models/vendor_detail_model.dart';
+import '../utils/constants.dart';
+import '../utils/shared_preferences.dart';
+import '../view/field_details_page.dart';
 
 class VendorServices {
   Future<void> fetchVendorProfile(int id) async {

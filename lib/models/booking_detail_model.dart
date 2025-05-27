@@ -1,3 +1,6 @@
+
+import 'package:RegisterMyPlayOwner/models/refund_detail_model.dart';
+
 class BookingDetailsModel {
   final int id;
   final String bookingId;
@@ -36,6 +39,8 @@ class BookingDetailsModel {
   OfflineBookingDetailsModel? offlineBooking;
   final TransactionModel? transaction;
   final List<EarningSummaryModel> earningSummary;
+  RefundDetailModel? refund_detail;
+
 
   BookingDetailsModel({
     required this.id,
@@ -75,6 +80,7 @@ class BookingDetailsModel {
     this.offlineBooking,
     required this.transaction,
     required this.earningSummary,
+    this.refund_detail
   });
 
   factory BookingDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -135,6 +141,9 @@ class BookingDetailsModel {
               ?.map((item) => EarningSummaryModel.fromJson(item))
               .toList() ??
           [],
+      refund_detail: (json['refund_detail'] != null && json['refund_detail'] is Map && json['refund_detail'].isNotEmpty)
+          ? RefundDetailModel.fromJson(json['refund_detail'])
+          : null,
     );
   }
 }

@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:futsal_arena_vendor/providers/field_provider.dart';
-import 'package:futsal_arena_vendor/providers/my_fields_provider.dart';
-import 'package:futsal_arena_vendor/providers/offline_booking_provider.dart';
-import 'package:futsal_arena_vendor/providers/time_period_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
-import 'package:futsal_arena_vendor/widgets/new_time_period.dart';
-import 'package:futsal_arena_vendor/widgets/time_period_new.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
+
+import '../providers/field_provider.dart';
+import '../providers/my_fields_provider.dart';
+import '../providers/offline_booking_provider.dart';
+import '../providers/time_period_provider.dart';
+import '../utils/constants.dart';
+import '../utils/size_config.dart';
+import '../widgets/new_time_period.dart';
 
 class OfflineBookingPage extends StatefulWidget {
   const OfflineBookingPage({super.key});
@@ -98,15 +98,12 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: getProportionateScreenHeight(50),
-              ),
               Consumer<FieldProvider>(
                   builder: (context, fieldProviderModel, child) {
                 return fieldProvider.allFields.isEmpty
                     ? const Text('Please make a field before proceeding')
                     : SizedBox(
-                        height: getProportionateScreenHeight(136),
+                        height: getProportionateScreenHeight(110),
                         child: ListView.builder(
                             shrinkWrap: true,
                             itemCount: fieldProvider.allFields.length,
@@ -129,7 +126,7 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                                       horizontal: 14, vertical: 16),
                                   alignment: Alignment.centerLeft,
                                   padding: const EdgeInsets.symmetric(
-                                      horizontal: 14, vertical: 16),
+                                      horizontal: 14, vertical: 8),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(8),
                                     color: index==selectedField?primaryOrange.withOpacity(0.05):Colors.white,
@@ -209,6 +206,8 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                     return GestureDetector(
                       onTap: () async {
                         provider.currentDate = dates[index];
+                        timeProvider.startTime="";
+                        timeProvider.endTime="";
 
                         // provider.fetchTimingGrid();
                         setState(() {

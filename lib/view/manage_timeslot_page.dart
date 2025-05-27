@@ -1,15 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/time_model.dart';
-import 'package:futsal_arena_vendor/providers/time_provider.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
-import 'package:futsal_arena_vendor/widgets/custom_time_slot_bottomsheet.dart';
-import 'package:futsal_arena_vendor/widgets/time_bottom_sheet.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../models/field_model.dart';
+import '../models/time_model.dart';
+import '../providers/time_provider.dart';
 import '../utils/constants.dart';
+import '../utils/size_config.dart';
+import '../widgets/custom_time_slot_bottomsheet.dart';
+import '../widgets/time_bottom_sheet.dart';
 
 class ManageTimeslotPage extends StatefulWidget {
   final FieldData currentField;
@@ -58,7 +58,7 @@ class _ManageTimeslotPageState extends State<ManageTimeslotPage> {
         child: Column(
           children: [
             SizedBox(
-              height: getProportionateScreenHeight(50),
+              height: getProportionateScreenHeight(10),
             ),
             Container(
               padding: const EdgeInsets.all(12),
@@ -101,6 +101,8 @@ class _ManageTimeslotPageState extends State<ManageTimeslotPage> {
                         ),
                         Text(
                           widget.currentField.address,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
                           style: GoogleFonts.poppins(
                               fontSize: 10,
                               color: const Color(0xFF606063),

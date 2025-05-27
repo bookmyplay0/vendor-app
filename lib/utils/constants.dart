@@ -90,6 +90,26 @@ class Utils{
     }
   }
 
+
+
+  static void showMessageDialog(BuildContext context,String title, String message) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(title,style: TextStyle(color: Colors.black,fontSize: 14),),
+          content: Text(message,style: TextStyle(color: Colors.black,fontSize: 14),),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context), // Close dialog
+              child: Text("OK",style: TextStyle(color: Colors.black,fontSize: 14),),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   static Color getBookingStatusColor(String status){
     if(status=="BOOKED" || status=='SUCCESS'){
       return Color(0xFF10A203);
@@ -124,5 +144,6 @@ class ApiClient{
 
   static const String GET_MY_VENDORS=PATH+"get_my_vendors";
   static const String GET_NOTIFICATIONS=PATH+"get_vendor_notifications";
+  static const String DELETE_VENDOR_ACCOUNT=PATH+"delete_vendor_account";
 
 }

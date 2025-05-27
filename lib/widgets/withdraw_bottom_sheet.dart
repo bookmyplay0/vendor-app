@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/wallet_balance_model.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
-import 'package:futsal_arena_vendor/view/transaction_details_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import 'package:slider_button/slider_button.dart';
 
+import '../models/wallet_balance_model.dart';
 import '../providers/wallet_transaction_provider.dart';
+import '../utils/constants.dart';
+import '../utils/size_config.dart';
 import '../view/edit_bank_details_page.dart';
 
 class WithdrawalBottomSheet extends StatefulWidget {

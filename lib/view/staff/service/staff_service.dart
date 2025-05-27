@@ -1,13 +1,11 @@
 
-
-import 'package:futsal_arena_vendor/view/staff/models/manage_staff_model.dart';
-import 'package:futsal_arena_vendor/view/staff/models/staff_data.dart';
-import 'package:futsal_arena_vendor/view/staff/models/staff_model.dart';
-
 import '../../../utils/api_service.dart';
 import '../../../utils/constants.dart';
 import '../../../utils/custom_exception.dart';
 import '../../../utils/result.dart';
+import '../models/manage_staff_model.dart';
+import '../models/staff_data.dart';
+import '../models/staff_model.dart';
 
 class StaffService{
   //1. Get staffs list

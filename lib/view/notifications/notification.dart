@@ -4,16 +4,16 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/event_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/myvendor/my_vendor_provider.dart';
-import 'package:futsal_arena_vendor/view/notifications/notification_model.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
+import '../../providers/event_provider.dart';
+import '../../utils/constants.dart';
 import '../booking_detail_page.dart';
 import '../event_details_page.dart';
+import '../myvendor/my_vendor_provider.dart';
 import 'notification_item.dart';
+import 'notification_model.dart';
 
 class NotificationPage extends StatefulWidget{
 
@@ -40,6 +40,7 @@ class _NotificationPageState extends State<NotificationPage>{
     _myVendorProvider=Provider.of<MyVendorProvider>(context,listen: true);
 
     return Scaffold(
+      backgroundColor: Colors.white,
       body: SafeArea(child: Column(
         children: [
           Container(

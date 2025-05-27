@@ -4,7 +4,8 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
+
+import '../utils/constants.dart';
 
 class CustomButton extends StatefulWidget{
   String text;

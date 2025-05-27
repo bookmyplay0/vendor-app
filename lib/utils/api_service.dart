@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:futsal_arena_vendor/utils/result.dart';
+import 'package:RegisterMyPlayOwner/utils/result.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:mime/mime.dart';

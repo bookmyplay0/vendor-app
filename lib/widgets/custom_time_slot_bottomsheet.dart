@@ -1,9 +1,9 @@
+import 'package:RegisterMyPlayOwner/widgets/time_tile.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/time_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/widgets/time_tile.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import '../providers/time_provider.dart';
+import '../utils/constants.dart';
 import '../utils/size_config.dart';
 import 'package:intl/intl.dart';
 

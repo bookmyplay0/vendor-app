@@ -1,10 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/vendor_profile_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
 import 'dart:io';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import '../providers/vendor_profile_provider.dart';
+import '../utils/constants.dart';
 import '../utils/size_config.dart';
 
 class EditProfilePage extends StatefulWidget {

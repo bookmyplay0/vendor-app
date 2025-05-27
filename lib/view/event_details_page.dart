@@ -1,13 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/event_model.dart';
-import 'package:futsal_arena_vendor/providers/event_provider.dart';
-import 'package:futsal_arena_vendor/services/event_service.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
-import 'package:futsal_arena_vendor/view/main_page.dart';
-import 'package:futsal_arena_vendor/widgets/playing_status.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -15,9 +8,16 @@ import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../models/event_model.dart';
+import '../providers/event_provider.dart';
 import '../providers/my_fields_provider.dart';
+import '../services/event_service.dart';
+import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
+import '../utils/size_config.dart';
+import '../widgets/playing_status.dart';
 import 'edit_event_page.dart';
+import 'main_page.dart';
 
 class EventDetailsPage extends StatefulWidget {
   const EventDetailsPage({super.key});

@@ -1,8 +1,8 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/time_period_model.dart';
-import 'package:futsal_arena_vendor/services/time_period_service.dart';
+import '../models/time_period_model.dart';
+import '../services/time_period_service.dart';
 
 class TimePeriodProvider extends ChangeNotifier {
   List<TimeModel> timeSlots = [];
@@ -54,6 +54,15 @@ class TimePeriodProvider extends ChangeNotifier {
   List<TimeModel> get selectedSlots => _selectedSlots;
   String get startTime => _startTime;
   String get endTime => _endTime;
+  void set startTime(String value){
+    _startTime=value;
+    notifyListeners();
+  }
+
+  void set endTime(String value){
+    _endTime=value;
+    notifyListeners();
+  }
 
 
   void toggleSlotSelection(TimeModel tappedSlot) {

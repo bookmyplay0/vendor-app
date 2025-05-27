@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
-import 'package:futsal_arena_vendor/widgets/roles_tab_view.dart';
-import 'package:futsal_arena_vendor/widgets/users_tab_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/user_provider.dart';
+import '../utils/constants.dart';
+import '../utils/size_config.dart';
+import '../widgets/roles_tab_view.dart';
+import '../widgets/users_tab_view.dart';
 
 class UsersAndRolesPage extends StatefulWidget {
   const UsersAndRolesPage({super.key});

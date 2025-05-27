@@ -2,15 +2,14 @@
 
 
 
+import 'package:RegisterMyPlayOwner/view/staff/service/staff_service.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/staff/models/manage_staff_model.dart';
-import 'package:futsal_arena_vendor/view/staff/models/staff_data.dart';
-import 'package:futsal_arena_vendor/view/staff/models/staff_model.dart';
-import 'package:futsal_arena_vendor/view/staff/service/staff_service.dart';
-
 import '../../../utils/custom_exception.dart';
 import '../../../utils/result.dart';
+import '../../../utils/shared_preferences.dart';
+import '../models/manage_staff_model.dart';
+import '../models/staff_data.dart';
+import '../models/staff_model.dart';
 
 class StaffProvider extends ChangeNotifier{
   //1. Get staffs list

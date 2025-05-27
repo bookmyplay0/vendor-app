@@ -1,10 +1,10 @@
 import 'dart:convert';
 
+import 'package:RegisterMyPlayOwner/utils/shared_preferences.dart';
+import 'package:RegisterMyPlayOwner/view/main_page.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/main_page.dart';
 
 class FirebaseNotificationService {
   final FirebaseMessaging _messaging = FirebaseMessaging.instance;

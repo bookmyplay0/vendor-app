@@ -1,16 +1,17 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/booking_detail_model.dart';
-import 'package:futsal_arena_vendor/models/booking_model.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/booking_detail_page.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'dart:convert';
 
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+
+import '../models/booking_detail_model.dart';
+import '../models/booking_model.dart';
+import '../utils/constants.dart';
+import '../utils/shared_preferences.dart';
+import '../view/booking_detail_page.dart';
 
 class BookingService {
   Future<BookingDetailsModel> fetchBookingDetails(String bookingId) async {
@@ -101,10 +102,10 @@ class BookingService {
           screen: BookingDetailPage(bookingId: data['id']),
           withNavBar: true
         );
+        return fetchBookingDetails(data['id'].toString());
+      }else{
+        throw Exception(jsonData['message']);
       }
-      print('ID:- ${data['id']}');
-
-      return fetchBookingDetails(data['id'].toString());
     } else {
       throw Exception('Failed to create offline booking');
     }
@@ -146,6 +147,69 @@ class BookingService {
           const SnackBar(
             content: Text(
               'Failed to mark booking play completed',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+  }
+
+
+  Future<void> cancelFieldBooking(int bookingId,BuildContext context) async {
+    final url = Uri.parse('${baseUrl}cancel_vendor_booking');
+    int? vendorId= await UserSimplePreference.getVendorId();
+    int? staffId= await UserSimplePreference.getSelectedStaffId();
+
+    final body = {'vendor_id':vendorId.toString(),'staff_id':staffId.toString(),'booking_id': bookingId.toString()};
+
+    final response = await http.post(url, body: body);
+
+    if (response.statusCode == 200) {
+      // Show success Snackbar
+      if (context.mounted && jsonDecode(response.body)['code'] == 'SC_01') {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Booking cancelled successfully',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }else{
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                jsonDecode(response.body)['message'],
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      }
+    } else {
+      // Show error Snackbar
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Failed to cancel booking',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 16,

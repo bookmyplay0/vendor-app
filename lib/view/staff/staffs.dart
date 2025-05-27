@@ -2,19 +2,19 @@
 
 
 
+import 'package:RegisterMyPlayOwner/view/staff/service/staff_provider.dart';
+import 'package:RegisterMyPlayOwner/view/staff/widgets/staff_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/view/staff/contact_picker.dart';
-import 'package:futsal_arena_vendor/view/staff/manage_staff.dart';
-import 'package:futsal_arena_vendor/view/staff/models/contact_model.dart';
-import 'package:futsal_arena_vendor/view/staff/service/staff_provider.dart';
-import 'package:futsal_arena_vendor/view/staff/widgets/staff_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 import '../../utils/constants.dart';
 import '../../utils/size_config.dart';
+import 'contact_picker.dart';
+import 'manage_staff.dart';
+import 'models/contact_model.dart';
 
 class Staffs extends StatefulWidget{
   @override

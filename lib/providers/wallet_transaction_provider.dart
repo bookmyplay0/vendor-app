@@ -11,8 +11,8 @@ import '../utils/shared_preferences.dart';
 class WalletTransactionProvider extends ChangeNotifier {
   Future<void> checkID() async {
     int? vendorId=await UserSimplePreference.getVendorId();
-    getWalletBalance();
-    getVendorTransaction(vendorId.toString(), "0");
+    await getWalletBalance();
+    await getVendorTransaction(vendorId.toString(), "0");
     notifyListeners();
   }
 

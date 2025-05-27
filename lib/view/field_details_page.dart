@@ -2,25 +2,23 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:futsal_arena_vendor/providers/add_field_provider.dart';
-import 'package:futsal_arena_vendor/providers/booking_provider.dart';
-import 'package:futsal_arena_vendor/providers/my_fields_provider.dart';
-import 'package:futsal_arena_vendor/providers/time_period_provider.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/booking_detail_page.dart';
-import 'package:futsal_arena_vendor/view/edit_field_page.dart';
-import 'package:futsal_arena_vendor/view/main_page.dart';
-import 'package:futsal_arena_vendor/view/manage_timeslot_page.dart';
-import 'package:futsal_arena_vendor/widgets/amenities_chip.dart';
-import 'package:futsal_arena_vendor/widgets/new_time_period.dart';
-import 'package:futsal_arena_vendor/widgets/playing_status.dart';
-import 'package:futsal_arena_vendor/widgets/time_period_new.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
+import '../providers/add_field_provider.dart';
+import '../providers/my_fields_provider.dart';
+import '../providers/time_period_provider.dart';
+import '../utils/shared_preferences.dart';
 import '../utils/size_config.dart';
 import '../utils/constants.dart';
 import 'package:intl/intl.dart';
+
+import '../widgets/amenities_chip.dart';
+import '../widgets/new_time_period.dart';
+import '../widgets/playing_status.dart';
+import 'booking_detail_page.dart';
+import 'edit_field_page.dart';
+import 'manage_timeslot_page.dart';
 
 class FieldDetailsPage extends StatefulWidget {
   const FieldDetailsPage({super.key});
@@ -222,8 +220,7 @@ class _FieldDetailsPageState extends State<FieldDetailsPage> {
             onPressed: () {
               provider.currentField = null;
 
-              Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => const MainPage()));
+              Navigator.of(context).pop();
             },
           ),
           actions: [

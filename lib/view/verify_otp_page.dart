@@ -1,15 +1,14 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
-import 'package:futsal_arena_vendor/view/signup_page.dart';
-import 'package:futsal_arena_vendor/widgets/otp_text_field.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/auth_provider.dart';
+import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
+import '../utils/size_config.dart';
+import '../widgets/otp_text_field.dart';
 
 class VerifyOtpPage extends StatefulWidget {
   final String mobileNumber;

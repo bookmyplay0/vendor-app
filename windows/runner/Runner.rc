@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.ifstatic" "\0"
-            VALUE "FileDescription", "futsal_arena_vendor" "\0"
+            VALUE "CompanyName", "com.BookMyPlayOwner" "\0"
+            VALUE "FileDescription", "RegisterMyPlayOwner" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "futsal_arena_vendor" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2023 com.ifstatic. All rights reserved." "\0"
-            VALUE "OriginalFilename", "futsal_arena_vendor.exe" "\0"
-            VALUE "ProductName", "futsal_arena_vendor" "\0"
+            VALUE "InternalName", "RegisterMyPlayOwner" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2023 com.BookMyPlayOwner. All rights reserved." "\0"
+            VALUE "OriginalFilename", "RegisterMyPlayOwner.exe" "\0"
+            VALUE "ProductName", "RegisterMyPlayOwner" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

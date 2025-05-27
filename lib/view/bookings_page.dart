@@ -2,20 +2,20 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:futsal_arena_vendor/models/vendor_bookings_model.dart';
-import 'package:futsal_arena_vendor/providers/dashboard_provider.dart';
-import 'package:futsal_arena_vendor/providers/offline_booking_provider.dart';
-import 'package:futsal_arena_vendor/providers/vendor_bookings_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/booking_detail_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../models/vendor_bookings_model.dart';
 import '../providers/booking_provider.dart';
+import '../providers/dashboard_provider.dart';
+import '../providers/offline_booking_provider.dart';
+import '../providers/vendor_bookings_provider.dart';
+import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
 import '../utils/size_config.dart';
+import 'booking_detail_page.dart';
 
 class BookingsPage extends StatefulWidget {
   const BookingsPage({Key? key}) : super(key: key);
@@ -224,22 +224,34 @@ class _BookingsPageState extends State<BookingsPage> {
                       child: Text("No bookings found",
                           style: TextStyle(color: Colors.grey)));
                 }
-                return ListView.builder(
-                    controller: _scrollController,
-                    itemCount: value.bookingsData.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return GestureDetector(
-                        onTap: () {
-                          print(value.bookingsData.length);
-                          pushScreen(context,
-                              screen: BookingDetailPage(
-                                  bookingId: value.bookingsData[index].id),
-                              withNavBar: false);
-                        },
-                        child: bookingCard(
-                            true, context, value.bookingsData[index]),
-                      );
-                    });
+                return RefreshIndicator(
+                  color: primaryOrange,
+                  onRefresh: ()async{
+                    if (allBookings) {
+                      await provider.getVendorBookings(
+                          vendorId.toString(), "1", "0", "0", "0");
+                    } else {
+                      await provider.getVendorBookings(
+                          vendorId.toString(), "0", "0", "0", "0");
+                    }
+                  },
+                  child: ListView.builder(
+                      controller: _scrollController,
+                      itemCount: value.bookingsData.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return GestureDetector(
+                          onTap: () {
+                            print(value.bookingsData.length);
+                            pushScreen(context,
+                                screen: BookingDetailPage(
+                                    bookingId: value.bookingsData[index].id),
+                                withNavBar: false);
+                          },
+                          child: bookingCard(
+                              true, context, value.bookingsData[index]),
+                        );
+                      }),
+                );
               }))
             ],
           ),
@@ -326,7 +338,7 @@ class _BookingsPageState extends State<BookingsPage> {
                     SizedBox(
                       height: SizeConfig.screenHeight * 0.015,
                     ),
-                    if (data.status != "CANCELLED")
+                    if (data.status != "CANCELLED" && data.status!="VENDOR_CANCELLED")
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -348,7 +360,7 @@ class _BookingsPageState extends State<BookingsPage> {
                           ),
                         ],
                       ),
-                    if (data.status == "CANCELLED")
+                    if (data.status == "CANCELLED" || data.status=="VENDOR_CANCELLED")
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -362,7 +374,7 @@ class _BookingsPageState extends State<BookingsPage> {
                             width: SizeConfig.screenWidth * 0.01,
                           ),
                           Text(
-                            'Canceled',
+                             data.status=="CANCELLED"?'Canceled':"Vendor Cancelled",
                             style: GoogleFonts.poppins(
                                 color: const Color(0xFF6F6F6F),
                                 fontSize: 12,
@@ -373,7 +385,7 @@ class _BookingsPageState extends State<BookingsPage> {
                   ],
                 ),
                 SizedBox(
-                  width: SizeConfig.screenWidth * 0.05,
+                  width: 8
                 ),
                 Expanded(
                   child: Column(
@@ -413,7 +425,7 @@ class _BookingsPageState extends State<BookingsPage> {
                               overflow: TextOverflow.fade,
                               style: GoogleFonts.poppins(
                                   color: Colors.black,
-                                  fontSize: 12,
+                                  fontSize: 10,
                                   fontWeight: FontWeight.w600),
                             ),
                           ),

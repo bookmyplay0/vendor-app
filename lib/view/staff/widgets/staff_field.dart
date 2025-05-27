@@ -4,10 +4,11 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/staff/models/staff_field.dart';
-import 'package:futsal_arena_vendor/view/staff/service/staff_provider.dart';
 import 'package:provider/provider.dart';
+
+import '../../../utils/constants.dart';
+import '../models/staff_field.dart';
+import '../service/staff_provider.dart';
 
 class StaffField extends StatefulWidget{
   StaffFieldModel staffFieldModel;

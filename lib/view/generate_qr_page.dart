@@ -4,15 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:futsal_arena_vendor/models/generate_qr_model.dart';
-import 'package:futsal_arena_vendor/providers/generate_qr_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/widgets/loading_dialog.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:provider/provider.dart';
+import '../models/generate_qr_model.dart';
+import '../providers/generate_qr_provider.dart';
+import '../utils/constants.dart';
 import '../utils/size_config.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+
+import '../widgets/loading_dialog.dart';
 
 
 class GenerateQrPage extends StatefulWidget {

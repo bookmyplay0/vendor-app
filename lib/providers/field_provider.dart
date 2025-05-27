@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/field_model.dart';
+
+import '../models/field_model.dart';
 
 class FieldProvider extends ChangeNotifier {
   List<FieldModel> fields = [

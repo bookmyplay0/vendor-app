@@ -1,7 +1,6 @@
 
 
-
-import 'package:futsal_arena_vendor/view/staff/models/staff_permission.dart';
+import 'package:RegisterMyPlayOwner/view/staff/models/staff_permission.dart';
 
 class StaffRoleModel{
   int? id;

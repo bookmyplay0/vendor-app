@@ -1,13 +1,11 @@
 
 
-
-import 'package:futsal_arena_vendor/view/myvendor/my_vendor_model.dart';
-import 'package:futsal_arena_vendor/view/notifications/notification_model.dart';
-
 import '../../utils/api_service.dart';
 import '../../utils/constants.dart';
 import '../../utils/custom_exception.dart';
 import '../../utils/result.dart';
+import '../notifications/notification_model.dart';
+import 'my_vendor_model.dart';
 
 class MyVendorService{
   //1. Get my vendors
@@ -34,6 +32,17 @@ class MyVendorService{
       endpoint: ApiClient.GET_NOTIFICATIONS,
       body: data,
       fromJson: (json) => json.isNotEmpty?json['data'].map<NotificationModel>((i) => NotificationModel.fromJson(i)).toList():null,
+    );
+  }
+
+  Future<Result<bool,CustomException>>deleteVendorAccount(int vendorId)async{
+    final apiService = ApiService();
+    final data = {'vendor_id': vendorId};
+
+    return await apiService.post<bool>(
+      endpoint: ApiClient.DELETE_VENDOR_ACCOUNT,
+      body: data,
+      fromJson: (json) =>json.isEmpty,
     );
   }
 }

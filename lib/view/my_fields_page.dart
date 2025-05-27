@@ -5,13 +5,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:futsal_arena_vendor/models/field_model.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/add_field_page.dart';
 import 'package:provider/provider.dart';
+import '../models/field_model.dart';
 import '../providers/my_fields_provider.dart';
+import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
 import '../utils/size_config.dart';
+import 'add_field_page.dart';
 
 class MyFieldsPage extends StatefulWidget {
   const MyFieldsPage({Key? key}) : super(key: key);
@@ -30,7 +30,7 @@ class _MyFieldsPageState extends State<MyFieldsPage> {
     super.initState();
   }
 
-  getAllFields() async {
+  Future<void> getAllFields() async {
     fields = await Provider.of<MyFieldsProvider>(context, listen: false)
         .getAllFields();
     filteredFields = fields;
@@ -126,13 +126,19 @@ class _MyFieldsPageState extends State<MyFieldsPage> {
                           color: primaryOrange,
                         ),
                       )
-                    : ListView.builder(
-                        itemBuilder: (context, index) {
-                          return fieldsCard(
-                            filteredFields[index],
-                          );
+                    : RefreshIndicator(
+                        color: primaryOrange,
+                        onRefresh: ()async{
+                          getAllFields();
                         },
-                        itemCount: filteredFields.length),
+                      child: ListView.builder(
+                          itemBuilder: (context, index) {
+                            return fieldsCard(
+                              filteredFields[index],
+                            );
+                          },
+                          itemCount: filteredFields.length),
+                    ),
               ),
             ),
 

@@ -1,6 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/view/login_page.dart';
 import 'dart:io';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +8,7 @@ import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
 import '../utils/size_config.dart';
 import '../widgets/user_image_picker.dart';
+import 'login_page.dart';
 import 'main_page.dart';
 
 class SignupPage extends StatefulWidget {

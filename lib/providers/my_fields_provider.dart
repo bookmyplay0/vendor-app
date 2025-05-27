@@ -2,19 +2,17 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/content_upload_model.dart';
-import 'package:futsal_arena_vendor/models/field_model.dart';
-import 'package:futsal_arena_vendor/services/file_upload_service.dart';
-import 'package:futsal_arena_vendor/services/vendor_details_services.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/field_details_page.dart';
-import 'package:futsal_arena_vendor/view/main_page.dart';
+import '../models/field_model.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:developer';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+
+import '../services/file_upload_service.dart';
+import '../services/vendor_details_services.dart';
+import '../utils/shared_preferences.dart';
 
 class MyFieldsProvider extends ChangeNotifier {
   List<FieldData> allFields = [];

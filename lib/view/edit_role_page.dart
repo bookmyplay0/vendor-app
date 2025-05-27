@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:futsal_arena_vendor/providers/roles_provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../models/role_model.dart';
+import '../providers/roles_provider.dart';
 import '../utils/constants.dart';
 import '../utils/size_config.dart';
 import '../services/role_service.dart';

@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:futsal_arena_vendor/models/content_upload_model.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
 import 'package:http/http.dart' as http;
 import 'dart:developer';
 
+import '../models/content_upload_model.dart';
+import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
 
 class FileUploadService {

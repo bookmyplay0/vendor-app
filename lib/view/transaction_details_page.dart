@@ -39,24 +39,24 @@ class _TransactionDetailsPageState extends State<TransactionDetailsPage> {
 
     return Scaffold(
         backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
-          title: Align(
-            alignment: Alignment.centerLeft,
-            child: Text('Transaction Details',
-                style: TextStyle(
-                    fontSize: 18,
-                    color: Color(0xFF232329),
-                    fontFamily: 'Poppins',
-                    fontWeight: FontWeight.w700)),
-          ),
-        ),
+        // appBar: AppBar(
+        //   backgroundColor: Colors.white,
+        //   leading: IconButton(
+        //     icon: const Icon(Icons.arrow_back),
+        //     onPressed: () {
+        //       Navigator.pop(context);
+        //     },
+        //   ),
+        //   title: Align(
+        //     alignment: Alignment.centerLeft,
+        //     child: Text('Transaction Details',
+        //         style: TextStyle(
+        //             fontSize: 18,
+        //             color: Color(0xFF232329),
+        //             fontFamily: 'Poppins',
+        //             fontWeight: FontWeight.w700)),
+        //   ),
+        // ),
         body: SafeArea(child: Provider.of<WalletTransactionProvider>(context,listen: true).isLoadingW?Expanded(child: Center(child: CircularProgressIndicator(color: primaryOrange),)):SingleChildScrollView(
           child: Consumer<WalletTransactionProvider>(
               builder: (context, valueProvider, child) {
@@ -301,6 +301,84 @@ class _TransactionDetailsPageState extends State<TransactionDetailsPage> {
                   ),
                 ),
 
+                Container(
+                  margin: const EdgeInsets.only(bottom: 15),
+                  width: SizeConfig.screenWidth * 0.90,
+                  decoration: BoxDecoration(
+                    color: bgColor,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 15),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Row(
+                          children: [
+                            Text('  Payment Status',
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    color: Color(0xFF232329),
+                                    fontFamily: 'Poppins',
+                                    fontWeight: FontWeight.w500)),
+                          ],
+                        ),
+                        if(valueProvider.transactionData!.vendorStatus=="SUCCESS")
+                          const Row(
+                            children: [
+                              Text("Successful ",
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: Color(0xFF333333),
+                                      fontFamily: 'Poppins',
+                                      fontWeight: FontWeight.w500)),
+                              Icon(Icons.check_circle_rounded,
+                                  color: Color(0xFF10A203), size: 20)
+                            ],
+                          ),
+                        if (valueProvider.transactionData!.vendorStatus == "PENDING")
+                          const Row(
+                            children: [
+                              Text("Pending ",
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: Color(0xFF333333),
+                                      fontFamily: 'Poppins',
+                                      fontWeight: FontWeight.w500)),
+                              Image(
+                                  image: AssetImage("assets/icons/pending.png"),
+                                  width: 16,
+                                  height: 16)
+                            ],
+                          ),
+                        if (valueProvider.transactionData!.vendorStatus == "FAILED")
+                          const Row(
+                            children: [
+                              Text("Failed ",
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: Color(0xFF333333),
+                                      fontFamily: 'Poppins',
+                                      fontWeight: FontWeight.w500)),
+                              Icon(Icons.cancel_rounded, color: Colors.red, size: 20)
+                            ],
+                          ),
+                        if (valueProvider.transactionData!.vendorStatus == "REFUNDED")
+                          const Row(
+                            children: [
+                              Text("Refunded ",
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: Color(0xFF333333),
+                                      fontFamily: 'Poppins',
+                                      fontWeight: FontWeight.w500)),
+                              Icon(Icons.settings_backup_restore, color: Colors.blueAccent, size: 20)
+                            ],
+                          )
+                      ],
+                    ),
+                  ),
+                ),
                 //STATE 1.........................................................................................................
                 // if (control == "BOOKING")
                 //   Column(

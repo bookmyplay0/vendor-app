@@ -3,14 +3,14 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:futsal_arena_vendor/models/AuthModel.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/main_page.dart';
-import 'package:futsal_arena_vendor/view/signup_page.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'dart:convert';
+import '../models/AuthModel.dart';
+import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
+import '../view/main_page.dart';
+import '../view/signup_page.dart';
 import '../view/verify_otp_page.dart';
 
 class AuthProvider extends ChangeNotifier{

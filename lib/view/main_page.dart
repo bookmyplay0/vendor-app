@@ -1,18 +1,18 @@
+import 'package:RegisterMyPlayOwner/view/profile_page.dart';
+import 'package:RegisterMyPlayOwner/view/staff/service/staff_provider.dart';
+import 'package:RegisterMyPlayOwner/view/vendor_dashboard.dart';
+import 'package:RegisterMyPlayOwner/view/wallet_transactions_page.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/bookings_page.dart';
-import 'package:futsal_arena_vendor/view/profile_page.dart';
-import 'package:futsal_arena_vendor/view/staff/service/staff_provider.dart';
-import 'package:futsal_arena_vendor/view/vendor_dashboard.dart';
-import 'package:futsal_arena_vendor/view/wallet_transactions_page.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import '../providers/event_provider.dart';
+import '../utils/shared_preferences.dart';
 import '../utils/size_config.dart';
 import '../utils/constants.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'booking_detail_page.dart';
+import 'bookings_page.dart';
 import 'event_details_page.dart';
 
 class MainPage extends StatefulWidget {

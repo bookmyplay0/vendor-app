@@ -1,4 +1,5 @@
-import 'package:futsal_arena_vendor/models/field_model.dart';
+
+import 'field_model.dart';
 
 class BookingModel {
   final String bookingID;

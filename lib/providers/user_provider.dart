@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:core';
 import 'dart:io';
-import 'package:futsal_arena_vendor/view/users_and_roles_page.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user_model.dart';
 import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
+import '../view/users_and_roles_page.dart';
 
 class UserProvider extends ChangeNotifier{
 

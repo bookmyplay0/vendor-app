@@ -1,15 +1,16 @@
 import 'dart:io';
 
+import 'package:RegisterMyPlayOwner/view/permission_handler.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:futsal_arena_vendor/models/field_model.dart';
-import 'package:futsal_arena_vendor/providers/my_fields_provider.dart';
-import 'package:futsal_arena_vendor/services/vendor_details_services.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import '../models/field_model.dart';
 import '../providers/gmap_provider.dart';
+import '../providers/my_fields_provider.dart';
+import '../services/vendor_details_services.dart';
 import '../utils/constants.dart';
+import '../utils/shared_preferences.dart';
 import '../utils/size_config.dart';
 import 'google_map.dart';
 
@@ -137,19 +138,40 @@ class _EditFieldPageState extends State<EditFieldPage> {
                           width: SizeConfig.screenWidth * 0.42,
                           margin: const EdgeInsets.symmetric(vertical: 10),
                           child: TextFormField(
-                            onTap: (){
-                              Provider.of<ProviderMaps>(context,listen: false).locationController.text=myFieldsProvider.currentField!.address;
-                              Provider.of<ProviderMaps>(context,listen: false).setInitialPosition(myFieldsProvider.currentField!.lat, myFieldsProvider.currentField!.lng);
+                            onTap: ()async{
+                              bool granted = await PermissionHelper.checkLocationPermission(
+                                context: context,
+                                onPermissionGranted: () {
+                                  Navigator.of(context).pop();
+                                  Provider.of<ProviderMaps>(context,listen: false).locationController.text=myFieldsProvider.currentField!.address;
+                                  Provider.of<ProviderMaps>(context,listen: false).setInitialPosition(myFieldsProvider.currentField!.lat, myFieldsProvider.currentField!.lng);
 
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => Gmap(true))).then((value){
-                                        if(value!=null){
-                                          myFieldsProvider.currentField!.address=value;
-                                          Provider.of<ProviderMaps>(context,listen: false).locationController.text=value;
-                                        }
-                              });
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => Gmap(true))).then((value){
+                                    if(value!=null){
+                                      myFieldsProvider.currentField!.address=value;
+                                      Provider.of<ProviderMaps>(context,listen: false).locationController.text=value;
+                                    }
+                                  });
+                                },
+                              );
+
+                              if(granted){
+                                Provider.of<ProviderMaps>(context,listen: false).locationController.text=myFieldsProvider.currentField!.address;
+                                Provider.of<ProviderMaps>(context,listen: false).setInitialPosition(myFieldsProvider.currentField!.lat, myFieldsProvider.currentField!.lng);
+
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => Gmap(true))).then((value){
+                                  if(value!=null){
+                                    myFieldsProvider.currentField!.address=value;
+                                    Provider.of<ProviderMaps>(context,listen: false).locationController.text=value;
+                                  }
+                                });
+                              }
                             },
                             controller: Provider.of<ProviderMaps>(context,listen: false).locationController,
                             // initialValue: Provider.of<ProviderMaps>(context,listen: false).locationController.text.isNotEmpty?Provider.of<ProviderMaps>(context,listen: false).locationController.text:
@@ -426,6 +448,26 @@ class _EditFieldPageState extends State<EditFieldPage> {
                             if(isLoading){
                               return;
                             }
+
+                            if(myFieldsProvider.currentField!.fieldName.isEmpty){
+                              showToast("Enter field name",isError: true);
+                              return;
+                            }
+
+                            if(myFieldsProvider.currentField!.address.isEmpty){
+                              showToast("Enter field address",isError: true);
+                              return;
+                            }
+
+                            if(myFieldsProvider.currentField!.hourlyRate<=0){
+                              showToast("Enter hourly rate",isError: true);
+                              return;
+                            }
+
+                            if(myFieldsProvider.currentField!.contents!.isEmpty){
+                              showToast("Select Image",isError: true);
+                            }
+
                             if(!myFieldsProvider.imgUploading){
                               setState(() {
                                 isLoading=true;

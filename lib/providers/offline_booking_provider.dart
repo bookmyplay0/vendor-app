@@ -1,18 +1,18 @@
 import 'dart:convert';
 
+import 'package:RegisterMyPlayOwner/providers/time_period_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/booking_detail_model.dart';
-import 'package:futsal_arena_vendor/models/booking_model.dart';
-import 'package:futsal_arena_vendor/providers/time_period_provider.dart';
-import 'package:futsal_arena_vendor/services/booking_service.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/confirm_offline_booking_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
+
+import '../models/booking_detail_model.dart';
+import '../models/booking_model.dart';
+import '../services/booking_service.dart';
+import '../utils/shared_preferences.dart';
+import '../view/confirm_offline_booking_page.dart';
 
 class OfflineBookingProvider extends ChangeNotifier {
   int? currentFieldId;

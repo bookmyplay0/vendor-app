@@ -1,8 +1,7 @@
 import 'dart:convert';
 
-import 'package:futsal_arena_vendor/models/booking_detail_model.dart';
-import 'package:futsal_arena_vendor/models/booking_model.dart';
-import 'package:futsal_arena_vendor/models/event_model.dart';
+import 'booking_detail_model.dart';
+import 'event_model.dart';
 
 WalletBalanceModel walletBalanceModelFromJson(String str) =>
     WalletBalanceModel.fromJson(json.decode(str));

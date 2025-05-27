@@ -1,18 +1,17 @@
+import 'package:RegisterMyPlayOwner/widgets/playing_status.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/event_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
-import 'package:futsal_arena_vendor/view/create_event_page.dart';
-import 'package:futsal_arena_vendor/view/event_details_page.dart';
-import 'package:futsal_arena_vendor/widgets/playing_status.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 import '../models/dashboard_model.dart';
+import '../providers/event_provider.dart';
+import '../utils/constants.dart';
+import '../utils/size_config.dart';
+import '../view/event_details_page.dart';
 
 class EventsSlider extends StatefulWidget {
   final List<UpcomingEvent> upcomingEvents;

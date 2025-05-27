@@ -1,14 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/event_model.dart';
-import 'package:futsal_arena_vendor/providers/event_provider.dart';
-import 'package:futsal_arena_vendor/view/event_details_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
+import '../models/event_model.dart';
+import '../providers/event_provider.dart';
+import '../utils/constants.dart';
 import '../utils/size_config.dart';
+import 'event_details_page.dart';
 
 class MyEventsPage extends StatefulWidget {
   const MyEventsPage({Key? key}) : super(key: key);
@@ -32,7 +33,7 @@ class _MyEventsPageState extends State<MyEventsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<EventProvider>(context, listen: false);
+    final provider = Provider.of<EventProvider>(context, listen: true);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -133,25 +134,31 @@ class _MyEventsPageState extends State<MyEventsPage> {
               ),
               Expanded(child: Consumer<EventProvider>(
                   builder: (context, eventProviderModel, child) {
-                return ListView.builder(
-                    itemCount: eventProviderModel.allEvents!.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return GestureDetector(
-                        onTap: () {
-                          eventProviderModel.getEventById(
-                              eventProviderModel.allEvents![index].id);
-                          pushScreen(context,
-                              screen: const EventDetailsPage(),
-                              withNavBar: false);
-                        },
-                        child: bookingCard(
-                            eventProviderModel.allEvents![index],
-                            eventProviderModel.fields!.firstWhere((element) =>
-                                element.id ==
-                                eventProviderModel.allEvents![index].fieldId),
-                            context),
-                      );
-                    });
+                return RefreshIndicator(
+                  color: primaryOrange,
+                  onRefresh: ()async{
+                    await provider.fetchAllEvents();
+                  },
+                  child: ListView.builder(
+                      itemCount: eventProviderModel.allEvents!.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return GestureDetector(
+                          onTap: () {
+                            eventProviderModel.getEventById(
+                                eventProviderModel.allEvents![index].id);
+                            pushScreen(context,
+                                screen: const EventDetailsPage(),
+                                withNavBar: false);
+                          },
+                          child: bookingCard(
+                              eventProviderModel.allEvents![index],
+                              eventProviderModel.fields!.firstWhere((element) =>
+                                  element.id ==
+                                  eventProviderModel.allEvents![index].fieldId),
+                              context),
+                        );
+                      }),
+                );
               }))
             ],
           ),

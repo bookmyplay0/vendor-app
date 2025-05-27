@@ -1,28 +1,28 @@
+import 'package:RegisterMyPlayOwner/view/privacy_policy_page.dart';
+import 'package:RegisterMyPlayOwner/view/staff/staffs.dart';
+import 'package:RegisterMyPlayOwner/view/terms_conditions_page.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:futsal_arena_vendor/models/profile_options.dart';
-import 'package:futsal_arena_vendor/providers/dashboard_provider.dart';
-import 'package:futsal_arena_vendor/providers/vendor_profile_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/contact_support_chat_page.dart';
-import 'package:futsal_arena_vendor/view/edit_profile_page.dart';
-import 'package:futsal_arena_vendor/view/generate_qr_page.dart';
-import 'package:futsal_arena_vendor/view/login_page.dart';
-import 'package:futsal_arena_vendor/view/my_events_page.dart';
-import 'package:futsal_arena_vendor/view/my_fields_page.dart';
-import 'package:futsal_arena_vendor/view/privacy_policy_page.dart';
-import 'package:futsal_arena_vendor/view/staff/staffs.dart';
-import 'package:futsal_arena_vendor/view/terms_conditions_page.dart';
-import 'package:futsal_arena_vendor/view/users_and_roles_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../models/profile_options.dart';
+import '../providers/dashboard_provider.dart';
+import '../providers/vendor_profile_provider.dart';
 import '../providers/wallet_transaction_provider.dart';
+import '../utils/constants.dart';
+import '../utils/shared_preferences.dart';
 import '../utils/size_config.dart';
+import 'contact_support_chat_page.dart';
 import 'edit_bank_details_page.dart';
+import 'edit_profile_page.dart';
+import 'generate_qr_page.dart';
+import 'login_page.dart';
+import 'my_events_page.dart';
+import 'my_fields_page.dart';
+import 'myvendor/my_vendor_provider.dart';
 
 const Color primaryBlue = Color(0xFF488CCA);
 const Color iconColor = Color(0xFF3C3744);
@@ -37,6 +37,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   final List<ProfileOptions> profileOptions = [];
+  late MyVendorProvider _myVendorProvider;
 
   @override
   void initState() {
@@ -77,6 +78,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    _myVendorProvider=Provider.of<MyVendorProvider>(context,listen: true);
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(statusBarColor: Colors.white, statusBarIconBrightness: Brightness.dark),
     );
@@ -424,8 +426,28 @@ class _ProfilePageState extends State<ProfilePage> {
                             backgroundColor: const Color(0xFFF15025),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10))),
-                        onPressed: () {},
-                        child: Text(
+                        onPressed: () async {
+                          _myVendorProvider.deleteVendorAccount().then((value)async{
+                            SharedPreferences prefs =
+                                await SharedPreferences.getInstance();
+                            await prefs.clear();
+                            await UserSimplePreference.clear();
+
+                            Provider.of<DashboardProvider>(context, listen: false).clear();
+
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(
+                                builder: (BuildContext context) =>
+                                const LoginPage(),
+                              ),
+                                  (Route<dynamic> route) => false,
+                            );
+                          }).onError((error,stack){
+                            showToast("Failed to delete account",isError:true);
+                          });
+                        },
+                        child: _myVendorProvider.isLoading?Center(child: CircularProgressIndicator(color: Colors.white,),):Text(
                           'Delete',
                           style: GoogleFonts.poppins(
                             color: Colors.white,

@@ -3,7 +3,7 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/view/staff/models/staff_permission.dart';
+
 
 class PermissionItem extends StatelessWidget{
   String permission;

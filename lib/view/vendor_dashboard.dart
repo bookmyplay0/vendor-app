@@ -1,30 +1,30 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:futsal_arena_vendor/providers/dashboard_provider.dart';
-import 'package:futsal_arena_vendor/providers/event_provider.dart';
-import 'package:futsal_arena_vendor/providers/my_fields_provider.dart';
-import 'package:futsal_arena_vendor/providers/offline_booking_provider.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/add_field_page.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/booking_detail_page.dart';
-import 'package:futsal_arena_vendor/view/myvendor/my_vendor_model.dart';
-import 'package:futsal_arena_vendor/view/myvendor/my_vendor_provider.dart';
-import 'package:futsal_arena_vendor/view/notifications/notification.dart';
-import 'package:futsal_arena_vendor/view/offline_booking_page.dart';
-import 'package:futsal_arena_vendor/widgets/dashboard_text_cards.dart';
-import 'package:futsal_arena_vendor/widgets/events_slider.dart';
-import 'package:futsal_arena_vendor/widgets/my_fields_slider.dart';
-import 'package:futsal_arena_vendor/widgets/ongoing_matches.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import '../models/dashboard_model.dart';
 import '../providers/booking_provider.dart';
+import '../providers/dashboard_provider.dart';
+import '../providers/event_provider.dart';
+import '../providers/my_fields_provider.dart';
+import '../providers/offline_booking_provider.dart';
+import '../utils/constants.dart';
+import '../utils/shared_preferences.dart';
 import '../utils/size_config.dart';
+import '../widgets/dashboard_text_cards.dart';
+import '../widgets/events_slider.dart';
+import '../widgets/my_fields_slider.dart';
+import '../widgets/ongoing_matches.dart';
+import 'add_field_page.dart';
+import 'booking_detail_page.dart';
 import 'create_event_page.dart';
+import 'myvendor/my_vendor_model.dart';
+import 'myvendor/my_vendor_provider.dart';
+import 'notifications/notification.dart';
+import 'offline_booking_page.dart';
 
 class VendorDashboard extends StatefulWidget {
   const VendorDashboard({super.key});
@@ -38,7 +38,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
   int selectedStaffId = -1;
 
 
-  void fetchData()async{
+  Future<void> fetchData()async{
     await Provider.of<EventProvider>(context, listen: false).fetchAllFields();
     await Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
     await Provider.of<DashboardProvider>(context, listen: false).getDashboard();
@@ -46,15 +46,20 @@ class _VendorDashboardState extends State<VendorDashboard> {
         .getAllFields();
   }
 
+
+  Future<void> getData()async{
+    selectedStaffId = await UserSimplePreference.getSelectedStaffId();
+    setState(() {});
+    _myVendorProvider.getMyVendors();
+    await fetchData();
+  }
+
   @override
   void initState() {
     _myVendorProvider = Provider.of<MyVendorProvider>(context, listen: false);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      selectedStaffId = await UserSimplePreference.getSelectedStaffId();
-      setState(() {});
-      _myVendorProvider.getMyVendors();
-      fetchData();
+      getData();
     });
     super.initState();
   }
@@ -216,209 +221,268 @@ class _VendorDashboardState extends State<VendorDashboard> {
                         height: getProportionateScreenHeight(10),
                       ),
                       Expanded(
-                        child: SingleChildScrollView(
-                          // controller: ,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                height: getProportionateScreenHeight(15),
-                              ),
-
-                              if (value.todayEarning != null && UserSimplePreference.checkStaffPermission("STATISTICS")) ...[
-                                Text(
-                                  "Today's",
-                                  style: GoogleFonts.poppins(
-                                      fontSize: 16,
-                                      color: primaryOrange,
-                                      fontWeight: FontWeight.w700),
-                                ),
+                        child: RefreshIndicator(
+                          color: primaryOrange,
+                          onRefresh: ()async{
+                            await getData();
+                          },
+                          child: SingleChildScrollView(
+                            // controller: ,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
                                 SizedBox(
-                                  height: getProportionateScreenHeight(19),
+                                  height: getProportionateScreenHeight(15),
                                 ),
-                                Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 5),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      DashboardTextCards(
-                                          title:
-                                              '₹${value.todayEarning?.totalEarning}',
-                                          subtitle: 'Earnings'),
-                                      SizedBox(
-                                        width: getProportionateScreenWidth(15),
-                                      ),
-                                      DashboardTextCards(
-                                          title:
-                                              '${value.todayEarning?.bookingCount}',
-                                          subtitle: 'Bookings'),
-                                      SizedBox(
-                                        width: getProportionateScreenWidth(15),
-                                      ),
-                                      DashboardTextCards(
-                                          title:
-                                              '${value.todayEarning?.hourTotal}',
-                                          subtitle: 'Total Hours'),
-                                    ],
+
+                                if (value.todayEarning != null && UserSimplePreference.checkStaffPermission("STATISTICS")) ...[
+                                  Text(
+                                    "Today's",
+                                    style: GoogleFonts.poppins(
+                                        fontSize: 16,
+                                        color: primaryOrange,
+                                        fontWeight: FontWeight.w700),
                                   ),
-                                ),
-                                SizedBox(
-                                  height: getProportionateScreenHeight(25),
-                                ),
-                              ],
-
-                              if (value.weeklyEarning != null  && UserSimplePreference.checkStaffPermission("STATISTICS")) ...[
-                                Text(
-                                  "Weekly",
-                                  style: GoogleFonts.poppins(
-                                      fontSize: 16,
-                                      color: primaryOrange,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                                SizedBox(
-                                  height: getProportionateScreenHeight(19),
-                                ),
-                                Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 5),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      DashboardTextCards(
-                                          title:
-                                              '₹${value.weeklyEarning?.totalEarning}',
-                                          subtitle: 'Earnings'),
-                                      SizedBox(
-                                        width: getProportionateScreenWidth(15),
-                                      ),
-                                      DashboardTextCards(
-                                          title:
-                                              '${value.weeklyEarning?.bookingCount}',
-                                          subtitle: 'Bookings'),
-                                      SizedBox(
-                                        width: getProportionateScreenWidth(15),
-                                      ),
-                                      DashboardTextCards(
-                                          title:
-                                              '${value.weeklyEarning?.hourTotal}',
-                                          subtitle: 'Total Hours'),
-                                    ],
+                                  SizedBox(
+                                    height: getProportionateScreenHeight(19),
                                   ),
-                                ),
-                                SizedBox(
-                                  height: getProportionateScreenHeight(25),
-                                ),
-                              ],
-
-                              Row(
-                                children: [
-                                 
-                                  if(UserSimplePreference.checkStaffPermission("ADD_FIELD"))
-                                  Flexible(
-                                    flex: 1,
-                                    fit: FlexFit.tight,
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        pushScreen(context,
-                                            withNavBar: false,
-                                            screen: const AddFieldPage());
-                                      },
-                                      child: Container(
-                                        alignment: Alignment.center,
-                                        padding: EdgeInsets.symmetric(
-                                            vertical:
-                                                getProportionateScreenHeight(
-                                                    10)),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          color: primaryOrange,
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(horizontal: 5),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        DashboardTextCards(
+                                            title:
+                                                '₹${value.todayEarning?.totalEarning}',
+                                            subtitle: 'Earnings'),
+                                        SizedBox(
+                                          width: getProportionateScreenWidth(15),
                                         ),
-                                        child: Text(
-                                          'ADD FIELD',
-                                          style: GoogleFonts.poppins(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w600,
-                                              fontSize: 12),
+                                        DashboardTextCards(
+                                            title:
+                                                '${value.todayEarning?.bookingCount}',
+                                            subtitle: 'Bookings'),
+                                        SizedBox(
+                                          width: getProportionateScreenWidth(15),
                                         ),
-                                      ),
+                                        DashboardTextCards(
+                                            title:
+                                                '${value.todayEarning?.hourTotal}',
+                                            subtitle: 'Total Hours'),
+                                      ],
                                     ),
                                   ),
-
-                                  if(UserSimplePreference.checkStaffPermission("ADD_FIELD") && UserSimplePreference.checkStaffPermission("OFFLINE_BOOKING"))
-                                    SizedBox(
-                                    width: getProportionateScreenWidth(16),
-                                  ),
-
-                                  if(UserSimplePreference.checkStaffPermission("OFFLINE_BOOKING"))
-                                    Flexible(
-                                    flex: 1,
-                                    fit: FlexFit.tight,
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        pushScreen(context,
-                                            screen: const OfflineBookingPage(),
-                                            withNavBar: false).whenComplete((){
-                                          Provider.of<OfflineBookingProvider>(context,
-                                              listen: false).clear(context);
-                                        });
-                                      },
-                                      child: Container(
-                                        alignment: Alignment.center,
-                                        padding: EdgeInsets.symmetric(
-                                            vertical:
-                                                getProportionateScreenHeight(
-                                                    10)),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          color: primaryOrange,
-                                        ),
-                                        child: Text(
-                                          'OFFLINE BOOKING',
-                                          style: GoogleFonts.poppins(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w600,
-                                              fontSize: 12),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-
-                              if(UserSimplePreference.checkStaffPermission("VIEW_FIELD_BOOKINGS"))
-                                ...[
                                   SizedBox(
                                     height: getProportionateScreenHeight(25),
                                   ),
-                                  if (value.ongoingBookings.isEmpty)
-                                    const Center(
-                                        child: Text("No ongoing bookings",
-                                            style: TextStyle(color: Colors.grey))),
-                                  if (value.ongoingBookings.isNotEmpty)
-                                    OngoingMatchesSlider(
-                                        onGoingBookings: value.ongoingBookings),
-                              ],
+                                ],
 
-                              SizedBox(
-                                height: getProportionateScreenHeight(16),
-                              ),
+                                if (value.weeklyEarning != null  && UserSimplePreference.checkStaffPermission("STATISTICS")) ...[
+                                  Text(
+                                    "Weekly",
+                                    style: GoogleFonts.poppins(
+                                        fontSize: 16,
+                                        color: primaryOrange,
+                                        fontWeight: FontWeight.w700),
+                                  ),
+                                  SizedBox(
+                                    height: getProportionateScreenHeight(19),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(horizontal: 5),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        DashboardTextCards(
+                                            title:
+                                                '₹${value.weeklyEarning?.totalEarning}',
+                                            subtitle: 'Earnings'),
+                                        SizedBox(
+                                          width: getProportionateScreenWidth(15),
+                                        ),
+                                        DashboardTextCards(
+                                            title:
+                                                '${value.weeklyEarning?.bookingCount}',
+                                            subtitle: 'Bookings'),
+                                        SizedBox(
+                                          width: getProportionateScreenWidth(15),
+                                        ),
+                                        DashboardTextCards(
+                                            title:
+                                                '${value.weeklyEarning?.hourTotal}',
+                                            subtitle: 'Total Hours'),
+                                      ],
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: getProportionateScreenHeight(25),
+                                  ),
+                                ],
 
-                              if(UserSimplePreference.checkStaffPermission("VIEW_FIELDS"))
-                              ...[
-                                MyFieldsSlider(fields: value.fields),
-                                SizedBox(
-                                  height: getProportionateScreenHeight(20),
+                                Row(
+                                  children: [
+
+                                    if(UserSimplePreference.checkStaffPermission("ADD_FIELD"))
+                                    Flexible(
+                                      flex: 1,
+                                      fit: FlexFit.tight,
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          pushScreen(context,
+                                              withNavBar: false,
+                                              screen: const AddFieldPage());
+                                        },
+                                        child: Container(
+                                          alignment: Alignment.center,
+                                          padding: EdgeInsets.symmetric(
+                                              vertical:
+                                                  getProportionateScreenHeight(
+                                                      10)),
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            color: primaryOrange,
+                                          ),
+                                          child: Text(
+                                            'ADD FIELD',
+                                            style: GoogleFonts.poppins(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 12),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+
+                                    if(UserSimplePreference.checkStaffPermission("ADD_FIELD") && UserSimplePreference.checkStaffPermission("OFFLINE_BOOKING"))
+                                      SizedBox(
+                                      width: getProportionateScreenWidth(16),
+                                    ),
+
+                                    if(UserSimplePreference.checkStaffPermission("OFFLINE_BOOKING"))
+                                      Flexible(
+                                      flex: 1,
+                                      fit: FlexFit.tight,
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          pushScreen(context,
+                                              screen: const OfflineBookingPage(),
+                                              withNavBar: false).whenComplete((){
+                                            Provider.of<OfflineBookingProvider>(context,
+                                                listen: false).clear(context);
+                                          });
+                                        },
+                                        child: Container(
+                                          alignment: Alignment.center,
+                                          padding: EdgeInsets.symmetric(
+                                              vertical:
+                                                  getProportionateScreenHeight(
+                                                      10)),
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            color: primaryOrange,
+                                          ),
+                                          child: Text(
+                                            'OFFLINE BOOKING',
+                                            style: GoogleFonts.poppins(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 12),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
 
-                              if(UserSimplePreference.checkStaffPermission("VIEW_EVENTS"))
+                                if(UserSimplePreference.checkStaffPermission("VIEW_FIELD_BOOKINGS"))
+                                  ...[
+                                    SizedBox(
+                                      height: getProportionateScreenHeight(25),
+                                    ),
+                                    if (value.ongoingBookings.isEmpty)
+                                      const Center(
+                                          child: Text("No ongoing bookings",
+                                              style: TextStyle(color: Colors.grey))),
+                                    if (value.ongoingBookings.isNotEmpty)
+                                      OngoingMatchesSlider(
+                                          onGoingBookings: value.ongoingBookings),
+                                ],
+
+                                SizedBox(
+                                  height: getProportionateScreenHeight(16),
+                                ),
+
+                                if(UserSimplePreference.checkStaffPermission("VIEW_FIELDS"))
+                                ...[
+                                  MyFieldsSlider(fields: value.fields),
+                                  SizedBox(
+                                    height: getProportionateScreenHeight(20),
+                                  ),
+                                ],
+
+                                if(UserSimplePreference.checkStaffPermission("VIEW_EVENTS"))
+                                  ...[
+                                    Text(
+                                      'Events',
+                                      style: GoogleFonts.poppins(
+                                          fontSize: 16,
+                                          color: Colors.black,
+                                          fontWeight: FontWeight.w600),
+                                    ),
+                                    SizedBox(
+                                      height: getProportionateScreenHeight(12),
+                                    ),
+                                    if (value.upcomingEvents.isEmpty)
+                                      const Center(
+                                          child: Text("No events created",
+                                              style: TextStyle(color: Colors.grey))),
+                                    if (value.upcomingEvents.isNotEmpty)
+                                      EventsSlider(
+                                          upcomingEvents: value.upcomingEvents),
+                                    SizedBox(
+                                      height: getProportionateScreenHeight(20),
+                                    ),
+
+                                    if(UserSimplePreference.checkStaffPermission("ADD_EVENT"))
+                                    GestureDetector(
+                                      onTap: () {
+                                        pushScreen(context,
+                                            screen: const CreateEventPage(),
+                                            withNavBar: false);
+                                      },
+                                      child: Container(
+                                        alignment: Alignment.center,
+                                        padding: EdgeInsets.symmetric(
+                                            vertical:
+                                            getProportionateScreenHeight(10)),
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(8),
+                                          color: primaryOrange,
+                                        ),
+                                        child: Text(
+                                          'CREATE EVENT',
+                                          style: GoogleFonts.poppins(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 12),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                                SizedBox(
+                                  height: getProportionateScreenHeight(16),
+                                ),
+                                // const TodaysBookingList()
+
+                                if(UserSimplePreference.checkStaffPermission("VIEW_FIELD_BOOKINGS"))
                                 ...[
                                   Text(
-                                    'Events',
+                                    'Upcoming Bookings',
                                     style: GoogleFonts.poppins(
                                         fontSize: 16,
                                         color: Colors.black,
@@ -427,92 +491,39 @@ class _VendorDashboardState extends State<VendorDashboard> {
                                   SizedBox(
                                     height: getProportionateScreenHeight(12),
                                   ),
-                                  if (value.upcomingEvents.isEmpty)
+                                  if (value.todayBookings.isEmpty)
                                     const Center(
-                                        child: Text("No events created",
+                                        child: Text("There is no booking today",
                                             style: TextStyle(color: Colors.grey))),
-                                  if (value.upcomingEvents.isNotEmpty)
-                                    EventsSlider(
-                                        upcomingEvents: value.upcomingEvents),
-                                  SizedBox(
-                                    height: getProportionateScreenHeight(20),
-                                  ),
-                                  
-                                  if(UserSimplePreference.checkStaffPermission("ADD_EVENT"))
-                                  GestureDetector(
-                                    onTap: () {
-                                      pushScreen(context,
-                                          screen: const CreateEventPage(),
-                                          withNavBar: false);
-                                    },
-                                    child: Container(
-                                      alignment: Alignment.center,
-                                      padding: EdgeInsets.symmetric(
-                                          vertical:
-                                          getProportionateScreenHeight(10)),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(8),
-                                        color: primaryOrange,
-                                      ),
-                                      child: Text(
-                                        'CREATE EVENT',
-                                        style: GoogleFonts.poppins(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 12),
-                                      ),
+                                  if (value.todayBookings.isNotEmpty)
+                                    SizedBox(
+                                      // height: SizeConfig.screenHeight * 0.2,
+                                      child: ListView.builder(
+                                          padding: EdgeInsets.zero,
+                                          physics: NeverScrollableScrollPhysics(),
+                                          shrinkWrap: true,
+                                          itemCount: value.todayBookings.length,
+                                          itemBuilder: (context, index) {
+                                            return GestureDetector(
+                                              onTap: () {
+                                                pushScreen(context,
+                                                    screen: BookingDetailPage(
+                                                      bookingId: value
+                                                          .todayBookings[index].id,
+                                                    ),
+                                                    withNavBar: false);
+                                              },
+                                              child: todayBooking(
+                                                  value.todayBookings[index]),
+                                            );
+                                          }),
                                     ),
-                                  ),
-                              ],
-                              SizedBox(
-                                height: getProportionateScreenHeight(16),
-                              ),
-                              // const TodaysBookingList()
-                              
-                              if(UserSimplePreference.checkStaffPermission("VIEW_FIELD_BOOKINGS"))
-                              ...[
-                                Text(
-                                  'Upcoming Bookings',
-                                  style: GoogleFonts.poppins(
-                                      fontSize: 16,
-                                      color: Colors.black,
-                                      fontWeight: FontWeight.w600),
-                                ),
+                                ],
                                 SizedBox(
-                                  height: getProportionateScreenHeight(12),
+                                  height: getProportionateScreenHeight(160),
                                 ),
-                                if (value.todayBookings.isEmpty)
-                                  const Center(
-                                      child: Text("There is no booking today",
-                                          style: TextStyle(color: Colors.grey))),
-                                if (value.todayBookings.isNotEmpty)
-                                  SizedBox(
-                                    // height: SizeConfig.screenHeight * 0.2,
-                                    child: ListView.builder(
-                                        padding: EdgeInsets.zero,
-                                        physics: NeverScrollableScrollPhysics(),
-                                        shrinkWrap: true,
-                                        itemCount: value.todayBookings.length,
-                                        itemBuilder: (context, index) {
-                                          return GestureDetector(
-                                            onTap: () {
-                                              pushScreen(context,
-                                                  screen: BookingDetailPage(
-                                                    bookingId: value
-                                                        .todayBookings[index].id,
-                                                  ),
-                                                  withNavBar: false);
-                                            },
-                                            child: todayBooking(
-                                                value.todayBookings[index]),
-                                          );
-                                        }),
-                                  ),
                               ],
-                              SizedBox(
-                                height: getProportionateScreenHeight(160),
-                              ),
-                            ],
+                            ),
                           ),
                         ),
                       ),

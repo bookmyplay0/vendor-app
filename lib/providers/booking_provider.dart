@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:futsal_arena_vendor/services/booking_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/vendor_bookings_model.dart';
 import 'package:http/http.dart' as http;
 import '../models/booking_model.dart';
+import '../services/booking_service.dart';
 import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
 import 'field_provider.dart';

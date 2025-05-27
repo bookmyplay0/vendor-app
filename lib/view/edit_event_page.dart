@@ -2,14 +2,15 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/event_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
+
+import '../providers/event_provider.dart';
+import '../utils/constants.dart';
+import '../utils/shared_preferences.dart';
+import '../utils/size_config.dart';
 
 class EditEventPage extends StatefulWidget {
   const EditEventPage({super.key});
@@ -814,6 +815,18 @@ class _EditEventPageState extends State<EditEventPage> {
                                   ),
                                 ),
                                 onPressed: () {
+                                  FocusScope.of(context).unfocus();
+
+                                  if(eventProviderModel.currentEvent!.eventTitle.isEmpty){
+                                    showToast("Enter event title",isError:true);
+                                    return;
+                                  }
+
+                                  if(eventProviderModel.currentEvent!.description.isEmpty){
+                                    showToast("Enter event description",isError: true);
+                                    return;
+                                  }
+
                                   eventProviderModel.updateEvent(context);
                                 },
                                 child: Text(

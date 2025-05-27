@@ -3,13 +3,13 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/staff/models/staff_model.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
+import '../../../utils/constants.dart';
 import '../../../utils/size_config.dart';
 import '../manage_staff.dart';
+import '../models/staff_model.dart';
 
 class StaffView extends StatelessWidget{
   StaffModel staffModel;

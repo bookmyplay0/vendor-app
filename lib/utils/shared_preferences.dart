@@ -1,7 +1,8 @@
 import 'dart:convert';
 
-import 'package:futsal_arena_vendor/view/myvendor/my_vendor_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../view/myvendor/my_vendor_model.dart';
 
 class UserSimplePreference {
   static SharedPreferences? _preferences;

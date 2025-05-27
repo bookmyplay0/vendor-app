@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/add_field_provider.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
-import 'package:futsal_arena_vendor/widgets/location_card.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import '../providers/add_field_provider.dart';
 import '../providers/gmap_provider.dart';
 import 'package:provider/provider.dart';
 
 import '../utils/constants.dart';
+import '../utils/size_config.dart';
+import '../widgets/location_card.dart';
 
 class Gmap extends StatefulWidget {
   bool isEditing=false;

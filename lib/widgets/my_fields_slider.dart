@@ -1,13 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/my_fields_provider.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
-import 'package:futsal_arena_vendor/view/my_fields_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import '../models/dashboard_model.dart';
+import '../providers/my_fields_provider.dart';
 import '../utils/constants.dart';
+import '../utils/size_config.dart';
+import '../view/my_fields_page.dart';
 
 class MyFieldsSlider extends StatefulWidget {
   final List<Field> fields;

@@ -1,14 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/booking_provider.dart';
-import 'package:futsal_arena_vendor/providers/offline_booking_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+
+import '../providers/booking_provider.dart';
+import '../providers/offline_booking_provider.dart';
+import '../utils/constants.dart';
+import '../utils/shared_preferences.dart';
+import '../utils/size_config.dart';
 
 class ConfirmOfflineBookingPage extends StatefulWidget {
   const ConfirmOfflineBookingPage({super.key});
@@ -468,7 +469,11 @@ class _ConfirmOfflineBookingPageState extends State<ConfirmOfflineBookingPage> {
 
                     Provider.of<BookingProvider>(context, listen: false)
                         .getBookingDetails(vendorId.toString(),
-                        provider.currentBookingDetails!.id.toString());
+                        provider.currentBookingDetails!.id.toString()).then((value){
+                    }).onError((error,stack){
+                      showToast(error.toString(),isError:true);
+                      Navigator.of(context).pop();
+                    });
                     provider.clear(context);
                     return null;
                   });

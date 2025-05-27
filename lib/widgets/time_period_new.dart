@@ -1,7 +1,7 @@
 // import 'package:flutter/material.dart';
-// import 'package:futsal_arena_vendor/providers/time_period_provider.dart';
-// import 'package:futsal_arena_vendor/utils/constants.dart';
-// import 'package:futsal_arena_vendor/utils/size_config.dart';
+// import 'package:RegisterMyPlayOwner/providers/time_period_provider.dart';
+// import 'package:RegisterMyPlayOwner/utils/constants.dart';
+// import 'package:RegisterMyPlayOwner/utils/size_config.dart';
 // import 'package:google_fonts/google_fonts.dart';
 // import 'package:provider/provider.dart';
 //

@@ -2,15 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:futsal_arena_vendor/providers/auth_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
-import 'package:futsal_arena_vendor/view/verify_otp_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
 
 import '../firebase_notification_service.dart';
+import '../providers/auth_provider.dart';
+import '../utils/constants.dart';
 import '../widgets/custom_button.dart';
 
 class LoginPage extends StatefulWidget {

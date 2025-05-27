@@ -2,17 +2,16 @@
 
 
 
+import 'package:RegisterMyPlayOwner/view/staff/widgets/custom_search.dart';
 import 'package:contacts_service/contacts_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/booking_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/staff/models/contact_model.dart';
-import 'package:futsal_arena_vendor/view/staff/widgets/custom_search.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../../utils/constants.dart';
 import '../../utils/size_config.dart';
+import 'models/contact_model.dart';
 
 class ContactPickerScreen extends StatefulWidget {
   @override

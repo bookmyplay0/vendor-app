@@ -4,9 +4,10 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/notifications/notification_model.dart';
 import 'package:intl/intl.dart';
+
+import '../../utils/constants.dart';
+import 'notification_model.dart';
 
 class NotificationItem extends StatelessWidget{
   NotificationModel notificationData;

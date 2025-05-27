@@ -2,16 +2,15 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/event_model.dart';
-import 'package:futsal_arena_vendor/providers/field_provider.dart';
-import 'package:futsal_arena_vendor/providers/time_provider.dart';
-import 'package:futsal_arena_vendor/services/event_service.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../models/event_model.dart';
+import '../services/event_service.dart';
 import '../utils/constants.dart';
+import 'field_provider.dart';
 
 class EventProvider extends ChangeNotifier {
   final imgPicker = ImagePicker();
@@ -79,11 +78,6 @@ class EventProvider extends ChangeNotifier {
 
   //Event service function call for creating vendor
   Future<void> createEvent(BuildContext context) async {
-    if (imgFile == null) {
-      showToast('Please select an image');
-      return;
-    }
-
     if (fieldId == -1) {
       showToast('Please select a field');
       return;
@@ -91,6 +85,11 @@ class EventProvider extends ChangeNotifier {
 
     if (eventTitle.isEmpty) {
       showToast('Please enter a title');
+      return;
+    }
+
+    if (description.isEmpty) {
+      showToast('Please enter a description');
       return;
     }
 
@@ -134,8 +133,9 @@ class EventProvider extends ChangeNotifier {
       return;
     }
 
-    if (description.isEmpty) {
-      showToast('Please enter a description');
+
+    if (imgFile == null) {
+      showToast('Please select an image');
       return;
     }
 

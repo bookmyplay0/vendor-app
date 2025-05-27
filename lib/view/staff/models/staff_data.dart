@@ -1,11 +1,10 @@
 
 
 
-
-import 'package:futsal_arena_vendor/view/staff/models/staff_event_model.dart';
-import 'package:futsal_arena_vendor/view/staff/models/staff_field.dart';
-import 'package:futsal_arena_vendor/view/staff/models/staff_model.dart';
-import 'package:futsal_arena_vendor/view/staff/models/staff_role.dart';
+import 'package:RegisterMyPlayOwner/view/staff/models/staff_event_model.dart';
+import 'package:RegisterMyPlayOwner/view/staff/models/staff_field.dart';
+import 'package:RegisterMyPlayOwner/view/staff/models/staff_model.dart';
+import 'package:RegisterMyPlayOwner/view/staff/models/staff_role.dart';
 
 class StaffData{
   StaffModel? staff;

@@ -16,16 +16,16 @@ import 'package:flutter/foundation.dart'
 /// ```
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
-    if (kIsWeb) {
-      return web;
-    }
+    // if (kIsWeb) {
+    //   return web;
+    // }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
         return ios;
-      case TargetPlatform.macOS:
-        return macos;
+      // case TargetPlatform.macOS:
+      //   return macos;
       case TargetPlatform.windows:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for windows - '
@@ -43,41 +43,37 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAEVjgHm-RSWW87Xd5aUHfX8SYORHQh7C8',
-    appId: '1:291285145587:web:aa30ae555f0da2602ce486',
-    messagingSenderId: '291285145587',
-    projectId: 'bookmyplay-5097b',
-    authDomain: 'bookmyplay-5097b.firebaseapp.com',
-    storageBucket: 'bookmyplay-5097b.appspot.com',
-    measurementId: 'G-NRRKK4WNKY',
-  );
+  // static const FirebaseOptions web = FirebaseOptions(
+  //   apiKey: 'AIzaSyAEVjgHm-RSWW87Xd5aUHfX8SYORHQh7C8',
+  //   appId: '1:291285145587:web:aa30ae555f0da2602ce486',
+  //   messagingSenderId: '291285145587',
+  //   projectId: 'bookmyplay-5097b',
+  //   authDomain: 'bookmyplay-5097b.firebaseapp.com',
+  //   storageBucket: 'bookmyplay-5097b.appspot.com',
+  //   measurementId: 'G-NRRKK4WNKY',
+  // );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCXs1I1C40t1sWdTokd_8OTUHHZg1kHlso',
-    appId: '1:291285145587:android:b9bc31accd866ad82ce486',
-    messagingSenderId: '291285145587',
-    projectId: 'bookmyplay-5097b',
-    storageBucket: 'bookmyplay-5097b.appspot.com',
+    apiKey: 'AIzaSyAMEI8HeIRYFcwkK79hQMCn3D5jCo9EJNQ',
+    appId: '1:376105164508:android:47700c6141744a41adde19',
+    messagingSenderId: '376105164508',
+    projectId: 'bookmyplay-18824',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyD9gEQie06bq1DUHM4hvBE2nuQAh_LkiuA',
+    apiKey: 'AIzaSyArVeN3T0t0-o8lo6gOGFTM2ViJQyfHwkQ',
     appId: '1:291285145587:ios:ec9cfd6df4805f2e2ce486',
-    messagingSenderId: '291285145587',
-    projectId: 'bookmyplay-5097b',
-    storageBucket: 'bookmyplay-5097b.appspot.com',
-    iosClientId: '291285145587-904qk3lls6tgnvub5ghit47cocfhce3f.apps.googleusercontent.com',
-    iosBundleId: 'com.ifstatic.futsalArenaVendor',
+    messagingSenderId: '376105164508',
+    projectId: 'bookmyplay-18824',
   );
-
-  static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyD9gEQie06bq1DUHM4hvBE2nuQAh_LkiuA',
-    appId: '1:291285145587:ios:a98824dc88736ce72ce486',
-    messagingSenderId: '291285145587',
-    projectId: 'bookmyplay-5097b',
-    storageBucket: 'bookmyplay-5097b.appspot.com',
-    iosClientId: '291285145587-8efs35u7n3v04vtu4irnck975boukekr.apps.googleusercontent.com',
-    iosBundleId: 'com.ifstatic.futsalArenaVendor.RunnerTests',
-  );
+  //
+  // static const FirebaseOptions macos = FirebaseOptions(
+  //   apiKey: 'AIzaSyD9gEQie06bq1DUHM4hvBE2nuQAh_LkiuA',
+  //   appId: '1:291285145587:ios:a98824dc88736ce72ce486',
+  //   messagingSenderId: '291285145587',
+  //   projectId: 'bookmyplay-5097b',
+  //   storageBucket: 'bookmyplay-5097b.appspot.com',
+  //   iosClientId: '291285145587-8efs35u7n3v04vtu4irnck975boukekr.apps.googleusercontent.com',
+  //   iosBundleId: 'com.BookMyPlayOwner.futsalArenaVendor.RunnerTests',
+  // );
 }

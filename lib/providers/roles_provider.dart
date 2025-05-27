@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/role_model.dart';
+import '../models/role_model.dart';
 import '../services/role_service.dart';
 
 class RoleProvider extends ChangeNotifier {

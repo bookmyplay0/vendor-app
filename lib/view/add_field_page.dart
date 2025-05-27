@@ -1,19 +1,19 @@
 import 'dart:io';
 
+import 'package:RegisterMyPlayOwner/view/permission_handler.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:futsal_arena_vendor/models/field_model.dart';
-import 'package:futsal_arena_vendor/providers/add_field_provider.dart';
-import 'package:futsal_arena_vendor/providers/gmap_provider.dart';
-import 'package:futsal_arena_vendor/providers/my_fields_provider.dart';
-import 'package:futsal_arena_vendor/services/vendor_details_services.dart';
-import 'package:futsal_arena_vendor/view/field_details_page.dart';
-import 'package:futsal_arena_vendor/view/google_map.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
+import '../models/field_model.dart';
+import '../providers/add_field_provider.dart';
+import '../providers/gmap_provider.dart';
+import '../providers/my_fields_provider.dart';
+import '../services/vendor_details_services.dart';
 import '../utils/constants.dart';
 import '../utils/size_config.dart';
+import 'google_map.dart';
 
 class AddFieldPage extends StatefulWidget {
   const AddFieldPage({Key? key}) : super(key: key);
@@ -143,8 +143,18 @@ class _AddFieldPageState extends State<AddFieldPage> {
                           width: SizeConfig.screenWidth * 0.42,
                           margin: const EdgeInsets.symmetric(vertical: 10),
                           child: TextField(
-                            onTap: () {
-                              pushScreen(context, screen: Gmap(false));
+                            onTap: () async{
+                              bool granted = await PermissionHelper.checkLocationPermission(
+                                context: context,
+                                onPermissionGranted: () {
+                                  Navigator.of(context).pop();
+                                  pushScreen(context, screen: Gmap(false));
+                                },
+                              );
+
+                              if(granted){
+                                pushScreen(context, screen: Gmap(false));
+                              }
                             },
                             onChanged: (value) {
                               provider.address =
@@ -238,16 +248,16 @@ class _AddFieldPageState extends State<AddFieldPage> {
                         return Row(
                           children: [
                             Checkbox(
-                              value: provider.amenities.contains(index),
+                              value: provider.amenities.contains(amenities[index].id),
                               activeColor: primaryOrange,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(4.0),
                               ),
                               onChanged: (value) {
                                 if (value != null && value) {
-                                  provider.addAmenity(index);
+                                  provider.addAmenity(amenities[index].id);
                                 } else {
-                                  provider.removeAmenity(index);
+                                  provider.removeAmenity(amenities[index].id);
                                 }
                                 setState(() {});
                               },
@@ -306,7 +316,7 @@ class _AddFieldPageState extends State<AddFieldPage> {
                     padding: EdgeInsets.fromLTRB(20, 30, 0, 0),
                     child: Align(
                         alignment: Alignment.centerLeft,
-                        child: Text('Upload Images or Videos',
+                        child: Text('Upload Images',
                             style: TextStyle(
                                 fontSize: 16,
                                 color: Color(0xFF1E1E1E),
@@ -379,8 +389,24 @@ class _AddFieldPageState extends State<AddFieldPage> {
                                       borderRadius: BorderRadius.circular(4.5),
                                     ),
                                   ),
-                                  onPressed: () {
+                                  onPressed: () async{
                                     provider.openGallery();
+
+                                    //
+                                    // bool granted = await PermissionHelper.checkCameraAndGalleryPermissions(
+                                    //   context: context,
+                                    //   onPermissionGranted: () {
+                                    //     Navigator.of(context).pop();
+                                    //     Future.delayed(Duration(microseconds: 500),(){
+                                    //     });
+                                    //   },
+                                    // );
+                                    //
+                                    // if(granted){
+                                    //   Future.delayed(Duration(microseconds: 500),(){
+                                    //     provider.openGallery();
+                                    //   });
+                                    // }
                                   },
                                   child: const Text("Choose File",
                                       style: TextStyle(
@@ -399,6 +425,26 @@ class _AddFieldPageState extends State<AddFieldPage> {
                       if(isLoading){
                         return;
                       }
+
+                      if(provider.fieldName.isEmpty){
+                        showToast("Enter field name",isError: true);
+                        return;
+                      }
+
+                      if(provider.address.isEmpty){
+                        showToast("Enter field address",isError: true);
+                        return;
+                      }
+
+                      if(provider.hourlyRate<=0){
+                        showToast("Enter hourly rate",isError: true);
+                        return;
+                      }
+
+                      if(provider.content.isEmpty){
+                        showToast("Select Image",isError: true);
+                      }
+
                       if(!provider.imgUploading){
                         setState(() {
                           isLoading=true;

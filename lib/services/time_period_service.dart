@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'dart:developer';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 
 import '../models/time_period_model.dart';
+import '../utils/constants.dart';
+import '../utils/shared_preferences.dart';
 
 class TimePeriodService {
   Future<List<TimeModel>> fetchTimeslotsFromAPI(

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/roles_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/add_role_page.dart';
-import 'package:futsal_arena_vendor/view/edit_role_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
+
+import '../providers/roles_provider.dart';
+import '../utils/constants.dart';
+import '../view/add_role_page.dart';
+import '../view/edit_role_page.dart';
 
 class RolesTabView extends StatefulWidget {
   const RolesTabView({super.key});

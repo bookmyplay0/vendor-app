@@ -1,15 +1,16 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/event_model.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/event_details_page.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'dart:developer';
 
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+
+import '../models/event_model.dart';
+import '../utils/constants.dart';
+import '../utils/shared_preferences.dart';
+import '../view/event_details_page.dart';
 
 class EventService {
   static Future<EventModel> createVendorEvent({

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:futsal_arena_vendor/providers/wallet_transaction_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/widgets/withdraw_bottom_sheet.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../providers/wallet_transaction_provider.dart';
+import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
 import '../utils/size_config.dart';
 import '../widgets/transaction_card.dart';
+import '../widgets/withdraw_bottom_sheet.dart';
 import 'edit_bank_details_page.dart';
 
 class WalletTransactionsPage extends StatefulWidget {
@@ -223,13 +223,19 @@ class _WalletTransactionsPageState extends State<WalletTransactionsPage> {
                         child: Text("No transactions",
                             style: TextStyle(color: Colors.grey)));
                   }
-                  return ListView.builder(
-                      controller: _scrollController,
-                      itemCount: value.transactionList.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return TransactionCard(
-                            transactionModel: value.transactionList[index]);
-                      });
+                  return RefreshIndicator(
+                    color: primaryOrange,
+                    onRefresh: ()async{
+                      await Provider.of<WalletTransactionProvider>(context, listen: false).checkID();
+                    },
+                    child: ListView.builder(
+                        controller: _scrollController,
+                        itemCount: value.transactionList.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return TransactionCard(
+                              transactionModel: value.transactionList[index]);
+                        }),
+                  );
                 }),
               ),
             )

@@ -22,6 +22,7 @@ class _WithdrawPageState extends State<WithdrawPage> {
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         leading: IconButton(

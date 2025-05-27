@@ -2,23 +2,21 @@
 
 
 
+import 'package:RegisterMyPlayOwner/view/staff/service/staff_provider.dart';
+import 'package:RegisterMyPlayOwner/view/staff/widgets/permission_item.dart';
+import 'package:RegisterMyPlayOwner/view/staff/widgets/slectable_chip.dart';
+import 'package:RegisterMyPlayOwner/view/staff/widgets/staff_event.dart';
+import 'package:RegisterMyPlayOwner/view/staff/widgets/staff_field.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/providers/booking_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/utils/custom_exception.dart';
-import 'package:futsal_arena_vendor/view/staff/models/contact_model.dart';
-import 'package:futsal_arena_vendor/view/staff/models/staff_permission.dart';
-import 'package:futsal_arena_vendor/view/staff/service/staff_provider.dart';
-import 'package:futsal_arena_vendor/view/staff/widgets/permission_item.dart';
-import 'package:futsal_arena_vendor/view/staff/widgets/slectable_chip.dart';
-import 'package:futsal_arena_vendor/view/staff/widgets/staff_event.dart';
-import 'package:futsal_arena_vendor/view/staff/widgets/staff_field.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
+import '../../utils/constants.dart';
+import '../../utils/custom_exception.dart';
 import '../../utils/size_config.dart';
 import 'contact_picker.dart';
+import 'models/contact_model.dart';
 
 class ManageStaff extends StatefulWidget{
   int staffId;

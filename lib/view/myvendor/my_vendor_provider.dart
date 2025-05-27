@@ -3,13 +3,13 @@
 
 
 import 'package:flutter/cupertino.dart';
-import 'package:futsal_arena_vendor/view/myvendor/my_vendor_model.dart';
-import 'package:futsal_arena_vendor/view/myvendor/my_vendor_service.dart';
-import 'package:futsal_arena_vendor/view/notifications/notification_model.dart';
 
 import '../../utils/custom_exception.dart';
 import '../../utils/result.dart';
 import '../../utils/shared_preferences.dart';
+import '../notifications/notification_model.dart';
+import 'my_vendor_model.dart';
+import 'my_vendor_service.dart';
 
 class MyVendorProvider extends ChangeNotifier{
   //1. Get my vendors
@@ -113,4 +113,24 @@ class MyVendorProvider extends ChangeNotifier{
     }
   }
 
+  //3. Delete vendor account
+  Future<bool>deleteVendorAccount() async{
+    isLoading=true;
+    notifyListeners();
+    final vendorId=await UserSimplePreference.getOriginalVendorId();
+
+    final response = await _myVendorService.deleteVendorAccount(vendorId);
+    switch(response){
+      case Success<bool, CustomException>():
+        print(response.value);
+        isLoading=false;
+        notifyListeners();
+        return response.value;
+      case Failure<bool, CustomException>():
+        print(response.exception.message);
+        isLoading=false;
+        notifyListeners();
+        throw response.exception;
+    }
+  }
 }

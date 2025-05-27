@@ -1,16 +1,17 @@
 import 'dart:convert';
 
+import 'package:RegisterMyPlayOwner/widgets/playing_status.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/booking_detail_page.dart';
-import 'package:futsal_arena_vendor/widgets/playing_status.dart';
 import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import '../models/dashboard_model.dart';
+import '../utils/constants.dart';
 import '../utils/size_config.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+
+import '../view/booking_detail_page.dart';
 
 
 class OngoingMatchesSlider extends StatefulWidget {
@@ -132,7 +133,7 @@ class _OngoingMatchesSliderState extends State<OngoingMatchesSlider> {
                             const SizedBox(width: 10),
                             RefreshingPlayingStatus(
                               endTime:
-                              "${DateFormat('yyyy-MM-dd HH:mm:ss').format(DateTime.parse(booking.bookingDate.toIso8601String()+" "+booking.endTime))}",
+                              "${DateFormat('yyyy-MM-dd HH:mm:ss').format(DateTime.parse(DateFormat("yyyy-MM-dd").format(booking.bookingDate)+" "+booking.endTime))}",
                             ),
                           ],
                         ),

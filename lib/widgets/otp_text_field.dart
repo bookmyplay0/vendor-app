@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/utils/size_config.dart';
 import 'package:pinput/pinput.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../utils/size_config.dart';
 
 class OtpTextField extends StatefulWidget {
   final Function(String val) onCompleted;

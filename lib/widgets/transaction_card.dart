@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/wallet_balance_model.dart';
-import 'package:futsal_arena_vendor/view/transaction_details_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import '../models/wallet_balance_model.dart';
 import '../utils/size_config.dart';
+import '../view/transaction_details_page.dart';
 
 class TransactionCard extends StatelessWidget {
   const TransactionCard({super.key, required this.transactionModel});

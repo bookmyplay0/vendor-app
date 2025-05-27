@@ -1,16 +1,16 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/user_model.dart';
-import 'package:futsal_arena_vendor/providers/user_provider.dart';
-import 'package:futsal_arena_vendor/utils/constants.dart';
-import 'package:futsal_arena_vendor/view/add_new_user.dart';
-import 'package:futsal_arena_vendor/view/edit_user.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../models/user_model.dart';
+import '../providers/user_provider.dart';
+import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
 import '../utils/size_config.dart';
+import '../view/add_new_user.dart';
+import '../view/edit_user.dart';
 
 class UsersTabView extends StatefulWidget {
   const UsersTabView({super.key});

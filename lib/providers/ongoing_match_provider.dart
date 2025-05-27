@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:futsal_arena_vendor/models/ongoing_match_model.dart';
-import 'package:futsal_arena_vendor/providers/field_provider.dart';
+
+import '../models/ongoing_match_model.dart';
+import 'field_provider.dart';
 
 class OngoingMatchProvider extends ChangeNotifier {
   List<OngoingMatchModel> ongoingMatches = [

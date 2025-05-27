@@ -1,20 +1,21 @@
+import 'package:RegisterMyPlayOwner/view/transaction_details_page.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:futsal_arena_vendor/models/booking_detail_model.dart';
-import 'package:futsal_arena_vendor/providers/offline_booking_provider.dart';
-import 'package:futsal_arena_vendor/services/booking_service.dart';
-import 'package:futsal_arena_vendor/utils/shared_preferences.dart';
-import 'package:futsal_arena_vendor/view/main_page.dart';
-import 'package:futsal_arena_vendor/view/transaction_details_page.dart';
 import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
+import '../models/booking_detail_model.dart';
 import '../providers/booking_provider.dart';
+import '../providers/offline_booking_provider.dart';
+import '../services/booking_service.dart';
 import '../utils/constants.dart';
+import '../utils/shared_preferences.dart';
 import '../utils/size_config.dart';
 import '../widgets/dashed_line.dart';
+import '../widgets/refund_summary.dart';
+import 'main_page.dart';
 
 class BookingDetailPage extends StatefulWidget {
   int? bookingId = -1;
@@ -38,6 +39,8 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
   }
 
   bool completedVisible = true;
+  bool isCompleteBookingLoading=false;
+  bool isCancelBookingLoading=false;
 
   @override
   Widget build(BuildContext context) {
@@ -978,25 +981,35 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
                                   //Ask the winner via dialog.
                                   showWinnerSelectionDialog(context,currentBooking.id,currentBooking.user,currentBooking.opponent);
                                 }else{
+                                  setState(() {
+                                    isCompleteBookingLoading=true;
+                                  });
                                   BookingService().markBookingPlayCompleted(
                                       currentBooking.id,-1, context).then((value){
+                                        setState(() {
+                                          isCompleteBookingLoading=false;
+                                        });
                                     Provider.of<OfflineBookingProvider>(context, listen: false)
                                         .setCurrentBookingDetails(widget.bookingId!, context);
+                                  }).onError((error,stack){
+                                    setState(() {
+                                      isCompleteBookingLoading=false;
+                                    });
                                   });
                                 }
                               },
                               child: Container(
                                 margin:
-                                    const EdgeInsets.fromLTRB(0, 5, 0, 10),
+                                EdgeInsets.fromLTRB(0, 5, 0, 10),
                                 padding:
-                                    const EdgeInsets.symmetric(vertical: 16),
+                                EdgeInsets.symmetric(vertical: 16),
                                 width: SizeConfig.screenWidth * 0.90,
                                 decoration: BoxDecoration(
                                   color: primaryOrange,
                                   borderRadius: BorderRadius.circular(15),
                                 ),
-                                child: const Center(
-                                    child: Text('Play completed',
+                                child: Center(
+                                    child: isCompleteBookingLoading?SizedBox(height: 24,width: 24,child: CircularProgressIndicator(color: Colors.white,),):Text('Play completed',
                                         style: TextStyle(
                                             fontSize: 16,
                                             color: Colors.white,
@@ -1005,10 +1018,28 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
                               ),
                             ),
 
+
+                          if(currentBooking!.refund_detail!=null)
+                            Container(
+                              margin: EdgeInsets.symmetric(horizontal: 16,vertical: 10),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text("Refund Details",style: TextStyle(
+                                      fontSize: 16,
+                                      color: Color(0xFF232329),
+                                      fontFamily: 'Poppins',
+                                      fontWeight: FontWeight.w500),),
+                                  SizedBox(height: 10,),
+                                  RefundSummary(currentBooking.refund_detail!),
+                                  SizedBox(height: 10,),
+                                ],
+                              ),
+                            ),
                           if((currentBooking.status == "BOOKED" || currentBooking.status=="PARTIAL") && currentBooking.status!="COMPLETED" && currentBooking.status!="CANCELLED" && currentBooking.status!="VENDOR_CANCELLED")
                             GestureDetector(
                               onTap: () {
-
+                                showCancelBookingDialog(widget.bookingId!,context);
                               },
                               child: Container(
                                 margin:
@@ -1020,8 +1051,8 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(15),
                                 ),
-                                child: const Center(
-                                    child: Text('Cancel Booking',
+                                child: Center(
+                                    child: isCancelBookingLoading?SizedBox(width: 24,height: 24,child: CircularProgressIndicator(color: Colors.white,),):Text('Cancel Booking',
                                         style: TextStyle(
                                             fontSize: 16,
                                             color: Colors.black,
@@ -1123,22 +1154,88 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
                     }else{
                       winnerTeamId=opponent.id;
                     }
+                    setState(()=>isCompleteBookingLoading=true);
                     BookingService().markBookingPlayCompleted(
                         bookingId,winnerTeamId, context).then((value){
+                          setState(()=>isCompleteBookingLoading=false);
                       Navigator.pop(context);
                       Provider.of<OfflineBookingProvider>(context, listen: false)
                           .setCurrentBookingDetails(widget.bookingId!, context);
+                    }).onError((error,stack){
+                      setState(()=>isCompleteBookingLoading=false);
                     });
                   }
                       : null,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: primaryOrange,
                   ),
-                  child: Text("Confirm",style: TextStyle(color: Colors.white),),
+                  child: isCompleteBookingLoading?SizedBox(height: 24,width: 24,child: CircularProgressIndicator(color: Colors.white,),):Text("Confirm",style: TextStyle(color: Colors.white),),
                 ),
               ],
             );
           },
+        );
+      },
+    );
+  }
+
+
+
+  void showCancelBookingDialog(int bookingId,BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: Row(
+            children: [
+              Icon(Icons.warning_amber_rounded, color: Colors.red),
+              SizedBox(width: 8),
+              Text("Cancel Booking"),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                "Are you sure you want to cancel this booking?",
+                style: TextStyle(fontSize: 16),
+              ),
+              SizedBox(height: 12),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text("No", style: TextStyle(color: primaryOrange)),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: primaryOrange,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {
+                Navigator.of(context).pop();
+                setState(() {
+                  isCancelBookingLoading=true;
+                });
+                BookingService().cancelFieldBooking(
+                    bookingId, context).then((value){
+                  setState(() {
+                    isCancelBookingLoading=false;
+                  });
+                  Provider.of<OfflineBookingProvider>(context, listen: false)
+                      .setCurrentBookingDetails(widget.bookingId!, context);
+                }).onError((error,stack){
+                  setState(() {
+                    isCancelBookingLoading=false;
+                  });
+                });
+              },
+              child: Text("Yes, Cancel"),
+            ),
+          ],
         );
       },
     );
