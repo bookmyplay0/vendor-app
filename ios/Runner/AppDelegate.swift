@@ -10,7 +10,7 @@ import Firebase
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     FirebaseApp.configure()
-    GMSServices.provideAPIKey("AIzaSyANygf5u9OOAkuX_-D5NbNGBFZYZa5Cwfo")
+    GMSServices.provideAPIKey("AIzaSyAlhtBafAhTZnfbyzjNiQtmazBUx8lJ43o")
     GeneratedPluginRegistrant.register(with: self)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }

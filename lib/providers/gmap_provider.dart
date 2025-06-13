@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -18,7 +19,7 @@ class ProviderMaps with ChangeNotifier {
   Set<Marker> get markers => _markers;
   GoogleMapController? get mapController => _mapController;
   Position? position;
-  final googleApiKey = "AIzaSyANygf5u9OOAkuX_-D5NbNGBFZYZa5Cwfo";
+  final googleApiKey = Platform.isAndroid?"AIzaSyAMEI8HeIRYFcwkK79hQMCn3D5jCo9EJNQ":"AIzaSyAlhtBafAhTZnfbyzjNiQtmazBUx8lJ43o";
   String finalAddres = "";
   List<dynamic> placesList = [];
 

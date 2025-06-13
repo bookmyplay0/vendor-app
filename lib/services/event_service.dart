@@ -91,6 +91,7 @@ class EventService {
           );
         }
         if (context.mounted) {
+          Navigator.of(context).pop();
           pushScreen(context,
               withNavBar: false, screen: const EventDetailsPage());
         }
@@ -341,6 +342,7 @@ class EventService {
 
   //To delete event
   static Future<void> deleteEvent(int eventId) async {
+    print("Delete event is called");
     try {
       int? vendorId = await UserSimplePreference.getVendorId();
       int? staffId= await UserSimplePreference.getSelectedStaffId();
@@ -354,8 +356,10 @@ class EventService {
         'event_id': eventId.toString(),
       };
 
+      print(body);
       final response = await http.post(Uri.parse(apiUrl), body: body);
 
+      print(response.statusCode);
       if (response.statusCode == 200) {
         final jsonResponse = jsonDecode(response.body);
         final message = jsonResponse['message'];

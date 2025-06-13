@@ -171,6 +171,26 @@ class OfflineBookingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+
+  //to clear
+  void clearFields(BuildContext context) {
+    currentFieldId = null;
+    currentDate = null;
+    currentStartTime = DateTime(
+        DateTime.now().year, DateTime.now().month, DateTime.now().day, 17, 30);
+    currentEndTime = DateTime(
+        DateTime.now().year, DateTime.now().month, DateTime.now().day, 18, 30);
+    currentBookingCustomerName = null;
+    currentBookingTeamName = null;
+    mobile = null;
+    grandTotal = null;
+    currentBillSummary = null;
+    currentField = null;
+    isBookingLoading = false;
+    // timingGrid = null;
+    Provider.of<TimePeriodProvider>(context, listen: false).clear();
+  }
+
   //to clear
   void clear(BuildContext context) {
     currentFieldId = null;

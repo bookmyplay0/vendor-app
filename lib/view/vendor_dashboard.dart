@@ -1,3 +1,4 @@
+import 'package:RegisterMyPlayOwner/providers/add_field_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -36,14 +37,26 @@ class VendorDashboard extends StatefulWidget {
 class _VendorDashboardState extends State<VendorDashboard> {
   late MyVendorProvider _myVendorProvider;
   int selectedStaffId = -1;
+  bool isLoading=false;
 
 
   Future<void> fetchData()async{
+    setState(() {
+      isLoading=true;
+    });
     await Provider.of<EventProvider>(context, listen: false).fetchAllFields();
     await Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
     await Provider.of<DashboardProvider>(context, listen: false).getDashboard();
     await Provider.of<MyFieldsProvider>(context, listen: false)
-        .getAllFields();
+        .getAllFields().then((value){
+      setState(() {
+        isLoading=false;
+      });
+    }).catchError((error){
+      setState(() {
+        isLoading=false;
+      });
+    });
   }
 
 
@@ -73,6 +86,10 @@ class _VendorDashboardState extends State<VendorDashboard> {
             (vendor) => vendor.staff_id == selectedStaffId,
             orElse:()=>_myVendorProvider.vendors.first)
         : null;
+
+    if(isLoading){
+      return Center(child: CircularProgressIndicator(color: primaryOrange,),);
+    }
 
     return Scaffold(
         backgroundColor: Colors.white,
@@ -330,7 +347,8 @@ class _VendorDashboardState extends State<VendorDashboard> {
                                       flex: 1,
                                       fit: FlexFit.tight,
                                       child: GestureDetector(
-                                        onTap: () {
+                                        onTap: () async{
+                                          await Provider.of<AddFieldProvider>(context,listen: false).clearForm();
                                           pushScreen(context,
                                               withNavBar: false,
                                               screen: const AddFieldPage());

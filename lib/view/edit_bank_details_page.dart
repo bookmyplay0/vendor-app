@@ -21,6 +21,7 @@ class _EditBankDetailsPageState extends State<EditBankDetailsPage> {
   TextEditingController aNumber = TextEditingController();
   TextEditingController aName = TextEditingController();
   TextEditingController ifscCode = TextEditingController();
+  bool isLoading=false;
 
   int vendorId = -1;
   checkID() async
@@ -172,7 +173,9 @@ class _EditBankDetailsPageState extends State<EditBankDetailsPage> {
                   ),
                 ],
               ),
-              Row(
+              isLoading?Container(
+                  margin: EdgeInsets.symmetric(vertical: 16),
+                  child: Center(child: CircularProgressIndicator(color: primaryOrange,),)):Row(
                 children: [
                   Flexible(
                     fit: FlexFit.tight,
@@ -220,7 +223,19 @@ class _EditBankDetailsPageState extends State<EditBankDetailsPage> {
                         ),
                       ),
                       onPressed: () {
-                        Provider.of<WalletTransactionProvider>(context,listen: false).getSaveAccount(vendorId.toString(), aName.text, aNumber.text, ifscCode.text,context);
+                        FocusScope.of(context).unfocus();
+                        setState(() {
+                          isLoading=true;
+                        });
+                        Provider.of<WalletTransactionProvider>(context,listen: false).getSaveAccount(vendorId.toString(), aName.text, aNumber.text, ifscCode.text,context).then((value){
+                          setState(() {
+                            isLoading=false;
+                          });
+                        }).catchError((error){
+                          setState(() {
+                            isLoading=false;
+                          });
+                        });
                       },
                     ),
                   ),

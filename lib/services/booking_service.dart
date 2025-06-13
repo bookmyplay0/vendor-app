@@ -95,18 +95,27 @@ class BookingService {
           ),
         );
       }
+
+      print("Inside the data");
+      print(jsonData['code']);
       final data = jsonData['data'];
-      if (context.mounted && jsonData['code'] == "SC_01") {
+      print(jsonData['code']=="SC_01");
+      if (jsonData['code'] == "SC_01") {
+
+        print("ssss");
+        print("Booking id is "+data['id'].toString());
         pushScreen(
           context,
-          screen: BookingDetailPage(bookingId: data['id']),
+          screen: BookingDetailPage(bookingId: int.parse(data['id'].toString())),
           withNavBar: true
         );
         return fetchBookingDetails(data['id'].toString());
       }else{
+        print("In the else");
         throw Exception(jsonData['message']);
       }
     } else {
+      print("In the error");
       throw Exception('Failed to create offline booking');
     }
   }

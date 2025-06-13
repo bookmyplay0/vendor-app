@@ -24,6 +24,7 @@ class BookingProvider extends ChangeNotifier {
     int? vendorId=await UserSimplePreference.getVendorId();
     int? staffId= await UserSimplePreference.getSelectedStaffId();
 
+    print("Getting booking details");
     try {
       var url = Uri.parse(_url);
       var queryParams = {

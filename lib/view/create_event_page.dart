@@ -37,12 +37,12 @@ class _CreateEventPageState extends State<CreateEventPage> {
   final TextEditingController _startTimeController = TextEditingController();
   final TextEditingController _endTimeController = TextEditingController();
 
-  Future<DateTime> _selectDate(BuildContext context) async {
+  Future<DateTime> _selectDate(BuildContext context,DateTime firstDate,DateTime initialDate,DateTime endDate) async {
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: DateTime.now(),
-        firstDate: DateTime(2023, 1),
-        lastDate: DateTime(2101),
+        initialDate: initialDate,
+        firstDate: firstDate,
+        lastDate: endDate,
         builder: (context, child) {
           return Theme(
             data: Theme.of(context).copyWith(
@@ -439,7 +439,7 @@ class _CreateEventPageState extends State<CreateEventPage> {
                                 ),
                                 onTap: () async {
                                   DateTime? pickedDate =
-                                      await _selectDate(context);
+                                      await _selectDate(context,DateTime.now().add(Duration(days: 1)),DateTime.now().add(Duration(days: 1)),DateTime.now().add(Duration(days: 365)));
                                   setState(() {
                                     eventProviderModel.startDate = pickedDate;
                                     _startDateController.text =
@@ -508,7 +508,7 @@ class _CreateEventPageState extends State<CreateEventPage> {
                                 cursorColor: secondaryGrey,
                                 onTap: () async {
                                   DateTime? pickedDate =
-                                      await _selectDate(context);
+                                      await _selectDate(context,eventProviderModel.startDate??DateTime.now().add(Duration(days: 1)),eventProviderModel.startDate??DateTime.now().add(Duration(days: 1)),eventProviderModel.startDate!=null?eventProviderModel.startDate!.add(Duration(days: 365)):DateTime.now().add(Duration(days: 365)));
                                   setState(() {
                                     eventProviderModel.endDate = pickedDate;
                                     _endDateController.text =
@@ -580,7 +580,7 @@ class _CreateEventPageState extends State<CreateEventPage> {
                                     cursorColor: secondaryGrey,
                                     onTap: () async {
                                       DateTime? pickedDate =
-                                          await _selectDate(context);
+                                          await _selectDate(context,eventProviderModel.startDate??DateTime.now(),eventProviderModel.endDate??DateTime.now().add(Duration(days: 1)),eventProviderModel.endDate??DateTime.now().add(Duration(days: 1)));
                                       setState(() {
                                         eventProviderModel.deadline = pickedDate;
                                         _closingDateController.text =

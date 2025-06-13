@@ -21,13 +21,25 @@ class MyEventsPage extends StatefulWidget {
 class _MyEventsPageState extends State<MyEventsPage> {
   final textController = TextEditingController();
   bool allBookings = false;
+  bool isLoading=false;
 
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
+      setState(() {
+        isLoading=true;
+      });
+      Provider.of<EventProvider>(context, listen: false).fetchAllEvents().then((value){
+        setState(() {
+          isLoading=false;
+        });
+      }).onError((error,stack){
+        setState(() {
+          isLoading=false;
+        });
+      });
     });
   }
 
@@ -139,7 +151,7 @@ class _MyEventsPageState extends State<MyEventsPage> {
                   onRefresh: ()async{
                     await provider.fetchAllEvents();
                   },
-                  child: ListView.builder(
+                  child: isLoading?Center(child: CircularProgressIndicator(color: primaryOrange,),):ListView.builder(
                       itemCount: eventProviderModel.allEvents!.length,
                       itemBuilder: (BuildContext context, int index) {
                         return GestureDetector(

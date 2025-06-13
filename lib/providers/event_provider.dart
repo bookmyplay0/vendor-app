@@ -123,6 +123,53 @@ class EventProvider extends ChangeNotifier {
       return;
     }
 
+
+    DateTime now = DateTime.now();
+    DateTime today = DateTime(now.year, now.month, now.day);
+
+// Combine date and time
+    DateTime startDateTime = DateTime(
+      startDate!.year,
+      startDate!.month,
+      startDate!.day,
+      startTime!.hour,
+      startTime!.minute,
+    );
+
+    DateTime endDateTime = DateTime(
+      endDate!.year,
+      endDate!.month,
+      endDate!.day,
+      endTime!.hour,
+      endTime!.minute,
+    );
+
+// Validate all conditions
+    if (startDate!.isAtSameMomentAs(today) || startDate!.isBefore(today)) {
+      showToast('Start date must be after today');
+      return;
+    }
+
+    if (endDate!.isAtSameMomentAs(today) || endDate!.isBefore(today)) {
+      showToast('End date must be after today');
+      return;
+    }
+
+    if (deadline!.isAtSameMomentAs(today) || deadline!.isBefore(today)) {
+      showToast('Deadline date must be after today');
+      return;
+    }
+
+    if (!endDateTime.isAfter(startDateTime)) {
+      showToast('End date/time must be after start date/time');
+      return;
+    }
+
+    if (deadline!.isAfter(startDateTime)) {
+      showToast('Deadline must be on or before start date/time');
+      return;
+    }
+
     if (maxParticipation == -1) {
       showToast('Please enter a maximum number of participants');
       return;
@@ -132,8 +179,7 @@ class EventProvider extends ChangeNotifier {
       showToast('Please enter an event fee');
       return;
     }
-
-
+    
     if (imgFile == null) {
       showToast('Please select an image');
       return;

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import '../models/field_model.dart';
+import '../providers/add_field_provider.dart';
 import '../providers/my_fields_provider.dart';
 import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
@@ -146,7 +147,8 @@ class _MyFieldsPageState extends State<MyFieldsPage> {
               Align(
                 alignment: Alignment.bottomCenter,
                 child: GestureDetector(
-                  onTap: () {
+                  onTap: ()async{
+                    await Provider.of<AddFieldProvider>(context,listen: false).clearForm();
                     Navigator.push(
                         context,
                         MaterialPageRoute(

@@ -35,7 +35,7 @@
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
 
         <meta-data android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyAo4NlGPqwfmUZpETAT-CXs4ysgZ5C-6k4"/>
+            android:value="AIzaSyAMEI8HeIRYFcwkK79hQMCn3D5jCo9EJNQ"/>
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />

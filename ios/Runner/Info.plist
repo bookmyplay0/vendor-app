@@ -75,5 +75,8 @@
         <integer>1</integer> <!-- iPhone -->
         <!-- Omit <integer>2</integer> for iPad -->
     </array>
+
+    <key>GMSApiKey</key>
+    <string>AIzaSyAlhtBafAhTZnfbyzjNiQtmazBUx8lJ43o</string>
 </dict>
 </plist>

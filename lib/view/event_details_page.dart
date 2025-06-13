@@ -40,80 +40,112 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
 
   void deleteFieldDialog(int eventId) {
     showDialog(
-        context: context,
-        builder: (context) {
-          return AlertDialog(
-            insetPadding: const EdgeInsets.symmetric(horizontal: 20),
-            shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(20))),
-            title: Text(
-              'Delete Event',
-              style: GoogleFonts.poppins(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        bool isDeleting = false;
+
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(20)),
+              ),
+              title: Text(
+                'Delete Event',
+                style: GoogleFonts.poppins(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFFF15025)),
-            ),
-            content: Text(
-              'Are you sure you want to delete this event?',
-              style: GoogleFonts.poppins(
+                  color: const Color(0xFFF15025),
+                ),
+              ),
+              content: Text(
+                'Are you sure you want to delete this event?',
+                style: GoogleFonts.poppins(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0xFF615D68)),
-            ),
-            actionsPadding: const EdgeInsets.only(bottom: 30),
-            actions: [
-              Row(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Flexible(
-                    child: OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 10, horizontal: 20),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10)),
-                          side: const BorderSide(
-                              color: Color(0xFFF15025), width: 2)),
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      child: Text(
-                        'Cancel',
-                        style: GoogleFonts.poppins(
-                            fontSize: 14, color: const Color(0xFFF15025)),
+                  color: const Color(0xFF615D68),
+                ),
+              ),
+              actionsPadding: const EdgeInsets.only(bottom: 30),
+              actions: [
+                if (!isDeleting)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 10, horizontal: 20),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10)),
+                            side: const BorderSide(
+                                color: Color(0xFFF15025), width: 2),
+                          ),
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          child: Text(
+                            'Cancel',
+                            style: GoogleFonts.poppins(
+                              fontSize: 14,
+                              color: const Color(0xFFF15025),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  SizedBox(
-                    width: SizeConfig.screenWidth * 0.05,
-                  ),
-                  Flexible(
-                    child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
+                      SizedBox(width: SizeConfig.screenWidth * 0.05),
+                      Flexible(
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(
                                 vertical: 10, horizontal: 20),
                             elevation: 0,
                             backgroundColor: const Color(0xFFF15025),
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10))),
-                        onPressed: () async {
-                          await EventService.deleteEvent(eventId);
-                        },
-                        child: Text(
-                          'Delete',
-                          style: GoogleFonts.poppins(
-                            color: Colors.white,
-                            fontSize: 14,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
                           ),
-                        )),
+                          onPressed: () async {
+                            setState(() => isDeleting = true);
+
+                            try {
+                              await EventService.deleteEvent(eventId);
+                              await Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
+                              Navigator.of(context).popUntil((route) => route.isFirst);
+                            } catch (e) {
+                              setState(() => isDeleting = false);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text('Delete failed: $e')),
+                              );
+                            }
+                          },
+                          child: Text(
+                            'Delete',
+                            style: GoogleFonts.poppins(
+                              color: Colors.white,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   )
-                ],
-              ),
-            ],
-          );
-        });
+                else
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 20),
+                    child: Center(child: CircularProgressIndicator(color: primaryOrange,)),
+                  ),
+              ],
+            );
+          },
+        );
+      },
+    );
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -146,8 +178,7 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
 
               if (provider.isCreatingEvent) {
                 provider.setIsCreatingEvent();
-                pushScreen(context,
-                    screen: const MainPage(),withNavBar: true);
+                Navigator.of(context).pop();
               } else {
                 Navigator.pop(context);
               }

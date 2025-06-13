@@ -464,17 +464,18 @@ class _ConfirmOfflineBookingPageState extends State<ConfirmOfflineBookingPage> {
                 onPressed: () async {
                   provider.setIsOfflineBookingGoing();
                   provider.createOfflineBooking(context).then((value) async {
-                    print(provider.currentBookingDetails!.id);
-                    int? vendorId = UserSimplePreference.getVendorId();
+                    // print(provider.currentBookingDetails!.id);
+                    // int? vendorId = UserSimplePreference.getVendorId();
 
-                    Provider.of<BookingProvider>(context, listen: false)
-                        .getBookingDetails(vendorId.toString(),
-                        provider.currentBookingDetails!.id.toString()).then((value){
-                    }).onError((error,stack){
-                      showToast(error.toString(),isError:true);
-                      Navigator.of(context).pop();
-                    });
-                    provider.clear(context);
+                    // Provider.of<BookingProvider>(context, listen: false)
+                    //     .getBookingDetails(vendorId.toString(),
+                    //     provider.currentBookingDetails!.id.toString()).then((value){
+                    //
+                    // }).onError((error,stack){
+                    //   showToast(error.toString(),isError:true);
+                    //   Navigator.of(context).pop();
+                    // });
+                    provider.clearFields(context);
                     return null;
                   });
                 },

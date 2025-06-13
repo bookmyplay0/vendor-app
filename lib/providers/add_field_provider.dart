@@ -56,10 +56,15 @@ class AddFieldProvider extends ChangeNotifier {
     hourlyRate = 0.0;
     isActive = false;
     amenities.clear();
-    await FileUploadService.deleteTempFiles(content).then((value) {
-      content.clear();
+    if(content.isNotEmpty){
+      await FileUploadService.deleteTempFiles(content).then((value) {
+        content.clear();
+        dataList.clear();
+      });
+    }else{
       dataList.clear();
-    });
+    }
+
     notifyListeners();
   }
 

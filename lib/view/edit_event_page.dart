@@ -37,12 +37,12 @@ class _EditEventPageState extends State<EditEventPage> {
   final TextEditingController _startTimeController = TextEditingController();
   final TextEditingController _endTimeController = TextEditingController();
 
-  Future<DateTime> _selectDate(BuildContext context) async {
+  Future<DateTime> _selectDate(BuildContext context,DateTime firstDate,DateTime initialDate,DateTime endDate) async {
     final DateTime? picked = await showDatePicker(
         context: context,
-        initialDate: DateTime.now(),
-        firstDate: DateTime(2023, 1),
-        lastDate: DateTime(2101),
+        initialDate: initialDate,
+        firstDate: firstDate,
+        lastDate: endDate,
         builder: (context, child) {
           return Theme(
             data: Theme.of(context).copyWith(
@@ -360,7 +360,8 @@ class _EditEventPageState extends State<EditEventPage> {
                             fontWeight: FontWeight.w600,
                           ),
                           onTap: () async {
-                            DateTime? pickedDate = await _selectDate(context);
+                            DateTime? pickedDate =
+                            await _selectDate(context,DateTime.now().add(Duration(days: 1)),DateTime.now().add(Duration(days: 1)),DateTime.now().add(Duration(days: 365)));
                             setState(() async {
                               eventProviderModel.currentEvent!.startData =
                                   pickedDate;
@@ -444,7 +445,8 @@ class _EditEventPageState extends State<EditEventPage> {
                           ),
                           cursorColor: secondaryGrey,
                           onTap: () async {
-                            DateTime? pickedDate = await _selectDate(context);
+                            DateTime? pickedDate =
+                            await _selectDate(context,eventProviderModel.startDate??DateTime.now().add(Duration(days: 1)),eventProviderModel.startDate??DateTime.now().add(Duration(days: 1)),eventProviderModel.startDate!=null?eventProviderModel.startDate!.add(Duration(days: 365)):DateTime.now().add(Duration(days: 365)));
                             setState(() async {
                               eventProviderModel.currentEvent!.endDate =
                                   pickedDate;
@@ -530,7 +532,8 @@ class _EditEventPageState extends State<EditEventPage> {
                               controller: _closingDateController,
                               cursorColor: secondaryGrey,
                               onTap: () async {
-                                DateTime? pickedDate = await _selectDate(context);
+                                DateTime? pickedDate =
+                                await _selectDate(context,eventProviderModel.startDate??DateTime.now(),eventProviderModel.endDate??DateTime.now().add(Duration(days: 1)),eventProviderModel.endDate??DateTime.now().add(Duration(days: 1)));
                                 setState(() async {
                                   eventProviderModel.deadline = pickedDate;
                                   _closingDateController.text =

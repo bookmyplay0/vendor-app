@@ -10,75 +10,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 import '../utils/shared_preferences.dart';
 
 class ChatProvider extends ChangeNotifier {
-  List demoChatMessages = [
-    ChatMessage(
-      text: "Hi Sajol,",
-      messageType: ChatMessageType.text,
-      isSender: false,
-    ),
-    ChatMessage(
-      text: "Hello, How are you?",
-      messageType: ChatMessageType.text,
-      isSender: true,
-    ),
-    ChatMessage(
-      text: "What",
-      messageType: ChatMessageType.text,
-      isSender: false,
-    ),
-    ChatMessage(
-      text: "",
-      messageType: ChatMessageType.image,
-      isSender: true,
-    ),
-    ChatMessage(
-      text: "Error happend",
-      messageType: ChatMessageType.text,
-      isSender: true,
-    ),
-    ChatMessage(
-      text: "This looks great man!!",
-      messageType: ChatMessageType.text,
-      isSender: false,
-    ),
-    ChatMessage(
-      text: "Glad you like it",
-      messageType: ChatMessageType.text,
-      isSender: true,
-    ),
-    ChatMessage(
-        text: "May 05, 2023",
-        messageType: ChatMessageType.text,
-        isTicket: true,
-        isSender: true),
-    ChatMessage(
-      text: "Error happend",
-      messageType: ChatMessageType.text,
-      isSender: true,
-    ),
-    ChatMessage(
-      text: "This looks great man!!",
-      messageType: ChatMessageType.text,
-      isSender: false,
-    ),
-    ChatMessage(
-      text: "Glad you like it",
-      messageType: ChatMessageType.text,
-      isSender: true,
-    ),
-    ChatMessage(
-        text: "May 05, 2023",
-        messageType: ChatMessageType.text,
-        isTicket: true,
-        isSender: true),
-  ];
-
-  void sendText(String text) {
-    demoChatMessages.add(ChatMessage(
-        isSender: true, text: text, messageType: ChatMessageType.text));
-
-    notifyListeners();
-  }
 
   //get message provider
   bool isEnd = false;
@@ -139,10 +70,11 @@ class ChatProvider extends ChangeNotifier {
         }
       } catch (e) {
         print(e.toString());
+      }finally{
+        notifyListeners();
       }
     }
 
-    notifyListeners();
   }
 
   //send message provider
@@ -191,9 +123,10 @@ class ChatProvider extends ChangeNotifier {
       }
     } catch (e) {
       print(e.toString());
+    }finally {
+      notifyListeners();
     }
 
-    notifyListeners();
   }
 
 

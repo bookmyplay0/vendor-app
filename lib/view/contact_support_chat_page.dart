@@ -29,16 +29,13 @@ class _ContactSupportChatPageState extends State<ContactSupportChatPage> {
 
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: Duration(milliseconds: 0),
+          0,
+          duration: const Duration(milliseconds: 300),
           curve: Curves.easeOut,
         );
       }
 
     });
-
-
-
     _scrollController.addListener(() {
       if (_scrollController.position.atEdge && _scrollController.position.pixels != 0) {
         WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
@@ -143,8 +140,8 @@ class _ContactSupportChatPageState extends State<ContactSupportChatPage> {
                                 chatProviderModel.getSupportMessage("0");
                                 if (_scrollController.hasClients) {
                                   _scrollController.animateTo(
-                                    _scrollController.position.maxScrollExtent,
-                                    duration: Duration(milliseconds: 0),
+                                    0,
+                                    duration: const Duration(milliseconds: 300),
                                     curve: Curves.easeOut,
                                   );
                                 }
