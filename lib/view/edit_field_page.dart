@@ -466,6 +466,7 @@ class _EditFieldPageState extends State<EditFieldPage> {
 
                             if(myFieldsProvider.currentField!.contents!.isEmpty){
                               showToast("Select Image",isError: true);
+                              return;
                             }
 
                             if(!myFieldsProvider.imgUploading){

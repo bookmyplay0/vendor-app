@@ -443,6 +443,7 @@ class _AddFieldPageState extends State<AddFieldPage> {
 
                       if(provider.content.isEmpty){
                         showToast("Select Image",isError: true);
+                        return;
                       }
 
                       if(!provider.imgUploading){
@@ -492,6 +493,9 @@ class _AddFieldPageState extends State<AddFieldPage> {
   }
 
   Widget dataCard(File value, int position, AddFieldProvider provider) {
+    final isLoading = provider.loadingIndex == position;
+    final isAnyLoading = provider.isAnyLoading;
+
     return SizedBox(
       height: SizeConfig.screenHeight * 0.13,
       width: SizeConfig.screenHeight * 0.13,
@@ -514,9 +518,21 @@ class _AddFieldPageState extends State<AddFieldPage> {
           Positioned(
             top: 10,
             right: 2,
-            child: GestureDetector(
-              onTap: () {
-                provider.deleteData(position);
+            child: isLoading
+                ? const SizedBox(
+              height: 24,
+              width: 24,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                valueColor: AlwaysStoppedAnimation<Color>(primaryOrange),
+              ),
+            ) : GestureDetector(
+              onTap: isAnyLoading
+                  ? null // Disable tap if *any* item is loading
+                  : () async {
+                provider.setLoadingIndex(position);
+                await provider.deleteData(position);
+                provider.setLoadingIndex(-1);
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -524,7 +540,7 @@ class _AddFieldPageState extends State<AddFieldPage> {
                   border: Border.all(color: Colors.white, width: 2),
                 ),
                 child: const CircleAvatar(
-                  radius: 9,
+                  radius: 12,
                   backgroundColor: primaryOrange,
                   child: Icon(
                     Icons.close,

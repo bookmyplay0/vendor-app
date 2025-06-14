@@ -77,16 +77,28 @@ class AddFieldProvider extends ChangeNotifier {
 
   void openGallery() async {
     var imgGallery = await imgPicker.pickImage(source: ImageSource.gallery);
-    imgFile = File(imgGallery!.path);
-    dataList.add(imgFile!);
-    log(imgFile!.path.toString());
-    imgUploading=true;
-    notifyListeners();
-    ContentUploadResponse response =
-        await FileUploadService.uploadSingleFile(imgFile!);
-    content.add(response);
-    imgUploading=false;
-    notifyListeners();
+    if(imgGallery!=null){
+      imgFile = File(imgGallery.path);
+      dataList.add(imgFile!);
+      log(imgFile!.path.toString());
+      imgUploading=true;
+      notifyListeners();
+      ContentUploadResponse response =
+      await FileUploadService.uploadSingleFile(imgFile!);
+      content.add(response);
+      imgUploading=false;
+      notifyListeners();
+      notifyListeners();
+    }
+  }
+
+  int _loadingIndex = -1;
+
+  int get loadingIndex => _loadingIndex;
+  bool get isAnyLoading => _loadingIndex != -1;
+
+  void setLoadingIndex(int index) {
+    _loadingIndex = index;
     notifyListeners();
   }
 

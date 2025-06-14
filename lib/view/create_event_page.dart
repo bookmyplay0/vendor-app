@@ -580,7 +580,7 @@ class _CreateEventPageState extends State<CreateEventPage> {
                                     cursorColor: secondaryGrey,
                                     onTap: () async {
                                       DateTime? pickedDate =
-                                          await _selectDate(context,eventProviderModel.startDate??DateTime.now(),eventProviderModel.endDate??DateTime.now().add(Duration(days: 1)),eventProviderModel.endDate??DateTime.now().add(Duration(days: 1)));
+                                          await _selectDate(context,DateTime.now().add(Duration(days: 1)),eventProviderModel.startDate??DateTime.now(),eventProviderModel.startDate??DateTime.now());
                                       setState(() {
                                         eventProviderModel.deadline = pickedDate;
                                         _closingDateController.text =
