@@ -515,6 +515,8 @@ class _AddFieldPageState extends State<AddFieldPage> {
                     borderRadius: BorderRadius.circular(12),
                     color: const Color(0xffC4C4C4))),
           ),
+
+          if(!provider.indexLoading.contains(position))
           Positioned(
             top: 10,
             right: 2,

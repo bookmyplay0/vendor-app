@@ -19,6 +19,7 @@ import 'my_fields_provider.dart';
 
 class AddFieldProvider extends ChangeNotifier {
   List<File> dataList = [];
+  List<int>indexLoading=[];
 
   String fieldName = '';
   String address = '';
@@ -82,11 +83,13 @@ class AddFieldProvider extends ChangeNotifier {
       dataList.add(imgFile!);
       log(imgFile!.path.toString());
       imgUploading=true;
+      indexLoading.add(dataList.length-1);
       notifyListeners();
       ContentUploadResponse response =
       await FileUploadService.uploadSingleFile(imgFile!);
       content.add(response);
       imgUploading=false;
+      indexLoading.remove(dataList.length-1);
       notifyListeners();
       notifyListeners();
     }
@@ -106,6 +109,10 @@ class AddFieldProvider extends ChangeNotifier {
     await FileUploadService.deleteFile(content[index].filename).then((value) {
       dataList.removeAt(index);
       content.removeAt(index);
+      _loadingIndex=-1;
+      notifyListeners();
+    }).onError((error,stack){
+      _loadingIndex=-1;
       notifyListeners();
     });
   }

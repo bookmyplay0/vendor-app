@@ -16,6 +16,8 @@ import '../utils/shared_preferences.dart';
 
 class MyFieldsProvider extends ChangeNotifier {
   List<FieldData> allFields = [];
+  List<int>indexLoading=[];
+
   Future<List<FieldData>> getAllFields() async {
     int? vendorId = await UserSimplePreference.getVendorId();
     VendorServices().fetchAllFields(vendorId!).then((value) {
@@ -162,13 +164,18 @@ class MyFieldsProvider extends ChangeNotifier {
     var imgGallery = await imgPicker.pickImage(source: ImageSource.gallery);
     imgFile = File(imgGallery!.path);
     imgUploading=true;
+    indexLoading.add(currentField!.contents!.length);
     notifyListeners();
     await FileUploadService.uploadSingleFile(imgFile!).then((value) {
       fileList.add(imgFile!);
       currentField!.contents!.add(value);
       imgUploading=false;
+      indexLoading.remove(currentField!.contents!.length-1);
       notifyListeners();
       return value;
+    }).catchError((error,stack){
+      indexLoading.remove(currentField!.contents!.length);
+      notifyListeners();
     });
     notifyListeners();
   }

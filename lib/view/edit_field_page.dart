@@ -535,6 +535,8 @@ class _EditFieldPageState extends State<EditFieldPage> {
                     borderRadius: BorderRadius.circular(12),
                     color: const Color(0xffC4C4C4))),
           ),
+
+          if(!provider.indexLoading.contains(index))
           Positioned(
             top: 10,
             right: 2,
