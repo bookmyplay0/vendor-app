@@ -11,7 +11,6 @@ import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
 import '../view/main_page.dart';
 import '../view/signup_page.dart';
-import '../view/verify_otp_page.dart';
 
 class AuthProvider extends ChangeNotifier{
 

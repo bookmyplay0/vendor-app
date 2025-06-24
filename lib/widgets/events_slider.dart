@@ -15,148 +15,156 @@ import '../view/event_details_page.dart';
 
 class EventsSlider extends StatefulWidget {
   final List<UpcomingEvent> upcomingEvents;
-  const EventsSlider({required this.upcomingEvents,super.key});
+  const EventsSlider({required this.upcomingEvents, super.key});
 
   @override
   State<EventsSlider> createState() => _EventsSliderState();
 }
 
 class _EventsSliderState extends State<EventsSlider> {
-
-  int calculateDaysBetweenDates(DateTime startDate, DateTime endDate) {
-    // Calculate the difference between the two dates
-    Duration difference = endDate.difference(startDate);
-
-    // Convert the difference to days
-    int days = difference.inDays;
-
-    return days;
-  }
-
   int _currentPage = 0;
-
-  AnimatedContainer _buildPageIndicator({int? index}) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 500),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(100),
-        color: index == _currentPage ? primaryOrange : Colors.grey.shade300,
-      ),
-      margin: const EdgeInsets.only(right: 5),
-      height: 5,
-      curve: Curves.easeIn,
-      width: _currentPage == index ? 10 : 5,
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
-
-    final eventProviderModel = Provider.of<EventProvider>(context,listen: false);
-    return
-          SizedBox(
-            height: getProportionateScreenHeight(130),
-            child: Column(
-              children: [
-                Expanded(
-                  child: CarouselSlider.builder(
-                    itemCount: widget.upcomingEvents.length,
-                    itemBuilder: (context, index, realIndex) {
-                      final event = widget.upcomingEvents.elementAt(index);
-                      return GestureDetector(
-                        onTap: () {
-                          eventProviderModel.getEventById(event.id);
-                          pushScreen(context, screen: const EventDetailsPage(), withNavBar: false);
-                        },
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              CachedNetworkImage(
-                                imageUrl: event.image,
-                                fit: BoxFit.cover,
-                              ),
-                              Container(
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withOpacity(0.3),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(10),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    Text(
-                                      event.eventTitle,
-                                      style: GoogleFonts.poppins(
-                                          fontSize: 12,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w600),
-                                    ),
-                                    Text(
-                                      event.description,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: GoogleFonts.poppins(
-                                          fontSize: 10,
-                                          color: const Color(0xFFD9D9D9),
-                                          fontWeight: FontWeight.w600),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          'On ${DateFormat('d-MMM').format(event.startDate)}, Starts at ${DateFormat('hh:mma').format(DateFormat('hh:mm:ss').parse(event.startTime))}',
-                                          style: GoogleFonts.poppins(
-                                              fontSize: 8,
-                                              color: const Color(0xFFD9D9D9),
-                                              fontWeight: FontWeight.w600),
-                                        ),
-                                        if (event.eventDeadline != null)
-                                          RefreshingPlayingStatus(
-                                            endTime: DateFormat("yyyy-MM-dd HH:mm:ss").format(event.eventDeadline!),
-                                            isDetailPage: true,
-                                            fontSize: 10,
-                                            isEventPage: true,
-                                          )
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                    options: CarouselOptions(
-                      height: 200, // adjust based on your design
-                      viewportFraction: 0.98,
-                      enlargeCenterPage: true,
-                      onPageChanged: (index, reason) {
-                        setState(() {
-                          _currentPage = index;
-                        });
-                      },
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: getProportionateScreenHeight(8),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                      widget.upcomingEvents.length,
-                          (index) => _buildPageIndicator(index: index)
-                  ),
-                ),
-              ],
+    return SizedBox(
+      height: 220,
+      child: Stack(
+        children: [
+          CarouselSlider.builder(
+            itemCount: widget.upcomingEvents.length,
+            itemBuilder: (context, index, realIndex) {
+              final event = widget.upcomingEvents[index];
+              return _buildEventCard(context, event);
+            },
+            options: CarouselOptions(
+              height: 220,
+              viewportFraction: 1.0,
+              enableInfiniteScroll: false,
+              onPageChanged: (index, reason) {
+                setState(() {
+                  _currentPage = index;
+                });
+              },
             ),
-          );
+          ),
+          Positioned(
+            bottom: 12,
+            right: 32,
+            child: _buildPageIndicator(),
+          ),
+        ],
+      ),
+    );
+  }
 
+  Widget _buildEventCard(BuildContext context, UpcomingEvent event) {
+    final eventProvider = Provider.of<EventProvider>(context, listen: false);
+    return GestureDetector(
+      onTap: () {
+        eventProvider.getEventById(event.id);
+        pushScreen(context, screen: const EventDetailsPage(), withNavBar: false);
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 16),
+        child: Card(
+          elevation: 4,
+          shadowColor: Colors.grey.withOpacity(0.3),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          clipBehavior: Clip.antiAlias,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              _buildBackgroundImage(event),
+              _buildGradientOverlay(),
+              _buildCardContent(event),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBackgroundImage(UpcomingEvent event) {
+    return CachedNetworkImage(
+      imageUrl: event.image,
+      fit: BoxFit.cover,
+      placeholder: (context, url) =>
+          const Center(child: CircularProgressIndicator()),
+      errorWidget: (context, url, error) =>
+          Image.asset("assets/images/poster.png", fit: BoxFit.cover),
+    );
+  }
+
+  Widget _buildGradientOverlay() {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Colors.black.withOpacity(0.7), Colors.transparent],
+          begin: Alignment.bottomCenter,
+          end: Alignment.center,
+        ),
+      ),
+    );
+  }
+
+  String _capitalize(String text) {
+    if (text.isEmpty) return text;
+    return text.split(' ').map((word) {
+      if (word.isEmpty) return word;
+      return word[0].toUpperCase() + word.substring(1).toLowerCase();
+    }).join(' ');
+  }
+
+  Widget _buildCardContent(UpcomingEvent event) {
+    return Positioned(
+      bottom: 12,
+      left: 12,
+      right: 12,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            _capitalize(event.eventTitle),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.poppins(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'On ${_capitalize(DateFormat('d MMM').format(event.startDate))}, starts at ${DateFormat('h:mma').format(DateFormat('hh:mm:ss').parse(event.startTime)).toLowerCase()}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.poppins(
+              fontSize: 11,
+              fontWeight: FontWeight.w500,
+              color: Colors.white.withOpacity(0.9),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPageIndicator() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(widget.upcomingEvents.length, (index) {
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 300),
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          height: 8,
+          width: _currentPage == index ? 24 : 8,
+          decoration: BoxDecoration(
+            color: _currentPage == index ? primaryOrange : Colors.grey.shade300,
+            borderRadius: BorderRadius.circular(12),
+          ),
+        );
+      }),
+    );
   }
 }

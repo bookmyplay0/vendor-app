@@ -102,7 +102,8 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  final FirebaseNotificationService _notificationService = FirebaseNotificationService();
+  final FirebaseNotificationService _notificationService =
+      FirebaseNotificationService();
 
   @override
   void initState() {

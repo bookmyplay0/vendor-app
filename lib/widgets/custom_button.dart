@@ -16,7 +16,7 @@ class CustomButton extends StatefulWidget{
   bool isLoading;
 
 
-  CustomButton({required this.text, this.hasBackground=true,this.isBordered=false,this.borderColor=primaryOrange,required this.onButtonClicked,this.isLoading=false});
+  CustomButton({required this.text, this.hasBackground=true,this.isBordered=false,this.borderColor=primaryOrange,required this.onButtonClicked,this.isLoading=false, required TextStyle textStyle});
 
   @override
   State<StatefulWidget> createState() =>_CustomButtonState();

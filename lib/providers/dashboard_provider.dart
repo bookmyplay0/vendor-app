@@ -25,25 +25,39 @@ class DashboardProvider extends ChangeNotifier{
   DashboardModel? dashboardModel;
   String dashboardCode = "";
 
- void clear(){
-    ongoingBookings=[];
-    fields=[];
-    fieldNames=[];
-    upcomingEvents=[];
-    todayBookings=[];
-    todayEarning=null;
-    weeklyEarning=null;
-    notificationCount=0;
-    notifyListeners();
+  void clear(){
+    // Only clear data if we have something to clear
+    if (ongoingBookings.isNotEmpty || 
+        fields.isNotEmpty || 
+        upcomingEvents.isNotEmpty || 
+        todayBookings.isNotEmpty ||
+        todayEarning != null ||
+        weeklyEarning != null) {
+      ongoingBookings = [];
+      fields = [];
+      fieldNames = [];
+      upcomingEvents = [];
+      todayBookings = [];
+      todayEarning = null;
+      weeklyEarning = null;
+      notificationCount = 0;
+      notifyListeners();
+    }
   }
 
   Future<void> getDashboard() async {
-
+    // Clear existing data first
+    clear();
+    
+    // Set loading to true after clearing data
     isLoading = true;
     notifyListeners();
 
-    int? staffId= await UserSimplePreference.getSelectedStaffId();
-    int? vendorId=await UserSimplePreference.getVendorId();
+    // Add a small delay to ensure the loading state is shown
+    await Future.delayed(const Duration(milliseconds: 50));
+
+    int? staffId = await UserSimplePreference.getSelectedStaffId();
+    int? vendorId = await UserSimplePreference.getVendorId();
 
     try {
       var url = Uri.parse(_urlDashboard);
