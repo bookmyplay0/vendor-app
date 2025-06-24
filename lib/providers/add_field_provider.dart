@@ -186,7 +186,7 @@ class AddFieldProvider extends ChangeNotifier {
 
 class ApiService {
   static const String apiUrl =
-      'https://theoptimiz.com/futsalv2/public/api/add_vendor_field';
+      'https://bookmyplay.in/futsalv2/public/api/add_vendor_field';
 
   // static Future<void> submitForm(FieldData fieldData) async {
   //   final response = await http.post(Uri.parse(apiUrl),
@@ -278,7 +278,7 @@ class ApiService {
 
       final response = await http.post(
           Uri.parse(
-              'https://theoptimiz.com/futsalv2/public/api/delete_vendor_field'),
+              'https://bookmyplay.in/futsalv2/public/api/delete_vendor_field'),
           headers: {'Content-Type': 'application/json'},
           body: jsonEncode({
             'field_id': fieldId.toString(),

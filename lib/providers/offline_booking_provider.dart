@@ -30,7 +30,7 @@ class OfflineBookingProvider extends ChangeNotifier {
 
   Future<void> fetchBill(BuildContext context) async {
     const apiUrl =
-        'https://theoptimiz.com/futsalv2/public/api/get_offline_booking_details';
+        'https://bookmyplay.in/futsalv2/public/api/get_offline_booking_details';
     if (currentBookingCustomerName == '' ||
         currentBookingTeamName == '' ||
         mobile == '' && context.mounted) {
