@@ -104,7 +104,7 @@ class MyFieldsProvider extends ChangeNotifier {
 
     final response = await http.post(
         Uri.parse(
-            'https://theoptimiz.com/futsalv2/public/api/update_vendor_field'),
+            'https://bookmyplay.in/futsalv2/public/api/update_vendor_field'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode(body));
 
@@ -191,7 +191,7 @@ class MyFieldsProvider extends ChangeNotifier {
     isChangingStatus = true;
     notifyListeners();
     const apiUrl =
-        'https://theoptimiz.com/futsalv2/public/api/change_field_status';
+        'https://bookmyplay.in/futsalv2/public/api/change_field_status';
     int? vendorId = await UserSimplePreference.getVendorId();
     int? staffId= await UserSimplePreference.getSelectedStaffId();
 

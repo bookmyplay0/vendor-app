@@ -38,7 +38,7 @@ const Color colorGrey = Color(0xFFEFEFEF);
 const Color colorGreyDark = Color(0xFF6F6F6F);
 const Color colorGreyDark2 = Color(0xFF474747);
 
-const baseUrl = "https://theoptimiz.com/futsalv2/public/api/";
+const baseUrl = "https://bookmyplay.in/futsalv2/public/api/";
 
 
 class Utils{
@@ -131,7 +131,7 @@ class Utils{
 
 
 class ApiClient{
-  static const String HOST="theoptimiz.com";
+  static const String HOST="bookmyplay.in";
   static const String PATH="/futsalv2/public/api/";
 
   static const String GET_STAFF_LIST=PATH+"get_vendor_staff_list";
