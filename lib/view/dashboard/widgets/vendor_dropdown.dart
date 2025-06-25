@@ -1,7 +1,6 @@
 import 'package:RegisterMyPlayOwner/view/myvendor/my_vendor_model.dart';
 import 'package:RegisterMyPlayOwner/view/myvendor/my_vendor_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:RegisterMyPlayOwner/utils/constants.dart';
 
@@ -43,7 +42,7 @@ class VendorDropdown extends StatelessWidget {
               children: [
                 Text(
                   vendor.role ?? 'No Role',
-                  style: GoogleFonts.poppins(
+                  style: textStyle(
                     color: primaryOrange,
                     fontSize: 14,
                     height: 1.2,
@@ -53,7 +52,7 @@ class VendorDropdown extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   vendor.name ?? 'No Name',
-                  style: GoogleFonts.poppins(
+                  style: textStyle(
                     fontSize: 12,
                     color: Colors.black87,
                     height: 1.1,

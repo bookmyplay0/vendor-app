@@ -1,3 +1,4 @@
+import 'package:RegisterMyPlayOwner/utils/constants.dart';
 import 'package:flutter/material.dart';
 
 class NotificationBadge extends StatelessWidget {
@@ -33,10 +34,11 @@ class NotificationBadge extends StatelessWidget {
           clipBehavior: Clip.none,
           children: [
             Center(
-              child: Icon(
-                Icons.notifications,
+              child: Image.asset(
+                'assets/icons/bell.png',
+                width: iconSize,
+                height: iconSize,
                 color: iconColor,
-                size: iconSize,
               ),
             ),
             if (count > 0)
@@ -57,7 +59,7 @@ class NotificationBadge extends StatelessWidget {
                   child: Center(
                     child: Text(
                       count > 9 ? "9+" : count.toString(),
-                      style: TextStyle(
+                      style: textStyle(
                         color: textColor,
                         fontSize: badgeSize * 0.6,
                         fontWeight: FontWeight.bold,

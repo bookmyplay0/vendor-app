@@ -60,59 +60,68 @@ class _MyFieldsPageState extends State<MyFieldsPage> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
+        elevation: 0,
         leading: IconButton(
             onPressed: () {
               Navigator.pop(context);
             },
-            icon: const Icon(Icons.arrow_back_rounded,
-                color: Color(0xff232329))),
+            icon:
+                const Icon(Icons.arrow_back_rounded, color: Color(0xff232329))),
         title: Align(
           alignment: Alignment.centerLeft,
           child: Text('My Fields',
-              style: TextStyle(
-                  fontSize: 16,
-                  color: Color(0xFF232329),
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w600)),
+              style: textStyle(
+                  fontSize: 18,
+                  color: const Color(0xFF232329),
+                  fontWeight: FontWeight.w700)),
         ),
       ),
       body: SafeArea(
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(15, 10, 15, 0),
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
               child: Container(
-                height: 50,
-                width: SizeConfig.screenWidth * 0.95,
-                padding: const EdgeInsets.fromLTRB(20.0, 0.0, 20.0, 0.0),
+                height: 48,
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 18.0),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF7F7F7),
-                  borderRadius: BorderRadius.circular(12.0),
+                  borderRadius: BorderRadius.circular(16.0),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.04),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     Expanded(
                       child: TextField(
                         onChanged: searchField,
+                        style: textStyle(fontSize: 15, color: Colors.black),
                         decoration: InputDecoration(
                           hintText: "Search by name",
-                          hintStyle: TextStyle(
-                            fontFamily: 'Poppins',
+                          hintStyle: textStyle(
                             color: Colors.grey.withOpacity(0.7),
                             fontSize: 14.0,
+                            fontWeight: FontWeight.w400,
                           ),
+                          border: InputBorder.none,
                           enabledBorder: InputBorder.none,
                           focusedBorder: InputBorder.none,
+                          isDense: true,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 15),
+                    const SizedBox(width: 10),
                     const Icon(
                       Icons.search,
                       color: Color(0xFFC0C0CF),
-                      size: 25,
+                      size: 24,
                     ),
                   ],
                 ),
@@ -120,60 +129,66 @@ class _MyFieldsPageState extends State<MyFieldsPage> {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(15),
+                padding: const EdgeInsets.all(18),
                 child: filteredFields.isEmpty
-                    ? const Center(
-                        child: CircularProgressIndicator(
-                          color: primaryOrange,
+                    ? Center(
+                        child: Text(
+                          'No fields found',
+                          style: textStyle(
+                            fontSize: 16,
+                            color: Colors.grey[500],
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       )
                     : RefreshIndicator(
                         color: primaryOrange,
-                        onRefresh: ()async{
+                        onRefresh: () async {
                           getAllFields();
                         },
-                      child: ListView.builder(
-                          itemBuilder: (context, index) {
-                            return fieldsCard(
-                              filteredFields[index],
-                            );
-                          },
-                          itemCount: filteredFields.length),
-                    ),
+                        child: ListView.builder(
+                            itemBuilder: (context, index) {
+                              return fieldsCard(
+                                filteredFields[index],
+                              );
+                            },
+                            itemCount: filteredFields.length),
+                      ),
               ),
             ),
-
-            if(UserSimplePreference.checkStaffPermission("ADD_FIELD"))
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: GestureDetector(
-                  onTap: ()async{
-                    await Provider.of<AddFieldProvider>(context,listen: false).clearForm();
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const AddFieldPage(),
-                        ));
-                  },
-                  child: Container(
-                    margin: const EdgeInsets.only(bottom: 10),
-                    height: SizeConfig.screenHeight * 0.07,
-                    width: SizeConfig.screenWidth * 0.95,
-                    padding: const EdgeInsets.fromLTRB(20.0, 0.0, 20.0, 0.0),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF15025),
-                      borderRadius: BorderRadius.circular(12.0),
+            if (UserSimplePreference.checkStaffPermission("ADD_FIELD"))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16, left: 18, right: 18),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: SizeConfig.screenHeight * 0.065,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFF15025),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      elevation: 2,
                     ),
-                    child: const Center(
-                      child: Text('Add Field',
-                          style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontFamily: 'Poppins',
-                              fontWeight: FontWeight.w500)),
-                    ),
+                    onPressed: () async {
+                      await Provider.of<AddFieldProvider>(context,
+                              listen: false)
+                          .clearForm();
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const AddFieldPage(),
+                          ));
+                    },
+                    child: Text('Add Field',
+                        style: textStyle(
+                          fontSize: 16,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        )),
                   ),
-                ))
+                ),
+              )
           ],
         ),
       ),
@@ -181,91 +196,82 @@ class _MyFieldsPageState extends State<MyFieldsPage> {
   }
 
   Widget fieldsCard(FieldData data) {
+    String capitalize(String s) =>
+        s.isNotEmpty ? s[0].toUpperCase() + s.substring(1) : s;
     return GestureDetector(
       onTap: () {
-
         Provider.of<MyFieldsProvider>(context, listen: false)
             .fetchCurrentField(data.fieldId, context);
       },
       child: Container(
-        width: SizeConfig.screenWidth * 0.9,
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-        margin: const EdgeInsets.only(bottom: 15),
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        margin: const EdgeInsets.only(bottom: 18),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: const Color(0xFFF7F7F7),
+            borderRadius: BorderRadius.circular(20),
+            color: Colors.white,
             boxShadow: [
               BoxShadow(
-                  offset: const Offset(0, 4),
-                  blurRadius: 1,
+                  offset: const Offset(0, 6),
+                  blurRadius: 18,
                   spreadRadius: 0,
-                  color: const Color(0xFFFFFFFF).withOpacity(0.03))
+                  color: const Color(0xFF000000).withOpacity(0.07))
             ]),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            Container(
+              width: SizeConfig.screenHeight * 0.075,
+              height: SizeConfig.screenHeight * 0.075,
+              decoration: BoxDecoration(
+                  color: const Color(0xff488CCA),
+                  borderRadius: BorderRadius.circular(16),
+                  image: DecorationImage(
+                      image: CachedNetworkImageProvider(data.fieldImage!),
+                      fit: BoxFit.cover),
+                  boxShadow: [
+                    BoxShadow(
+                        offset: const Offset(0, 1),
+                        blurRadius: 2,
+                        spreadRadius: 0,
+                        color: const Color(0xFF000000).withOpacity(0.10))
+                  ]),
+            ),
+            SizedBox(width: SizeConfig.screenWidth * 0.055),
             Expanded(
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: SizeConfig.screenHeight * 0.07,
-                    height: SizeConfig.screenHeight * 0.07,
-                    decoration: BoxDecoration(
-                        color: const Color(0xff488CCA),
-                        borderRadius: BorderRadius.circular(12),
-                        image: DecorationImage(
-                            image: CachedNetworkImageProvider(data.fieldImage!),
-                            fit: BoxFit.cover),
-                        boxShadow: [
-                          BoxShadow(
-                              offset: const Offset(0, 0.5),
-                              blurRadius: 1,
-                              spreadRadius: 0,
-                              color: const Color(0xFF000000).withOpacity(0.25))
-                        ]),
-                  ),
-                  SizedBox(width: SizeConfig.screenWidth * 0.05),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(data.fieldName,
-                            style: const TextStyle(
-                                fontSize: 12,
-                                color: Color(0xFF1E1E1E),
-                                fontFamily: 'Poppins',
-                                fontWeight: FontWeight.w600)),
-                        Text(data.address,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                fontSize: 10,
-                                color: Color(0xFF606063),
-                                fontFamily: 'Poppins',
-                                fontWeight: FontWeight.w600)),
-                      ],
-                    ),
-                  ),
+                  Text(capitalize(data.fieldName),
+                      style: textStyle(
+                          fontSize: 16,
+                          color: const Color(0xFF1E1E1E),
+                          fontWeight: FontWeight.w700)),
+                  SizedBox(height: 6),
+                  Text(capitalize(data.address),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: textStyle(
+                          fontSize: 13,
+                          color: const Color(0xFF606063),
+                          fontWeight: FontWeight.w500)),
                 ],
               ),
             ),
-            SizedBox(
-              width: 10,
-            ),
+            SizedBox(width: 16),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text('Rs.${data.hourlyRate}',
-                    style: const TextStyle(
-                        fontSize: 12,
-                        color: Color(0xFFF15025),
-                        fontFamily: 'Poppins',
+                    style: textStyle(
+                        fontSize: 16,
+                        color: const Color(0xFFF15025),
                         fontWeight: FontWeight.w700)),
-                const Text('per hour',
-                    style: TextStyle(
-                        fontSize: 10,
-                        color: Color(0xFF5C5C5C),
-                        fontFamily: 'Poppins',
+                SizedBox(height: 4),
+                Text('Per hour',
+                    style: textStyle(
+                        fontSize: 13,
+                        color: const Color(0xFF5C5C5C),
                         fontWeight: FontWeight.w500)),
               ],
             )

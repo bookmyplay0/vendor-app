@@ -1,5 +1,5 @@
+import 'package:RegisterMyPlayOwner/utils/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:RegisterMyPlayOwner/utils/size_config.dart';
 
 class ActionButton extends StatelessWidget {
@@ -60,7 +60,7 @@ class ActionButton extends StatelessWidget {
             ],
             Text(
               text,
-              style: GoogleFonts.poppins(
+              style: textStyle(
                 color: textColor,
                 fontWeight: fontWeight,
                 fontSize: fontSize,

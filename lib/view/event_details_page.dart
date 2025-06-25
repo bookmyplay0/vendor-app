@@ -30,8 +30,7 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      Provider.of<EventProvider>(context, listen: false)
-          .fetchEventDetails();
+      Provider.of<EventProvider>(context, listen: false).fetchEventDetails();
       Provider.of<EventProvider>(context, listen: false)
           .fetchEventParticipants();
     });
@@ -113,8 +112,11 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
 
                             try {
                               await EventService.deleteEvent(eventId);
-                              await Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
-                              Navigator.of(context).popUntil((route) => route.isFirst);
+                              await Provider.of<EventProvider>(context,
+                                      listen: false)
+                                  .fetchAllEvents();
+                              Navigator.of(context)
+                                  .popUntil((route) => route.isFirst);
                             } catch (e) {
                               setState(() => isDeleting = false);
                               ScaffoldMessenger.of(context).showSnackBar(
@@ -136,7 +138,10 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
                 else
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 20),
-                    child: Center(child: CircularProgressIndicator(color: primaryOrange,)),
+                    child: Center(
+                        child: CircularProgressIndicator(
+                      color: primaryOrange,
+                    )),
                   ),
               ],
             );
@@ -145,7 +150,6 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
       },
     );
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -158,8 +162,7 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
         if (provider.isCreatingEvent) {
           provider.setIsCreatingEvent();
 
-          pushScreen(context,
-              screen: const MainPage(),withNavBar: true);
+          pushScreen(context, screen: const MainPage(), withNavBar: true);
         } else {
           Navigator.pop(context);
         }
@@ -170,12 +173,12 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
         backgroundColor: Colors.white,
         appBar: AppBar(
           backgroundColor: Colors.white,
+          elevation: 0,
           titleSpacing: 0,
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
               provider.setCurrentEventNull();
-
               if (provider.isCreatingEvent) {
                 provider.setIsCreatingEvent();
                 Navigator.of(context).pop();
@@ -185,55 +188,55 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
             },
           ),
           actions: [
-            if(UserSimplePreference.checkStaffPermission("UPDATE_EVENT") || UserSimplePreference.checkStaffPermission("DELETE_EVENT"))
+            if (UserSimplePreference.checkStaffPermission("UPDATE_EVENT") ||
+                UserSimplePreference.checkStaffPermission("DELETE_EVENT"))
               PopupMenuButton(
-              color: Colors.white,
-              icon: const Icon(Icons.more_vert),
-              onSelected: (value) {
-                if (value == 1) {
-                  // Provider.of<MyFieldsProvider>(context, listen: false)
-                  //     .convertFromContentToFile();
-                  // provider.convertFromContentToFile();
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (context) {
-                    return const EditEventPage();
-                  })).whenComplete((){
-                    Provider.of<EventProvider>(context, listen: false)
-                        .fetchEventDetails();
-                  });
-                } else {
-                  deleteFieldDialog(provider.currentEvent!.id);
-                }
-              },
-              itemBuilder: (context) {
-                return [
-                  if(UserSimplePreference.checkStaffPermission("UPDATE_EVENT"))
-                    PopupMenuItem(
-                      value: 1,
-                      child: Text(
-                        'Edit Event',
-                        style: GoogleFonts.poppins(
-                            fontSize: 14, color: Colors.black),
-                      )),
-                  if(UserSimplePreference.checkStaffPermission("DELETE_EVENT"))
-                    PopupMenuItem(
-                      value: 2,
-                      child: Text(
-                        'Delete Event',
-                        style: GoogleFonts.poppins(
-                            fontSize: 14, color: Colors.black),
-                      ))
-                ];
-              },
-            )
+                color: Colors.white,
+                icon: const Icon(Icons.more_vert),
+                onSelected: (value) {
+                  if (value == 1) {
+                    Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (context) {
+                      return const EditEventPage();
+                    })).whenComplete(() {
+                      Provider.of<EventProvider>(context, listen: false)
+                          .fetchEventDetails();
+                    });
+                  } else {
+                    deleteFieldDialog(provider.currentEvent!.id);
+                  }
+                },
+                itemBuilder: (context) {
+                  return [
+                    if (UserSimplePreference.checkStaffPermission(
+                        "UPDATE_EVENT"))
+                      PopupMenuItem(
+                          value: 1,
+                          child: Text(
+                            'Edit Event',
+                            style: textStyle(fontSize: 14, color: Colors.black),
+                          )),
+                    if (UserSimplePreference.checkStaffPermission(
+                        "DELETE_EVENT"))
+                      PopupMenuItem(
+                          value: 2,
+                          child: Text(
+                            'Delete Event',
+                            style: textStyle(fontSize: 14, color: Colors.black),
+                          ))
+                  ];
+                },
+              )
           ],
           title: Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              '${context.read<EventProvider>().currentEvent!=null?context.read<EventProvider>().currentEvent!.eventTitle:"Event Details"}',
-              style: GoogleFonts.poppins(
+              provider.currentEvent != null
+                  ? provider.currentEvent!.eventTitle
+                  : "Event Details",
+              style: textStyle(
                 color: const Color(0xFF1E1E1E),
-                fontSize: 16,
+                fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -250,401 +253,475 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
                 )
               : SingleChildScrollView(
                   child: Padding(
-                    padding: const EdgeInsets.only(
-                        left: 16.0,right: 16.0, bottom: 10,top: 0),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16.0, vertical: 16),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.center,
+                        // Event Image & Field Card
+                        Card(
+                          elevation: 1,
+                          color: Colors.white,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(18)),
+                          shadowColor: Colors.black.withOpacity(0.06),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Row(
                               children: [
-                                SizedBox(
-                                  height: 100,
-                                  width: 100,
-                                  child: ClipRRect(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(10)),
-                                    child: CachedNetworkImage(
-                                      imageUrl: eventProviderModel.currentEvent!.imageUrl,
-                                      height: getProportionateScreenHeight(80),
-                                      width: getProportionateScreenWidth(139),
-                                      fit: BoxFit.cover,
-                                    ),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(14),
+                                  child: CachedNetworkImage(
+                                    imageUrl: eventProviderModel
+                                        .currentEvent!.imageUrl,
+                                    height: 90,
+                                    width: 90,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                                const SizedBox(width: 18),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        eventProviderModel.currentField!.name,
+                                        style: textStyle(
+                                          color: Color(0xFF1E1E1E),
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 6),
+                                      Row(
+                                        children: [
+                                          const Icon(Icons.location_on,
+                                              color: borderGrey, size: 16),
+                                          const SizedBox(width: 4),
+                                          Expanded(
+                                            child: Text(
+                                              eventProviderModel
+                                                  .currentField!.address,
+                                              style: textStyle(
+                                                color: borderGrey,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 10),
+                                      Row(
+                                        children: [
+                                          Image.asset(
+                                            'assets/icons/rupee-symbol.png',
+                                            width: 16,
+                                            height: 16,
+                                            color: primaryOrange,
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            'Entry fee: Rs ${eventProviderModel.currentEvent!.eventFee}',
+                                            style: textStyle(
+                                              color: primaryOrange,
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],
                             ),
-                            SizedBox(
-                              width: SizeConfig.screenWidth * 0.05,
-                            ),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    eventProviderModel.currentField!.name,
-                                    style: GoogleFonts.poppins(
-                                      color: const Color(0xFF1E1E1E),
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  Text(
-                                    eventProviderModel.currentField!.address,
-                                    style: const TextStyle(
-                                      color: Color(0xFF6E6E6E),
-                                      fontSize: 10,
-                                      fontFamily: 'Poppins',
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    height: getProportionateScreenHeight(10),
-                                  ),
-                                  Text(
-                                    'Entry fee : Rs ${eventProviderModel.currentEvent!.eventFee} only',
-                                    style: const TextStyle(
-                                      color: Color(0xFFF15025),
-                                      fontSize: 12,
-                                      fontFamily: 'Poppins',
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  )
-                                ],
-                              ),
-                            )
-                          ],
-                        ),
-                        SizedBox(
-                          height: getProportionateScreenHeight(16),
-                        ),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'Event timings',
-                            style: GoogleFonts.poppins(
-                              color: const Color(0xFF1E1E1E),
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                            ),
                           ),
                         ),
-                        SizedBox(
-                          height: getProportionateScreenHeight(16),
-                        ),
+                        SizedBox(height: 22),
+                        // Section Header: Event Timings
                         Row(
                           children: [
-                            const Icon(
-                              Icons.watch_later_outlined,
-                              color: primaryOrange,
-                            ),
-                            SizedBox(
-                              width: getProportionateScreenWidth(8),
-                            ),
-                            Text(
-                              'Starts',
-                              style: GoogleFonts.poppins(
-                                color: const Color(0xFFF15025),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            SizedBox(
-                              width: getProportionateScreenWidth(16),
-                            ),
-                            Text(
-                              // '26-June 2023 ',
-
-                              DateFormat('dd-MM-yyyy').format(
-                                  eventProviderModel.currentEvent!.startData),
-                              style: GoogleFonts.poppins(
-                                color: const Color(0xFF1E1E1E),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            SizedBox(
-                              width: getProportionateScreenWidth(16),
-                            ),
-                            Text(
-                              // '06:00PM',
-                              eventProviderModel.currentEvent!.startTime
-                                  .format(context),
-
-                              style: GoogleFonts.poppins(
-                                color: const Color(0xFF1E1E1E),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            )
+                            Container(
+                                width: 5, height: 22, color: primaryOrange),
+                            SizedBox(width: 8),
+                            Text('Event Timings',
+                                style: textStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black)),
                           ],
                         ),
-                        SizedBox(
-                          height: getProportionateScreenHeight(8),
-                        ),
+                        SizedBox(height: 14),
+                        // Timings
                         Row(
                           children: [
-                            const Icon(
-                              Icons.watch_later_outlined,
-                              color: primaryOrange,
-                            ),
-                            SizedBox(
-                              width: getProportionateScreenWidth(8),
-                            ),
+                            Icon(Icons.watch_later_outlined,
+                                color: primaryOrange, size: 20),
+                            SizedBox(width: 8),
+                            Text('Starts:',
+                                style: textStyle(
+                                    color: primaryOrange,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600)),
+                            SizedBox(width: 10),
                             Text(
-                              'Ends  ',
-                              style: GoogleFonts.poppins(
-                                color: const Color(0xFFF15025),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            SizedBox(
-                              width: getProportionateScreenWidth(16),
-                            ),
+                                DateFormat('dd-MM-yyyy').format(
+                                    eventProviderModel.currentEvent!.startData),
+                                style: textStyle(
+                                    color: Colors.black87,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600)),
+                            SizedBox(width: 10),
                             Text(
-                              // '26-June 2023 ',
-                              DateFormat('dd-MM-yyyy').format(
-                                  eventProviderModel.currentEvent!.endDate),
-
-                              style: GoogleFonts.poppins(
-                                color: const Color(0xFF1E1E1E),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            SizedBox(
-                              width: getProportionateScreenWidth(16),
-                            ),
-                            Text(
-                              // '06:00PM',
-                              eventProviderModel.currentEvent!.endTime
-                                  .format(context),
-                              style: GoogleFonts.poppins(
-                                color: const Color(0xFF1E1E1E),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            )
+                                eventProviderModel.currentEvent!.startTime
+                                    .format(context),
+                                style: textStyle(
+                                    color: Colors.black87,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600)),
                           ],
                         ),
-                        SizedBox(
-                          height: getProportionateScreenHeight(16),
-                        ),
+                        SizedBox(height: 8),
                         Row(
                           children: [
-                            eventProviderModel.currentEvent!.deadline!=null?Container(
-                              decoration: BoxDecoration(
-                                color: primaryOrange,
-                                borderRadius: BorderRadius.all(Radius.circular(12)),
-                              ),
-                              padding: EdgeInsets.symmetric(horizontal: 12,vertical: 6),
-                              child: RefreshingPlayingStatus(endTime: DateFormat("yyyy-MM-dd HH:mm:ss").format(eventProviderModel.currentEvent!.deadline!),isDetailPage: true,fontSize:10,isEventPage: true,),
-                            ):SizedBox(),
+                            Icon(Icons.watch_later_outlined,
+                                color: primaryOrange, size: 20),
+                            SizedBox(width: 8),
+                            Text('Ends:',
+                                style: textStyle(
+                                    color: primaryOrange,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600)),
+                            SizedBox(width: 10),
+                            Text(
+                                DateFormat('dd-MM-yyyy').format(
+                                    eventProviderModel.currentEvent!.endDate),
+                                style: textStyle(
+                                    color: Colors.black87,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600)),
+                            SizedBox(width: 10),
+                            Text(
+                                eventProviderModel.currentEvent!.endTime
+                                    .format(context),
+                                style: textStyle(
+                                    color: Colors.black87,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600)),
                           ],
                         ),
-                        SizedBox(
-                          height: getProportionateScreenHeight(16),
-                        ),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'Description',
-                            style: GoogleFonts.poppins(
-                              color: const Color(0xFF1E1E1E),
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
+                        if (eventProviderModel.currentEvent!.deadline !=
+                            null) ...[
+                          SizedBox(height: 10),
+                          Container(
+                            decoration: BoxDecoration(
+                              color: primaryOrange.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(8),
                             ),
-                          ),
-                        ),
-                        SizedBox(
-                          height: getProportionateScreenHeight(10),
-                        ),
-                        ListView.builder(
-                            itemCount: 1,
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            padding: EdgeInsets.zero,
-                            itemBuilder: (context, index) {
-                              return Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      '•',
-                                      style: GoogleFonts.poppins(
-                                        color: const Color(0xFF6F6F6F),
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      width: getProportionateScreenWidth(10),
-                                    ),
-                                    Flexible(
-                                      child: Text(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.event,
+                                    color: primaryOrange, size: 16),
+                                SizedBox(width: 6),
+                                Text('Registration closes:',
+                                    style: textStyle(
+                                        color: primaryOrange,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600)),
+                                SizedBox(width: 6),
+                                Text(
+                                    DateFormat('dd-MM-yyyy').format(
                                         eventProviderModel
-                                            .currentEvent!.description,
-                                        softWrap: true,
-                                        style: GoogleFonts.poppins(
-                                          color: const Color(0xFF6F6F6F),
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    )
-                                  ],
-                                ),
-                              );
-                            }),
-                        SizedBox(
-                          height: getProportionateScreenHeight(16),
-                        ),
+                                            .currentEvent!.deadline!),
+                                    style: textStyle(
+                                        color: Colors.black87,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600)),
+                              ],
+                            ),
+                          ),
+                        ],
+                        SizedBox(height: 22),
+                        // Section Header: Description
                         Row(
                           children: [
-                            Flexible(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    border: Border.all(
-                                        color: primaryOrange, width: 1.5)),
-                                padding: const EdgeInsets.all(10),
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          'Total Participants',
-                                          style: GoogleFonts.poppins(
-                                            color: const Color(0xFFF15025),
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w600,
+                            Container(
+                                width: 5, height: 22, color: primaryOrange),
+                            SizedBox(width: 8),
+                            Text('Description',
+                                style: textStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black)),
+                          ],
+                        ),
+                        SizedBox(height: 10),
+                        Card(
+                          elevation: 0,
+                          color: Color(0xFFF7F7F9),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14)),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 14),
+                            child: Text(
+                              eventProviderModel.currentEvent!.description,
+                              style: textStyle(
+                                  color: Color(0xFF6F6F6F),
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 22),
+                        // Stats Cards
+                        Row(
+                          children: [
+                            Expanded(
+                              child: SizedBox(
+                                height: 110,
+                                child: Card(
+                                  elevation: 0,
+                                  color: Colors.white,
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12)),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 8, horizontal: 8),
+                                    child: Center(
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Flexible(
+                                            child: FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              child: Text('Total Participants',
+                                                  style: textStyle(
+                                                      color: primaryOrange,
+                                                      fontSize: 11,
+                                                      fontWeight:
+                                                          FontWeight.w600)),
+                                            ),
                                           ),
-                                        ),
-                                        Text(
-                                          eventProviderModel.currentEvent!.total_participants.toString(),
-                                          style: GoogleFonts.poppins(
-                                            color: const Color(0xFFF15025),
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w600,
+                                          SizedBox(height: 4),
+                                          Flexible(
+                                            child: FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              child: Text(
+                                                  eventProviderModel
+                                                      .currentEvent!
+                                                      .total_participants
+                                                      .toString(),
+                                                  style: textStyle(
+                                                      color: primaryOrange,
+                                                      fontSize: 15,
+                                                      fontWeight:
+                                                          FontWeight.w700)),
+                                            ),
                                           ),
-                                        )
-                                      ],
+                                          SizedBox(height: 2),
+                                          Flexible(
+                                            child: FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              child: Text(
+                                                  'Max: ${eventProviderModel.currentEvent!.maxParticipation}',
+                                                  style: textStyle(
+                                                      color: borderGrey,
+                                                      fontSize: 10,
+                                                      fontWeight:
+                                                          FontWeight.w500)),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          'Max Participants',
-                                          style: GoogleFonts.poppins(
-                                            color: const Color(0xFFF15025),
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        Text(
-                                          eventProviderModel
-                                              .currentEvent!.maxParticipation
-                                              .toString(),
-                                          style: GoogleFonts.poppins(
-                                            color: const Color(0xFFF15025),
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        )
-                                      ],
-                                    )
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
-                            SizedBox(
-                              width: getProportionateScreenWidth(16),
-                            ),
-                            Flexible(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    color: primaryOrange),
-                                padding: const EdgeInsets.all(10),
-                                child: Column(
-                                  children: [
-                                    Row(
+                            SizedBox(width: 14),
+                            Expanded(
+                              child: SizedBox(
+                                height: 100,
+                                child: Card(
+                                  elevation: 0,
+                                  color: primaryOrange,
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12)),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 18, horizontal: 10),
+                                    child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        SvgPicture.asset(
-                                          'assets/icons/money_bag.svg',
-                                          height:
-                                              getProportionateScreenHeight(15),
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            SvgPicture.asset(
+                                                'assets/icons/money_bag.svg',
+                                                height: 18),
+                                            SizedBox(width: 6),
+                                            Text('Collection',
+                                                style: textStyle(
+                                                    color: Colors.white,
+                                                    fontSize: 13,
+                                                    fontWeight:
+                                                        FontWeight.w600)),
+                                          ],
                                         ),
-                                        SizedBox(
-                                          width: getProportionateScreenWidth(8),
-                                        ),
+                                        SizedBox(height: 8),
                                         Text(
-                                          'Collection ',
-                                          style: GoogleFonts.poppins(
-                                            color: Colors.white,
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
+                                            'Rs ${eventProviderModel.currentEvent!.total_collection}',
+                                            style: textStyle(
+                                                color: Colors.white,
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w700)),
                                       ],
                                     ),
-                                    Text("Rs "+
-                                      eventProviderModel
-                                          .currentEvent!.total_collection
-                                          .toString(),
-                                      style: GoogleFonts.poppins(
-                                        color: Colors.white,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 18),
+                        // Minimum Points Chip
+                        if (eventProviderModel.currentEvent!.min_points > 0)
+                          Center(
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: Colors.red.withOpacity(0.08),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                'Minimum ${eventProviderModel.currentEvent!.min_points} points are required to join this event.',
+                                style: textStyle(
+                                    color: Colors.red,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600),
+                              ),
+                            ),
+                          ),
+                        SizedBox(height: 24),
+                        // Section Header: Participants
+                        Row(
+                          children: [
+                            Container(
+                                width: 5, height: 22, color: primaryOrange),
+                            SizedBox(width: 8),
+                            Text(
+                                'Participants (${eventProviderModel.currentEvent!.total_participants})',
+                                style: textStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black)),
+                          ],
+                        ),
+                        SizedBox(height: 14),
+                        // Participants List
+                        ListView.separated(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: eventProviderModel.participants.length,
+                          separatorBuilder: (_, __) => SizedBox(height: 14),
+                          itemBuilder: (context, index) {
+                            final p = eventProviderModel.participants[index];
+                            return Card(
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12)),
+                              color: Color(0xFFF7F7F9),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 10, horizontal: 12),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 54,
+                                      height: 54,
+                                      decoration: BoxDecoration(
+                                        color: Color(0xff488CCA),
+                                        borderRadius: BorderRadius.circular(12),
+                                        image: DecorationImage(
+                                          image: p.teamProfile!.isNotEmpty
+                                              ? CachedNetworkImageProvider(
+                                                  p.teamProfile!)
+                                              : const AssetImage(
+                                                      'assets/images/img_team_placeholder.png')
+                                                  as ImageProvider,
+                                          fit: BoxFit.cover,
+                                        ),
                                       ),
-                                    )
+                                    ),
+                                    SizedBox(width: 14),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(p.ownerName ?? '',
+                                              style: textStyle(
+                                                  fontSize: 15,
+                                                  color: Color(0xFF1E1E1E),
+                                                  fontWeight: FontWeight.w700)),
+                                          SizedBox(height: 2),
+                                          Text(p.teamName ?? '',
+                                              style: textStyle(
+                                                  fontSize: 12,
+                                                  color: borderGrey,
+                                                  fontWeight: FontWeight.w500)),
+                                          SizedBox(height: 4),
+                                          Text('Mobile: ${p.ownerMobile}',
+                                              style: textStyle(
+                                                  color: borderGrey,
+                                                  fontSize: 11,
+                                                  fontWeight: FontWeight.w500)),
+                                        ],
+                                      ),
+                                    ),
+                                    SizedBox(width: 10),
+                                    GestureDetector(
+                                      onTap: () {
+                                        if (p.ownerMobile != null &&
+                                            p.ownerMobile!.isNotEmpty) {
+                                          final Uri phoneUri = Uri(
+                                              scheme: 'tel',
+                                              path: p.ownerMobile);
+                                          launchUrl(phoneUri);
+                                        }
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.all(8),
+                                        decoration: BoxDecoration(
+                                          color:
+                                              primaryOrange.withOpacity(0.08),
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                        ),
+                                        child: Icon(Icons.call,
+                                            color: primaryOrange, size: 22),
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
-                            )
-                          ],
+                            );
+                          },
                         ),
-                        SizedBox(
-                          height: getProportionateScreenHeight(16),
-                        ),
-                        Text("Minimum ${eventProviderModel.currentEvent!.min_points} points are required to join this event.",style: TextStyle(color: Colors.red),textAlign: TextAlign.center,),
-                        SizedBox(
-                          height: getProportionateScreenHeight(16),
-                        ),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'Participants (${eventProviderModel.currentEvent!.total_participants})',
-                            style: GoogleFonts.poppins(
-                              color: const Color(0xFF1E1E1E),
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          height: getProportionateScreenHeight(16),
-                        ),
-                        ListView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: eventProviderModel.participants.length,
-                            itemBuilder: (context, index) {
-                              return ParticipantCard(
-                                eventParticipator:
-                                    eventProviderModel.participants[index],
-                              );
-                            }),
+                        SizedBox(height: 30),
                       ],
                     ),
                   ),
@@ -652,119 +729,5 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
         }),
       ),
     );
-  }
-}
-
-class ParticipantCard extends StatelessWidget {
-  const ParticipantCard({
-    required this.eventParticipator,
-    super.key,
-  });
-  final EventParticipantModel eventParticipator;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          children: [
-            Container(
-              width: getProportionateScreenHeight(68),
-              height: getProportionateScreenHeight(68),
-              decoration: BoxDecoration(
-                color: const Color(0xff488CCA),
-                borderRadius: BorderRadius.circular(12),
-                image: DecorationImage(
-                  image: eventParticipator.teamProfile!.isNotEmpty
-                      ? CachedNetworkImageProvider(eventParticipator.teamProfile!)
-                      : const AssetImage('assets/images/img_team_placeholder.png') as ImageProvider,
-                  fit: BoxFit.cover,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    offset: const Offset(0, 0.5),
-                    blurRadius: 1,
-                    spreadRadius: 0,
-                    color: const Color(0xFF000000).withOpacity(0.25),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(width: SizeConfig.screenWidth * 0.05),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(eventParticipator.ownerName!,
-                    style: GoogleFonts.poppins(
-                        fontSize: 14,
-                        color: const Color(0xFF1E1E1E),
-                        fontWeight: FontWeight.w600)),
-                Text(eventParticipator.teamName??"",
-                    style: GoogleFonts.poppins(
-                        fontSize: 10,
-                        color: const Color(0xFF606063),
-                        fontWeight: FontWeight.w600)),
-                SizedBox(
-                  height: getProportionateScreenHeight(4),
-                ),
-                Text(
-                  'Mobile : ${eventParticipator.ownerMobile}',
-                  style: GoogleFonts.poppins(
-                    color: const Color(0xFF6E6E6E),
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                  ),
-                )
-              ],
-            ),
-          ],
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            GestureDetector(
-              onTap: (){
-                if(eventParticipator.ownerMobile!=null && eventParticipator.ownerMobile!.isNotEmpty){
-                  callNumber(eventParticipator.ownerMobile!);
-                }
-              },
-              child: SizedBox(
-                height: 40,
-                width: 40,
-                child: Icon(
-                  Icons.call,
-                  color: primaryOrange,
-                ),
-              ),
-            ),
-            SizedBox(
-              height: getProportionateScreenHeight(8),
-            ),
-            // Container(
-            //   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            //   decoration: BoxDecoration(
-            //     borderRadius: BorderRadius.circular(8),
-            //     color: const Color(0xFFF15025),
-            //   ),
-            //   child: Text("Attended",
-            //       style: GoogleFonts.poppins(
-            //           fontSize: 8,
-            //           color: Colors.white,
-            //           // fontFamily: 'Poppins',
-            //           fontWeight: FontWeight.w600)),
-            // ),
-          ],
-        )
-      ],
-    );
-  }
-
-
-  void callNumber(String phoneNumber) async {
-    final Uri phoneUri = Uri(scheme: 'tel', path: phoneNumber);
-    if (await canLaunchUrl(phoneUri)) {
-      await launchUrl(phoneUri);
-    }
   }
 }

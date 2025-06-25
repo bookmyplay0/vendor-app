@@ -1,6 +1,6 @@
+import 'package:RegisterMyPlayOwner/utils/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:RegisterMyPlayOwner/models/dashboard_model.dart';
 import 'package:RegisterMyPlayOwner/utils/size_config.dart';
@@ -81,7 +81,7 @@ class BookingCard extends StatelessWidget {
       children: [
         Text(
           booking.fieldName,
-          style: GoogleFonts.poppins(
+          style: textStyle(
             fontSize: 14,
             color: Colors.black87,
             fontWeight: FontWeight.w600,
@@ -92,7 +92,7 @@ class BookingCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           "ID: ${booking.bookingId}",
-          style: GoogleFonts.poppins(
+          style: textStyle(
             fontSize: 11,
             color: Colors.grey.shade600,
             fontWeight: FontWeight.w500,
@@ -106,7 +106,7 @@ class BookingCard extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 DateFormat('d MMM, yyyy').format(booking.bookingDate),
-                style: GoogleFonts.poppins(
+                style: textStyle(
                   fontSize: 12,
                   color: const Color(0xFFFF6B00),
                   fontWeight: FontWeight.w500,
@@ -121,7 +121,7 @@ class BookingCard extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 "${_formatTime(booking.startTime)} - ${_formatTime(booking.endTime)}",
-                style: GoogleFonts.poppins(
+                style: textStyle(
                   fontSize: 12,
                   color: Colors.grey.shade700,
                   fontWeight: FontWeight.w500,

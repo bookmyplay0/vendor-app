@@ -35,25 +35,24 @@ class EventModel {
   int min_points;
 
   //Constructor
-  EventModel({
-    required this.id,
-    required this.fieldId,
-    required this.eventTitle,
-    required this.mobile,
-    required this.startData,
-    required this.startTime,
-    required this.endDate,
-    required this.endTime,
-    required this.description,
-    required this.maxParticipation,
-    required this.eventFee,
-    required this.deadline,
-    required this.imageUrl,
-    required this.isActive,
-    required this.total_participants,
-    required this.total_collection,
-    required this.min_points
-  });
+  EventModel(
+      {required this.id,
+      required this.fieldId,
+      required this.eventTitle,
+      required this.mobile,
+      required this.startData,
+      required this.startTime,
+      required this.endDate,
+      required this.endTime,
+      required this.description,
+      required this.maxParticipation,
+      required this.eventFee,
+      required this.deadline,
+      required this.imageUrl,
+      required this.isActive,
+      required this.total_participants,
+      required this.total_collection,
+      required this.min_points});
   //ToJson
 
   Map<String, dynamic> toJson() => {
@@ -71,9 +70,9 @@ class EventModel {
         'event_deadline': deadline,
         'image': imageUrl,
         'is_active': isActive,
-        'total_participants':total_participants,
-        'total_collection':total_collection,
-        'min_points':min_points
+        'total_participants': total_participants,
+        'total_collection': total_collection,
+        'min_points': min_points
       };
 
   //FromJson
@@ -108,9 +107,11 @@ class EventModel {
       deadline: DateTime.parse(json['event_deadline'].toString()),
       imageUrl: json['image'],
       isActive: json['is_active'].toString() == '1',
-      total_participants: int.parse((json['total_participants']??'0').toString()),
-      total_collection: double.parse((json['total_collection']??"0").toString()),
-      min_points: int.parse((json['min_points']??"0").toString()),
+      total_participants:
+          int.parse((json['total_participants'] ?? '0').toString()),
+      total_collection:
+          double.parse((json['total_collection'] ?? "0").toString()),
+      min_points: int.parse((json['min_points'] ?? "0").toString()),
     );
   }
 }
@@ -119,17 +120,20 @@ class EventFieldData {
   final int id;
   final String name;
   final String address;
+  final double hourlyRate;
 
   EventFieldData({
     required this.id,
     required this.name,
     required this.address,
+    required this.hourlyRate,
   });
 
   factory EventFieldData.fromJson(Map<String, dynamic> json) => EventFieldData(
         id: json['id'],
         name: json['field_name'],
         address: json['address'],
+        hourlyRate: double.tryParse(json['hourly_rate'].toString()) ?? 0.0,
       );
 }
 
@@ -149,40 +153,37 @@ class EventParticipantModel {
   final String? ownerName;
   final String? ownerMobile;
 
-
-  EventParticipantModel({
-    required this.id,
-    required this.eventId,
-    required this.bookingId,
-    required this.userId,
-    required this.teamId,
-    required this.status,
-    required this.teamName,
-    required this.teamCity,
-    required this.teamProfile,
-    required this.points,
-    required this.memberCount,
-    required this.ownerId,
-    this.ownerName,
-    this.ownerMobile
-  });
+  EventParticipantModel(
+      {required this.id,
+      required this.eventId,
+      required this.bookingId,
+      required this.userId,
+      required this.teamId,
+      required this.status,
+      required this.teamName,
+      required this.teamCity,
+      required this.teamProfile,
+      required this.points,
+      required this.memberCount,
+      required this.ownerId,
+      this.ownerName,
+      this.ownerMobile});
 
   factory EventParticipantModel.fromJson(Map<String, dynamic> json) {
     return EventParticipantModel(
-      id: int.parse(json['id'].toString()),
-      eventId: int.parse(json['event_id'].toString()),
-      bookingId: json['booking_id'].toString(),
-      userId: int.parse(json['user_id'].toString()),
-      teamId: int.parse(json['team_id'].toString()),
-      status: json['status'],
-      teamName: json['team_name']??"",
-      teamCity: json['team_city']??"",
-      teamProfile: json['team_profile']??"",
-      points: int.parse(json['points'].toString()),
-      memberCount: int.parse(json['member_count'].toString()),
-      ownerId: int.parse(json['owner_id'].toString()),
-      ownerName: json['owner_name'],
-      ownerMobile: json['owner_mobile']
-    );
+        id: int.parse(json['id'].toString()),
+        eventId: int.parse(json['event_id'].toString()),
+        bookingId: json['booking_id'].toString(),
+        userId: int.parse(json['user_id'].toString()),
+        teamId: int.parse(json['team_id'].toString()),
+        status: json['status'],
+        teamName: json['team_name'] ?? "",
+        teamCity: json['team_city'] ?? "",
+        teamProfile: json['team_profile'] ?? "",
+        points: int.parse(json['points'].toString()),
+        memberCount: int.parse(json['member_count'].toString()),
+        ownerId: int.parse(json['owner_id'].toString()),
+        ownerName: json['owner_name'],
+        ownerMobile: json['owner_mobile']);
   }
 }

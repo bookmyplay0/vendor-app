@@ -5,21 +5,17 @@ import 'package:RegisterMyPlayOwner/view/dashboard/utils/dashboard_extensions.da
 import 'package:RegisterMyPlayOwner/view/offline_booking_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:google_fonts/google_fonts.dart';
+
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 import 'package:RegisterMyPlayOwner/providers/dashboard_provider.dart';
-import 'package:RegisterMyPlayOwner/providers/event_provider.dart';
-import 'package:RegisterMyPlayOwner/providers/my_fields_provider.dart';
 import 'package:RegisterMyPlayOwner/utils/constants.dart';
 import 'package:RegisterMyPlayOwner/utils/shared_preferences.dart';
 import 'package:RegisterMyPlayOwner/utils/size_config.dart';
 import 'package:RegisterMyPlayOwner/view/dashboard/mixins/dashboard_mixin.dart';
-import 'package:RegisterMyPlayOwner/view/dashboard/widgets/action_button.dart';
 import 'package:RegisterMyPlayOwner/view/dashboard/widgets/booking_card.dart';
 import 'package:RegisterMyPlayOwner/view/dashboard/widgets/notification_badge.dart';
 import 'package:RegisterMyPlayOwner/view/dashboard/widgets/section_header.dart';
-import 'package:RegisterMyPlayOwner/widgets/modern_section_header.dart';
 import 'package:RegisterMyPlayOwner/widgets/modern_section_header.dart';
 import 'package:RegisterMyPlayOwner/view/dashboard/widgets/dashboard_action_card.dart';
 import 'package:RegisterMyPlayOwner/view/dashboard/widgets/flexible_space_stats.dart';
@@ -85,21 +81,21 @@ class _DashboardPageState extends State<DashboardPage> with DashboardMixin {
         if (hasPermission("ADD_FIELDS"))
           DashboardActionCard(
             title: 'Add Field',
-            icon: Icons.add_location_alt_outlined,
+            icon: 'assets/icons/field.png',
             onTap: _navigateToAddField,
           ),
         if (hasPermission("ADD_FIELDS")) const SizedBox(width: 8),
         if (hasPermission("ADD_OFFLINE_BOOKINGS"))
           DashboardActionCard(
             title: 'Offline Booking',
-            icon: Icons.event_available_outlined,
+            icon: 'assets/icons/appointment.png',
             onTap: _navigateToOfflineBooking,
           ),
         if (hasPermission("ADD_OFFLINE_BOOKINGS")) const SizedBox(width: 8),
         if (hasPermission("ADD_EVENTS"))
           DashboardActionCard(
             title: 'Create Event',
-            icon: Icons.celebration_outlined,
+            icon: 'assets/icons/trophy.png',
             onTap: _navigateToCreateEvent,
           ),
       ],
@@ -155,10 +151,10 @@ class _DashboardPageState extends State<DashboardPage> with DashboardMixin {
           onGoingBookings: dashboardProvider.ongoingBookings,
         )
       else
-        const Center(
+        Center(
           child: Text(
             "No ongoing matches",
-            style: TextStyle(color: Colors.grey),
+            style: textStyle(color: Colors.grey),
           ),
         ),
     ];
@@ -185,12 +181,12 @@ class _DashboardPageState extends State<DashboardPage> with DashboardMixin {
       ),
       const SizedBox(height: 12),
       if (dashboardProvider.upcomingEvents.isEmpty)
-        const Center(
+        Center(
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 40.0),
             child: Text(
               "No Events Created",
-              style: TextStyle(color: Colors.grey),
+              style: textStyle(color: Colors.grey),
             ),
           ),
         )
@@ -205,10 +201,10 @@ class _DashboardPageState extends State<DashboardPage> with DashboardMixin {
       const SectionHeader(title: 'Upcoming Bookings'),
       const SizedBox(height: 12),
       if (dashboardProvider.todayBookings.isEmpty)
-        const Center(
+        Center(
           child: Text(
             "There are no bookings today",
-            style: TextStyle(color: Colors.grey),
+            style: textStyle(color: Colors.grey),
           ),
         )
       else
@@ -268,9 +264,10 @@ class _DashboardPageState extends State<DashboardPage> with DashboardMixin {
                   elevation: 0, // Remove shadow for a flatter look
                   title: Text(
                     'Dashboard',
-                    style: GoogleFonts.poppins(
-                      fontWeight: FontWeight.w600,
+                    style: textStyle(
                       color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   centerTitle: false,

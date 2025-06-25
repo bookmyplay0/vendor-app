@@ -1,5 +1,5 @@
+import 'package:RegisterMyPlayOwner/utils/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class DashboardTextCard extends StatelessWidget {
   final String title;
@@ -38,7 +38,7 @@ class DashboardTextCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: GoogleFonts.poppins(
+            style: textStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: titleColor,
@@ -47,7 +47,7 @@ class DashboardTextCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             subtitle.toUpperCase(),
-            style: GoogleFonts.poppins(
+            style: textStyle(
               fontSize: 10,
               fontWeight: FontWeight.w500,
               color: subtitleColor,

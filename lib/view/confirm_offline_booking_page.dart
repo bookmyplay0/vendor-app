@@ -30,7 +30,7 @@ class _ConfirmOfflineBookingPageState extends State<ConfirmOfflineBookingPage> {
         title: Text(
           'Confirm Offline Booking',
           style: GoogleFonts.poppins(
-              fontSize: 16, color: Colors.black, fontWeight: FontWeight.w700),
+              fontSize: 18, color: Colors.black, fontWeight: FontWeight.w700),
         ),
         backgroundColor: Colors.white,
         elevation: 0,
@@ -54,375 +54,291 @@ class _ConfirmOfflineBookingPageState extends State<ConfirmOfflineBookingPage> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.only(
-                          top: 0, bottom: 10),
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            BoxShadow(
-                                offset: const Offset(0, 4),
-                                blurRadius: 5,
-                                spreadRadius: 0,
-                                color:
-                                    const Color(0xFF323247).withOpacity(0.08))
-                          ]),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Container(
-                                  height: SizeConfig.screenHeight * 0.12,
-                                  width: SizeConfig.screenWidth * 0.4,
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(12),
-                                      image: DecorationImage(
-                                          image: CachedNetworkImageProvider(
-                                            provider.currentField!.fieldImage,
-                                          ),
-                                          fit: BoxFit.cover))),
-                              SizedBox(
-                                width: SizeConfig.screenWidth * 0.05,
+                    Card(
+                      elevation: 1,
+                      margin: const EdgeInsets.only(bottom: 18),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                      color: Color(0xFFFCFCFC),
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: CachedNetworkImage(
+                                imageUrl: provider.currentField!.fieldImage,
+                                width: 90,
+                                height: 70,
+                                fit: BoxFit.cover,
                               ),
-                              SizedBox(
-                                height: SizeConfig.screenHeight * 0.12,
-                                width: SizeConfig.screenWidth * 0.4,
-                                child: Column(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(provider.currentField!.fieldName,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: GoogleFonts.poppins(
-                                                fontSize: 16,
-                                                color: const Color(0xFF232329),
-                                                fontWeight: FontWeight.w600)),
-                                        SizedBox(
-                                            height: SizeConfig.screenHeight *
-                                                0.005),
-                                        Text(provider.currentField!.address,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: GoogleFonts.poppins(
-                                                fontSize: 12,
-                                                color: const Color(0xFF606063),
-                                                fontWeight: FontWeight.w400)),
-                                        SizedBox(
-                                            height: SizeConfig.screenHeight *
-                                                0.005),
-                                        Text(
-                                            'Rs.${provider.currentField!.hourlyRate} per hour',
-                                            overflow: TextOverflow.ellipsis,
-                                            style: GoogleFonts.poppins(
-                                                fontSize: 14,
-                                                color: primaryOrange,
-                                                fontWeight: FontWeight.w700)),
-                                      ],
-                                    ),
-                                  ],
-                                ),
+                            ),
+                            SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(provider.currentField!.fieldName,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: GoogleFonts.poppins(
+                                          fontSize: 16,
+                                          color: const Color(0xFF232329),
+                                          fontWeight: FontWeight.w600)),
+                                  SizedBox(height: 4),
+                                  Text(provider.currentField!.address,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: GoogleFonts.poppins(
+                                          fontSize: 12,
+                                          color: const Color(0xFF606063),
+                                          fontWeight: FontWeight.w400)),
+                                  SizedBox(height: 4),
+                                  Text(
+                                      'Rs.${provider.currentField!.hourlyRate} per hour',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: GoogleFonts.poppins(
+                                          fontSize: 14,
+                                          color: primaryOrange,
+                                          fontWeight: FontWeight.w700)),
+                                ],
                               ),
-                            ],
-                          ),
-                        ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 20),
-                    Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text('Selected Date and Time Slot',
-                            style: GoogleFonts.poppins(
-                                fontSize: 14,
-                                color: const Color(0xFF232329),
-                                fontWeight: FontWeight.w500))),
-                    Container(
-                      height: SizeConfig.screenHeight * 0.12,
-                      width: SizeConfig.screenWidth * 0.90,
-                      margin: const EdgeInsets.symmetric(vertical: 10),
-                      decoration: BoxDecoration(
-                          color: bgColor,
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            BoxShadow(
-                                offset: const Offset(0, 4),
-                                blurRadius: 5,
-                                spreadRadius: 0,
-                                color:
-                                    const Color(0xFF0C1A4B).withOpacity(0.08))
-                          ]),
+                    Card(
+                      elevation: 0,
+                      margin: const EdgeInsets.only(bottom: 18),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                      color: Color(0xFFF7F7F7),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 25),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 18, vertical: 16),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                    DateFormat('MMM, yyyy')
-                                        .format(provider.currentDate!),
+                                Text('Date',
                                     style: GoogleFonts.poppins(
                                         fontSize: 12,
-                                        color: Colors.black,
+                                        color: Colors.black54,
                                         fontWeight: FontWeight.w500)),
-                                SizedBox(
-                                    height: SizeConfig.screenHeight * 0.01),
-                                Container(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(12, 8, 12, 8),
-                                  decoration: BoxDecoration(
-                                    color: primaryOrange,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Text(
-                                      DateFormat('dd EEE')
-                                          .format(provider.currentDate!),
-                                      style: GoogleFonts.poppins(
-                                          fontSize: 13,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w500)),
-                                )
+                                SizedBox(height: 6),
+                                Text(
+                                    DateFormat('dd MMM, yyyy')
+                                        .format(provider.currentDate!),
+                                    style: GoogleFonts.poppins(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600)),
                               ],
                             ),
-                            const VerticalDivider(
-                              thickness: 2,
-                              color: Color(0xFFDBDBDB),
-                              indent: 10,
-                              endIndent: 10,
-                            ),
                             Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text('Start Time',
                                     style: GoogleFonts.poppins(
                                         fontSize: 12,
-                                        color: Colors.black,
+                                        color: Colors.black54,
                                         fontWeight: FontWeight.w500)),
-                                SizedBox(
-                                    height: SizeConfig.screenHeight * 0.01),
-                                Container(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(12, 8, 12, 8),
-                                  decoration: BoxDecoration(
-                                    color: primaryOrange,
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Text(
-                                      DateFormat('hh:mm a')
-                                          .format(provider.currentStartTime!),
-                                      style: GoogleFonts.poppins(
-                                          fontSize: 13,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w500)),
-                                )
+                                SizedBox(height: 6),
+                                Text(
+                                    DateFormat('hh:mm a')
+                                        .format(provider.currentStartTime!),
+                                    style: GoogleFonts.poppins(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600)),
                               ],
                             ),
                             Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text('End Time',
                                     style: GoogleFonts.poppins(
                                         fontSize: 12,
-                                        color: Colors.black,
+                                        color: Colors.black54,
                                         fontWeight: FontWeight.w500)),
-                                SizedBox(
-                                    height: SizeConfig.screenHeight * 0.01),
-                                Container(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(12, 8, 12, 8),
-                                  decoration: BoxDecoration(
-                                    color: primaryOrange,
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Text(
-                                      DateFormat('hh:mm a')
-                                          .format(provider.currentEndTime!),
-                                      style: GoogleFonts.poppins(
-                                          fontSize: 13,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w500)),
-                                )
+                                SizedBox(height: 6),
+                                Text(
+                                    DateFormat('hh:mm a')
+                                        .format(provider.currentEndTime!),
+                                    style: GoogleFonts.poppins(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600)),
                               ],
-                            )
+                            ),
                           ],
                         ),
                       ),
                     ),
-                    Text(
-                      'Customer Details',
-                      style: GoogleFonts.poppins(
-                        color: const Color(0xFF1E1E1E),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    SizedBox(
-                      height: getProportionateScreenHeight(14),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              provider.currentBookingCustomerName!,
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8.0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: 5,
+                            color: primaryOrange,
+                            height: 22,
+                          ),
+                          SizedBox(width: 8),
+                          Text('Customer Details',
                               style: GoogleFonts.poppins(
-                                color: const Color(0xFFF15025),
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            Text(
-                              provider.currentBookingTeamName!,
-                              style: GoogleFonts.poppins(
-                                color: const Color(0xFF333333),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                            Text(
-                              provider.mobile!,
-                              style: GoogleFonts.poppins(
-                                color: const Color(0xFF898A8D),
-                                fontSize: 10,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            )
-                          ],
-                        ),
-                        TextButton.icon(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black)),
+                          Spacer(),
+                          IconButton(
+                            icon: Icon(Icons.edit,
+                                size: 18, color: Color(0xFF898A8D)),
                             onPressed: () {
                               provider.setIsBookingLoadingFalse();
                               Navigator.pop(context);
                             },
-                            icon: const Icon(
-                              Icons.edit,
-                              size: 14,
-                              color: Color(0xFF898A8D),
-                            ),
-                            label: Text(
-                              'Edit',
-                              style: GoogleFonts.poppins(
-                                  color: const Color(0xFF898A8D),
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  decoration: TextDecoration.underline),
-                            ))
-                      ],
-                    ),
-                    SizedBox(
-                      height: getProportionateScreenHeight(14),
-                    ),
-                    Text(
-                      'Earning Summary',
-                      style: GoogleFonts.poppins(
-                        color: Colors.black,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    SizedBox(
-                      height: getProportionateScreenHeight(8),
-                    ),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF7F7F7),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 10),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          ...List.generate(provider.currentBillSummary!.length,
-                              (index) {
-                            return Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  provider.currentBillSummary![index].title,
-                                  style: GoogleFonts.poppins(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400),
-                                ),
-                                Text(
-                                  'Rs${provider.currentBillSummary![index].amount}',
-                                  style: GoogleFonts.poppins(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400),
-                                ),
-                              ],
-                            );
-                          }),
-
-                          // SizedBox(
-                          //   height: SizeConfig.screenHeight * 0.01,
-                          // ),
-                          // Row(
-                          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          //   children: [
-                          //     Text(
-                          //       'Convenience Fee',
-                          //       style: GoogleFonts.poppins(
-                          //           fontSize: 12, fontWeight: FontWeight.w400),
-                          //     ),
-                          //     Text(
-                          //       'Rs120',
-                          //       style: GoogleFonts.poppins(
-                          //           fontSize: 12, fontWeight: FontWeight.w400),
-                          //     ),
-                          //   ],
-                          // ),
-                          SizedBox(
-                            height: SizeConfig.screenHeight * 0.02,
-                          ),
-                          const DottedLine(dashColor: primaryOrange),
-                          SizedBox(
-                            height: SizeConfig.screenHeight * 0.02,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Grand Total',
-                                style: GoogleFonts.poppins(
-                                    fontSize: 14, fontWeight: FontWeight.w600),
-                              ),
-                              Text(
-                                '₹${provider.grandTotal}',
-                                style: GoogleFonts.poppins(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                    color: primaryOrange),
-                              ),
-                            ],
                           ),
                         ],
                       ),
                     ),
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(0, 20, 0, 10),
-                      width: SizeConfig.screenWidth * 0.90,
-                      decoration: BoxDecoration(
-                        color: bgColor,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                    Card(
+                      elevation: 0,
+                      margin: const EdgeInsets.only(bottom: 18),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                      color: Color(0xFFF7F7F7),
                       child: Padding(
-                        padding: const EdgeInsets.all(15),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 18, vertical: 16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(provider.currentBookingCustomerName!,
+                                style: GoogleFonts.poppins(
+                                    color: primaryOrange,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600)),
+                            SizedBox(height: 2),
+                            Text(provider.currentBookingTeamName!,
+                                style: GoogleFonts.poppins(
+                                    color: const Color(0xFF333333),
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w400)),
+                            SizedBox(height: 2),
+                            Text(provider.mobile!,
+                                style: GoogleFonts.poppins(
+                                    color: const Color(0xFF898A8D),
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w400)),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8.0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: 5,
+                            color: primaryOrange,
+                            height: 22,
+                          ),
+                          SizedBox(width: 8),
+                          Text('Earning Summary',
+                              style: GoogleFonts.poppins(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black)),
+                        ],
+                      ),
+                    ),
+                    Card(
+                      elevation: 0,
+                      margin: const EdgeInsets.only(bottom: 18),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                      color: Color(0xFFF7F7F7),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 18, vertical: 16),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ...List.generate(
+                                provider.currentBillSummary!.length, (index) {
+                              return Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 2.0),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                        provider
+                                            .currentBillSummary![index].title,
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w400)),
+                                    Text(
+                                        'Rs${provider.currentBillSummary![index].amount}',
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w400)),
+                                  ],
+                                ),
+                              );
+                            }),
+                            SizedBox(height: 10),
+                            const DottedLine(dashColor: primaryOrange),
+                            SizedBox(height: 10),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text('Grand Total',
+                                    style: GoogleFonts.poppins(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600)),
+                                Text('₹${provider.grandTotal}',
+                                    style: GoogleFonts.poppins(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        color: primaryOrange)),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8.0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: 5,
+                            color: primaryOrange,
+                            height: 22,
+                          ),
+                          SizedBox(width: 8),
+                          Text('Payment Method',
+                              style: GoogleFonts.poppins(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black)),
+                        ],
+                      ),
+                    ),
+                    Card(
+                      elevation: 0,
+                      margin: const EdgeInsets.only(bottom: 18),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
+                      color: Color(0xFFF7F7F7),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 18, vertical: 16),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -430,75 +346,57 @@ class _ConfirmOfflineBookingPageState extends State<ConfirmOfflineBookingPage> {
                               children: [
                                 const Icon(Icons.credit_card,
                                     color: primaryOrange),
-                                Text('  Payment Methods',
+                                Text('  Cash',
                                     style: GoogleFonts.poppins(
                                         fontSize: 13,
-                                        color: const Color(0xFF232329),
+                                        color: Color(0xFF232329),
                                         fontWeight: FontWeight.w500)),
                               ],
                             ),
-                            Text('Cash',
-                                style: GoogleFonts.poppins(
-                                    fontSize: 12,
-                                    color: const Color(0xFF232329),
-                                    fontWeight: FontWeight.bold)),
                           ],
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      height: 100,
-                    )
+                    const SizedBox(height: 16),
+                    provider.isBookingLoading == true
+                        ? const Center(
+                            child:
+                                CircularProgressIndicator(color: primaryOrange))
+                        : SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton(
+                              onPressed: () async {
+                                provider.setIsOfflineBookingGoing();
+                                provider
+                                    .createOfflineBooking(context)
+                                    .then((value) async {
+                                  provider.clearFields(context);
+                                  return null;
+                                });
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: primaryOrange,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 18),
+                              ),
+                              child: Text(
+                                'CONFIRM BOOKING',
+                                style: GoogleFonts.poppins(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 15,
+                                    letterSpacing: 1.1),
+                              ),
+                            ),
+                          ),
+                    const SizedBox(height: 24),
                   ],
                 ),
               ),
             ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: provider.isBookingLoading == true
-            ? const CircularProgressIndicator(
-                color: primaryOrange,
-              )
-            : ElevatedButton(
-                onPressed: () async {
-                  provider.setIsOfflineBookingGoing();
-                  provider.createOfflineBooking(context).then((value) async {
-                    // print(provider.currentBookingDetails!.id);
-                    // int? vendorId = UserSimplePreference.getVendorId();
-
-                    // Provider.of<BookingProvider>(context, listen: false)
-                    //     .getBookingDetails(vendorId.toString(),
-                    //     provider.currentBookingDetails!.id.toString()).then((value){
-                    //
-                    // }).onError((error,stack){
-                    //   showToast(error.toString(),isError:true);
-                    //   Navigator.of(context).pop();
-                    // });
-                    provider.clearFields(context);
-                    return null;
-                  });
-                },
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: primaryOrange,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    padding: const EdgeInsets.symmetric(vertical: 16)),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'CONFIRM BOOKING',
-                      style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 12),
-                    ),
-                  ],
-                ),
-              ),
-      ),
     );
   }
 }

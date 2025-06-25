@@ -92,58 +92,78 @@ class _MainPageState extends State<MainPage> {
         physics: const NeverScrollableScrollPhysics(),
         children: _pages,
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        currentIndex: _selectedIndex,
-        selectedItemColor: primaryOrange,
-        unselectedItemColor: Colors.grey[400],
-        selectedFontSize: 12,
-        unselectedFontSize: 12,
-        onTap: _onItemTapped,
-        items: [
-          BottomNavigationBarItem(
-            icon: Icon(
-              _selectedIndex == 0 ? Icons.home_rounded : Icons.home_outlined,
-              size: SizeConfig.screenWidth * 0.07,
+      bottomNavigationBar: Theme(
+        data: Theme.of(context).copyWith(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+        ),
+        child: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          currentIndex: _selectedIndex,
+          selectedItemColor: primaryOrange,
+          unselectedItemColor: Colors.grey[400],
+          selectedFontSize: 12,
+          unselectedFontSize: 12,
+          selectedLabelStyle: textStyle(
+              fontSize: 12, color: primaryOrange, fontWeight: FontWeight.w600),
+          unselectedLabelStyle: textStyle(
+              fontSize: 12, color: Colors.grey, fontWeight: FontWeight.w400),
+          onTap: _onItemTapped,
+          items: [
+            BottomNavigationBarItem(
+              icon: Image.asset(
+                _selectedIndex == 0
+                    ? 'assets/icons/home-fill.png'
+                    : 'assets/icons/home.png',
+                width: SizeConfig.screenWidth * 0.07,
+                height: SizeConfig.screenWidth * 0.07,
+                color: _selectedIndex == 0
+                    ? primaryOrange
+                    : Colors.black.withOpacity(0.5),
+              ),
+              label: 'Home',
             ),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              _selectedIndex == 1
-                  ? Icons.calendar_today
-                  : Icons.calendar_today_outlined,
-              size: SizeConfig.screenWidth * 0.07,
+            BottomNavigationBarItem(
+              icon: Image.asset(
+                _selectedIndex == 1
+                    ? 'assets/icons/booking-fill.png'
+                    : 'assets/icons/booking.png',
+                width: SizeConfig.screenWidth * 0.07,
+                height: SizeConfig.screenWidth * 0.07,
+                color: _selectedIndex == 1
+                    ? primaryOrange
+                    : Colors.black.withOpacity(0.5),
+              ),
+              label: 'Bookings',
             ),
-            label: 'Bookings',
-          ),
-          BottomNavigationBarItem(
-            icon: _selectedIndex == 2
-                ? SizedBox(
-                    height: SizeConfig.screenWidth * 0.07,
-                    width: SizeConfig.screenWidth * 0.07,
-                    child: SvgPicture.asset(
-                      'assets/icons/wallet_filled.svg',
-                      color: _selectedIndex == 2
-                          ? primaryOrange
-                          : Colors.grey[400],
-                    ),
-                  )
-                : SvgPicture.asset(
-                    'assets/icons/wallet_outlined.svg',
-                    height: SizeConfig.screenWidth * 0.07,
-                    color: Colors.grey[400],
-                  ),
-            label: 'Wallet',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              _selectedIndex == 3 ? Icons.person : Icons.person_outline_rounded,
-              size: SizeConfig.screenWidth * 0.07,
+            BottomNavigationBarItem(
+              icon: Image.asset(
+                _selectedIndex == 2
+                    ? 'assets/icons/rwallet-fill.png'
+                    : 'assets/icons/rwallet.png',
+                width: SizeConfig.screenWidth * 0.07,
+                height: SizeConfig.screenWidth * 0.07,
+                color: _selectedIndex == 2
+                    ? primaryOrange
+                    : Colors.black.withOpacity(0.7),
+              ),
+              label: 'Wallet',
             ),
-            label: 'Profile',
-          ),
-        ],
+            BottomNavigationBarItem(
+              icon: Image.asset(
+                _selectedIndex == 3
+                    ? 'assets/icons/avatar-fill.png'
+                    : 'assets/icons/avatar.png',
+                width: SizeConfig.screenWidth * 0.07,
+                height: SizeConfig.screenWidth * 0.07,
+                color: _selectedIndex == 3
+                    ? primaryOrange
+                    : Colors.black.withOpacity(0.5),
+              ),
+              label: 'Profile',
+            ),
+          ],
+        ),
       ),
     );
   }

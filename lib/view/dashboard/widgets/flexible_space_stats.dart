@@ -2,15 +2,11 @@ import 'package:RegisterMyPlayOwner/utils/shared_preferences.dart';
 import 'package:RegisterMyPlayOwner/view/dashboard/utils/dashboard_extensions.dart';
 import 'package:RegisterMyPlayOwner/widgets/dashboard_shimmer.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:carousel_slider/carousel_controller.dart';
 import 'package:RegisterMyPlayOwner/providers/dashboard_provider.dart';
 import 'package:RegisterMyPlayOwner/models/dashboard_model.dart';
 import 'package:RegisterMyPlayOwner/utils/constants.dart';
-import 'package:RegisterMyPlayOwner/utils/size_config.dart';
 
 class _StatCard extends StatelessWidget {
   final String title;
@@ -36,8 +32,8 @@ class _StatCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: GoogleFonts.poppins(
-              color: Colors.white.withOpacity(0.9),
+            style: textStyle(
+              color: Colors.white.withValues(alpha: 0.9),
               fontSize: 15,
               fontWeight: FontWeight.w600,
             ),
@@ -50,33 +46,33 @@ class _StatCard extends StatelessWidget {
                 child: _buildStatItem(
                   '₹${earningData!.totalEarning}',
                   'Earnings',
-                  Icons.currency_rupee,
+                  "rupee-symbol.png",
                 ),
               ),
               Container(
                 height: 30,
                 width: 1,
                 margin: const EdgeInsets.symmetric(horizontal: 4),
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
               ),
               Expanded(
                 child: _buildStatItem(
                   '${earningData!.bookingCount}',
                   'Bookings',
-                  Icons.calendar_today,
+                  "calendar-circle.png",
                 ),
               ),
               Container(
                 height: 30,
                 width: 1,
                 margin: const EdgeInsets.symmetric(horizontal: 4),
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
               ),
               Expanded(
                 child: _buildStatItem(
                   '${earningData!.hourTotal.toStringAsFixed(1)}h',
                   'Hours',
-                  Icons.access_time,
+                  "clock.png",
                 ),
               ),
             ],
@@ -86,7 +82,23 @@ class _StatCard extends StatelessWidget {
     );
   }
 
-  Widget _buildStatItem(String value, String label, IconData icon) {
+  IconData _getFallbackIcon(String name) {
+    // Remove the file extension for comparison
+    final baseName = name.replaceAll('.png', '');
+
+    switch (baseName) {
+      case 'rupee-symbol':
+        return Icons.currency_rupee;
+      case 'calendar-silhouette':
+        return Icons.calendar_today;
+      case 'clock':
+        return Icons.access_time;
+      default:
+        return Icons.error;
+    }
+  }
+
+  Widget _buildStatItem(String value, String label, String name) {
     // Handle different value formats based on label
     bool isHours = label.toLowerCase().contains('hour');
 
@@ -97,53 +109,60 @@ class _StatCard extends StatelessWidget {
 
     return Column(
       mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          padding: const EdgeInsets.all(6),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Colors.white.withOpacity(0.1)),
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Image.asset(
+            'assets/icons/$name',
+            package: null,
+            width: 36,
+            height: 36,
+            color: Colors.white.withValues(alpha: 0.9),
+            errorBuilder: (context, error, stackTrace) => Icon(
+              _getFallbackIcon(name),
+              size: 20,
+              color: Colors.white.withValues(alpha: 0.9),
+            ),
           ),
-          child: Icon(icon, size: 16, color: Colors.white.withOpacity(0.9)),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 6),
         Row(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             if (prefix.isNotEmpty)
               Padding(
-                padding: const EdgeInsets.only(bottom: 1, right: 2),
+                padding: const EdgeInsets.only(bottom: 1, right: 1),
                 child: Text(
                   prefix,
-                  style: GoogleFonts.poppins(
+                  style: textStyle(
                     color: Colors.white,
-                    fontSize: 16,
+                    fontSize: 14,
                     fontWeight: FontWeight.normal,
                     height: 1.1,
-                    letterSpacing: 0.3,
                   ),
                 ),
               ),
             Text(
               number,
-              style: GoogleFonts.poppins(
+              style: textStyle(
                 color: Colors.white,
-                fontSize: 22,
+                fontSize: 24,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 0.8,
+                letterSpacing: 0.5,
                 height: 1.1,
               ),
             ),
             if (suffix.isNotEmpty)
               Padding(
-                padding: const EdgeInsets.only(bottom: 3, left: 3),
+                padding: const EdgeInsets.only(bottom: 2, left: 1),
                 child: Text(
                   suffix,
-                  style: GoogleFonts.poppins(
+                  style: textStyle(
                     color: Colors.white,
-                    fontSize: 14,
+                    fontSize: 12,
                     fontWeight: FontWeight.normal,
                     height: 1.1,
                   ),
@@ -154,11 +173,12 @@ class _StatCard extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           label.toUpperCase(),
-          style: GoogleFonts.poppins(
-            color: Colors.white.withOpacity(0.8),
-            fontSize: 10,
+          style: textStyle(
+            color: Colors.white.withValues(alpha: 0.8),
+            fontSize: 9,
             letterSpacing: 0.5,
             fontWeight: FontWeight.w500,
+            height: 1.1,
           ),
         ),
       ],
@@ -204,7 +224,7 @@ class _FlexibleSpaceStatsState extends State<FlexibleSpaceStats> {
       return Center(
         child: Text(
           'Please wait...',
-          style: GoogleFonts.poppins(color: Colors.white70, fontSize: 14),
+          style: textStyle(color: Colors.white70, fontSize: 14),
           textAlign: TextAlign.center,
         ),
       );

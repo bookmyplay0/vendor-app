@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:RegisterMyPlayOwner/view/myvendor/my_vendor_model.dart';
 import 'package:RegisterMyPlayOwner/view/myvendor/my_vendor_provider.dart';
@@ -54,7 +53,7 @@ class ModernVendorDropdown extends StatelessWidget {
                 children: [
                   Text(
                     vendor.role ?? 'No Role',
-                    style: GoogleFonts.poppins(
+                    style: textStyle(
                       color: primaryOrange,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -63,7 +62,7 @@ class ModernVendorDropdown extends StatelessWidget {
                   ),
                   Text(
                     vendor.name ?? 'No Name',
-                    style: GoogleFonts.poppins(
+                    style: textStyle(
                       fontSize: 11,
                       color: Colors.black87,
                     ),
@@ -98,7 +97,7 @@ class ModernVendorDropdown extends StatelessWidget {
                       100)), // Increased width slightly for more text
               child: Text(
                 _getDisplayText(selectedVendor),
-                style: GoogleFonts.poppins(
+                style: textStyle(
                   color: Colors.white,
                   fontSize: 12, // Slightly larger for better readability
                   fontWeight: FontWeight.w600, // Bolder text

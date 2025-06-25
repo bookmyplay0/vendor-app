@@ -21,23 +21,24 @@ class MyEventsPage extends StatefulWidget {
 class _MyEventsPageState extends State<MyEventsPage> {
   final textController = TextEditingController();
   bool allBookings = false;
-  bool isLoading=false;
-
+  bool isLoading = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       setState(() {
-        isLoading=true;
+        isLoading = true;
       });
-      Provider.of<EventProvider>(context, listen: false).fetchAllEvents().then((value){
+      Provider.of<EventProvider>(context, listen: false)
+          .fetchAllEvents()
+          .then((value) {
         setState(() {
-          isLoading=false;
+          isLoading = false;
         });
-      }).onError((error,stack){
+      }).onError((error, stack) {
         setState(() {
-          isLoading=false;
+          isLoading = false;
         });
       });
     });
@@ -148,28 +149,36 @@ class _MyEventsPageState extends State<MyEventsPage> {
                   builder: (context, eventProviderModel, child) {
                 return RefreshIndicator(
                   color: primaryOrange,
-                  onRefresh: ()async{
+                  onRefresh: () async {
                     await provider.fetchAllEvents();
                   },
-                  child: isLoading?Center(child: CircularProgressIndicator(color: primaryOrange,),):ListView.builder(
-                      itemCount: eventProviderModel.allEvents!.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return GestureDetector(
-                          onTap: () {
-                            eventProviderModel.getEventById(
-                                eventProviderModel.allEvents![index].id);
-                            pushScreen(context,
-                                screen: const EventDetailsPage(),
-                                withNavBar: false);
-                          },
-                          child: bookingCard(
-                              eventProviderModel.allEvents![index],
-                              eventProviderModel.fields!.firstWhere((element) =>
-                                  element.id ==
-                                  eventProviderModel.allEvents![index].fieldId),
-                              context),
-                        );
-                      }),
+                  child: isLoading
+                      ? Center(
+                          child: CircularProgressIndicator(
+                            color: primaryOrange,
+                          ),
+                        )
+                      : ListView.builder(
+                          itemCount: eventProviderModel.allEvents!.length,
+                          itemBuilder: (BuildContext context, int index) {
+                            return GestureDetector(
+                              onTap: () {
+                                eventProviderModel.getEventById(
+                                    eventProviderModel.allEvents![index].id);
+                                pushScreen(context,
+                                    screen: const EventDetailsPage(),
+                                    withNavBar: false);
+                              },
+                              child: bookingCard(
+                                  eventProviderModel.allEvents![index],
+                                  eventProviderModel.fields!.firstWhere(
+                                      (element) =>
+                                          element.id ==
+                                          eventProviderModel
+                                              .allEvents![index].fieldId),
+                                  context),
+                            );
+                          }),
                 );
               }))
             ],
@@ -202,7 +211,7 @@ Widget bookingCard(
                   child: ClipRRect(
                     borderRadius: const BorderRadius.all(Radius.circular(10)),
                     child: CachedNetworkImage(
-                      imageUrl:  event.imageUrl,
+                      imageUrl: event.imageUrl,
                       height: getProportionateScreenHeight(84),
                       width: getProportionateScreenWidth(110),
                       fit: BoxFit.cover,

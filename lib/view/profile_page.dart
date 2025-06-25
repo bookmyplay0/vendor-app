@@ -44,13 +44,15 @@ class _ProfilePageState extends State<ProfilePage> {
     super.initState();
     setLabelIcons();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Provider.of<VendorProfileProvider>(context, listen: false).getVendorDetails();
+      Provider.of<VendorProfileProvider>(context, listen: false)
+          .getVendorDetails();
     });
   }
 
   void setLabelIcons() {
     void addOption(String title, String type, String asset) =>
-        profileOptions.add(ProfileOptions(title, type, ImageIcon(AssetImage(asset), color: iconColor, size: iconSize)));
+        profileOptions.add(ProfileOptions(title, type,
+            ImageIcon(AssetImage(asset), color: iconColor, size: iconSize)));
 
     if (UserSimplePreference.checkStaffPermission("VIEW_FIELDS")) {
       addOption("My Fields", "MY_FIELDS", "assets/icons/p1.png");
@@ -65,7 +67,7 @@ class _ProfilePageState extends State<ProfilePage> {
       addOption("My Events", "MY_EVENTS", "assets/icons/events.png");
     }
 
-    if(UserSimplePreference.checkStaffPermission("WALLET_TRANSACTIONS")){
+    if (UserSimplePreference.checkStaffPermission("WALLET_TRANSACTIONS")) {
       addOption("Bank Details", "BANK_DETAILS", "assets/icons/img_bank.png");
     }
 
@@ -78,9 +80,11 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    _myVendorProvider=Provider.of<MyVendorProvider>(context,listen: true);
+    _myVendorProvider = Provider.of<MyVendorProvider>(context, listen: true);
     SystemChrome.setSystemUIOverlayStyle(
-      const SystemUiOverlayStyle(statusBarColor: Colors.white, statusBarIconBrightness: Brightness.dark),
+      const SystemUiOverlayStyle(
+          statusBarColor: Colors.white,
+          statusBarIconBrightness: Brightness.dark),
     );
 
     return Scaffold(
@@ -88,153 +92,171 @@ class _ProfilePageState extends State<ProfilePage> {
       body: SafeArea(
         child: Consumer<VendorProfileProvider>(builder: (context, value, _) {
           if (value.isLoading) {
-            return const Center(child: CircularProgressIndicator(color: primaryOrange));
+            return const Center(
+                child: CircularProgressIndicator(color: primaryOrange));
           }
-          return Column(
-            children: [
-              Flexible(
-                flex: 6,
-                child: Container(
-                  color: primaryBlue,
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: const BoxDecoration(color: Colors.white),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(height: SizeConfig.screenHeight * 0.02),
-                        _buildProfileHeader(value),
-                        SizedBox(height: SizeConfig.screenHeight * 0.015),
-                        const Divider(color: Color(0xFF9EA3A7), thickness: 1),
-                        SizedBox(height: SizeConfig.screenHeight * 0.015),
-                        Expanded(child: _buildOptionsList()),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          return SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(height: SizeConfig.screenHeight * 0.04),
+                _buildModernProfileHeader(value),
+                SizedBox(height: SizeConfig.screenHeight * 0.03),
+                _buildModernOptionsCard(),
+                SizedBox(height: 24),
+              ],
+            ),
           );
         }),
       ),
     );
   }
 
-  Widget _buildProfileHeader(VendorProfileProvider value) {
+  Widget _buildModernProfileHeader(VendorProfileProvider value) {
     final profileUrl = value.vendorDetails?.data.profile;
     final hasValidProfile = profileUrl != null && !profileUrl.endsWith('/');
-
-    return Center(
-      child: Column(
-        children: [
-          CircleAvatar(
-            radius: SizeConfig.screenHeight * 0.10,
-            backgroundColor: Colors.white,
-            child: Stack(
-              children: [
-                Positioned(
-                  child: CircleAvatar(
-                    radius: SizeConfig.screenHeight * 0.08,
-                    backgroundImage: hasValidProfile
-                        ? CachedNetworkImageProvider(profileUrl!)
-                        : CachedNetworkImageProvider('https://cdn-icons-png.flaticon.com/512/64/64572.png'),
-                  ),
-                ),
-                Positioned(
-                  bottom: 1,
-                  right: 1,
-                  child: _buildEditButton(value),
-                )
-              ],
+    return Column(
+      children: [
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            CircleAvatar(
+              radius: SizeConfig.screenHeight * 0.09,
+              backgroundColor: primaryOrange,
+              child: hasValidProfile
+                  ? null
+                  : Icon(Icons.person,
+                      color: Colors.white,
+                      size: SizeConfig.screenHeight * 0.09),
+              backgroundImage: hasValidProfile
+                  ? CachedNetworkImageProvider(profileUrl!)
+                  : null,
             ),
+            Positioned(
+              bottom: 0,
+              right: 0,
+              child: _buildEditButton(value),
+            ),
+          ],
+        ),
+        SizedBox(height: 18),
+        Text(
+          value.vendorDetails?.data.name ?? '',
+          style: textStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+            color: iconColor,
           ),
-          SizedBox(height: SizeConfig.screenHeight * 0.012),
-          Column(
-            children: [
-              Text(
-                value.vendorDetails?.data.name ?? '',
-                style: GoogleFonts.poppins(
-                  color: const Color(0xFF3C3744),
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Text(
-                "+91 ${value.vendorDetails?.data.mobile ?? ''}",
-                style: GoogleFonts.poppins(
-                  color: const Color(0xFF757576),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          )
-        ],
-      ),
+        ),
+        SizedBox(height: 6),
+        Text(
+          "+91 " + (value.vendorDetails?.data.mobile ?? ''),
+          style: textStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w400,
+            color: Colors.grey[600],
+          ),
+        ),
+      ],
     );
   }
 
-  Widget _buildEditButton(VendorProfileProvider value) => Container(
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      boxShadow: [
-        BoxShadow(
-          color: Colors.grey.withOpacity(0.5),
-          spreadRadius: 2,
-          blurRadius: 5,
-          offset: const Offset(0, 3),
-        ),
-      ],
-    ),
-    child: CircleAvatar(
-      backgroundColor: Colors.white,
-      radius: SizeConfig.screenHeight * 0.02,
-      child: IconButton(
-        onPressed: () {
-          pushScreen(
-            context,
-            screen: EditProfilePage(
-              vendorName: value.vendorDetails?.data.name ?? "",
-              vendorMobile: value.vendorDetails?.data.mobile ?? "",
-              vendorUrl: value.vendorDetails?.data.profile ?? "",
-            ),
-            withNavBar: false,
-          );
-        },
-        icon: const Icon(Icons.mode_edit_outline_outlined, color: Color(0xFFF15025), size: 18),
-      ),
-    ),
-  );
-
-  Widget _buildOptionsList() => ListView.builder(
-    padding: EdgeInsets.zero,
-    itemCount: profileOptions.length,
-    itemBuilder: (context, index) {
-      final option = profileOptions[index];
-      return InkWell(
-        onTap: () => _handleOptionTap(option.type),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  option.icon,
-                  const SizedBox(width: 10),
-                  Text(
-                    option.title,
-                    style: GoogleFonts.poppins(fontSize: 14, color: iconColor, fontWeight: FontWeight.w500),
-                  ),
-                ],
+  Widget _buildEditButton(VendorProfileProvider value) => Material(
+        color: Colors.transparent,
+        child: Ink(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
               ),
-              const Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFF5C5C5C))
             ],
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(100),
+            onTap: () {
+              pushScreen(
+                context,
+                screen: EditProfilePage(
+                  vendorName: value.vendorDetails?.data.name ?? "",
+                  vendorMobile: value.vendorDetails?.data.mobile ?? "",
+                  vendorUrl: value.vendorDetails?.data.profile ?? "",
+                ),
+                withNavBar: false,
+              );
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Icon(Icons.mode_edit_outline_outlined,
+                  color: primaryOrange, size: 22),
+            ),
           ),
         ),
       );
-    },
-  );
+
+  Widget _buildModernOptionsCard() => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 18.0),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.06),
+                blurRadius: 16,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            itemCount: profileOptions.length,
+            separatorBuilder: (context, index) => Divider(
+              color: Colors.grey.shade200,
+              height: 1,
+              thickness: 1,
+              indent: 16,
+              endIndent: 16,
+            ),
+            itemBuilder: (context, index) {
+              final option = profileOptions[index];
+              return InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: () => _handleOptionTap(option.type),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          option.icon,
+                          const SizedBox(width: 14),
+                          Text(
+                            option.title,
+                            style: textStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                              color: iconColor,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Icon(Icons.chevron_right_rounded,
+                          color: Color(0xFFB0B0B0), size: 28),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      );
 
   void _handleOptionTap(String type) {
     switch (type) {
@@ -249,21 +271,25 @@ class _ProfilePageState extends State<ProfilePage> {
         break;
       case "BANK_DETAILS":
         pushScreen(context,
-            screen: const EditBankDetailsPage(),
-            withNavBar: false).whenComplete((){
-          (Provider.of<WalletTransactionProvider>(context, listen: false).checkID());
+                screen: const EditBankDetailsPage(), withNavBar: false)
+            .whenComplete(() {
+          (Provider.of<WalletTransactionProvider>(context, listen: false)
+              .checkID());
         });
       case "MY_EVENTS":
         pushScreen(context, withNavBar: false, screen: const MyEventsPage());
         break;
       case "TERMS":
-        pushScreen(context, withNavBar: false, screen: const TermsConditionsPage());
+        pushScreen(context,
+            withNavBar: false, screen: const TermsConditionsPage());
         break;
       case "PRIVACY":
-        pushScreen(context, withNavBar: false, screen: const PrivacyPolicyPage());
+        pushScreen(context,
+            withNavBar: false, screen: const PrivacyPolicyPage());
         break;
       case "SUPPORT":
-        pushScreen(context, withNavBar: false, screen: const ContactSupportChatPage());
+        pushScreen(context,
+            withNavBar: false, screen: const ContactSupportChatPage());
         break;
       case "LOGOUT":
         logout();
@@ -340,7 +366,8 @@ class _ProfilePageState extends State<ProfilePage> {
                           await prefs.clear();
                           await UserSimplePreference.clear();
 
-                          Provider.of<DashboardProvider>(context, listen: false).clear();
+                          Provider.of<DashboardProvider>(context, listen: false)
+                              .clear();
 
                           Navigator.pushAndRemoveUntil(
                             context,
@@ -427,33 +454,44 @@ class _ProfilePageState extends State<ProfilePage> {
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10))),
                         onPressed: () async {
-                          _myVendorProvider.deleteVendorAccount().then((value)async{
+                          _myVendorProvider
+                              .deleteVendorAccount()
+                              .then((value) async {
                             SharedPreferences prefs =
                                 await SharedPreferences.getInstance();
                             await prefs.clear();
                             await UserSimplePreference.clear();
 
-                            Provider.of<DashboardProvider>(context, listen: false).clear();
+                            Provider.of<DashboardProvider>(context,
+                                    listen: false)
+                                .clear();
 
                             Navigator.pushAndRemoveUntil(
                               context,
                               MaterialPageRoute(
                                 builder: (BuildContext context) =>
-                                const LoginPage(),
+                                    const LoginPage(),
                               ),
-                                  (Route<dynamic> route) => false,
+                              (Route<dynamic> route) => false,
                             );
-                          }).onError((error,stack){
-                            showToast("Failed to delete account",isError:true);
+                          }).onError((error, stack) {
+                            showToast("Failed to delete account",
+                                isError: true);
                           });
                         },
-                        child: _myVendorProvider.isLoading?Center(child: CircularProgressIndicator(color: Colors.white,),):Text(
-                          'Delete',
-                          style: GoogleFonts.poppins(
-                            color: Colors.white,
-                            fontSize: 14,
-                          ),
-                        )),
+                        child: _myVendorProvider.isLoading
+                            ? Center(
+                                child: CircularProgressIndicator(
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Text(
+                                'Delete',
+                                style: GoogleFonts.poppins(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                ),
+                              )),
                   )
                 ],
               ),

@@ -1,5 +1,5 @@
+import 'package:RegisterMyPlayOwner/utils/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class SectionHeader extends StatelessWidget {
   final String title;
@@ -31,7 +31,7 @@ class SectionHeader extends StatelessWidget {
         children: [
           Text(
             title,
-            style: GoogleFonts.poppins(
+            style: textStyle(
               fontSize: 18, // Slightly larger font size
               fontWeight: FontWeight.w700, // Bolder
               color: color ?? Colors.black87,
@@ -47,9 +47,9 @@ class SectionHeader extends StatelessWidget {
                   children: [
                     Text(
                       'View All',
-                      style: GoogleFonts.poppins(
+                      style: textStyle(
                         fontSize: 13,
-                        color: const Color(0xFFFF6B00), // Use primaryOrange
+                        color: primaryOrange, // Using primaryOrange constant
                         fontWeight: FontWeight.w500,
                       ),
                     ),

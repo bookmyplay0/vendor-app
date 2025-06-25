@@ -67,23 +67,6 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  // Centralized text style with Roboto font
-  TextStyle textStyle({
-    double? fontSize,
-    Color? color,
-    FontWeight? fontWeight,
-    double? letterSpacing,
-    double? height,
-  }) {
-    return GoogleFonts.roboto(
-      fontSize: fontSize,
-      color: color,
-      fontWeight: fontWeight,
-      letterSpacing: letterSpacing,
-      height: height,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<AuthProvider>(context, listen: true);
@@ -91,7 +74,7 @@ class _LoginPageState extends State<LoginPage> {
     final defaultPinTheme = PinTheme(
       width: 44,
       height: 44,
-      textStyle: textStyle(
+      textStyle: GoogleFonts.roboto(
         fontSize: 20,
         color: Colors.black,
         fontWeight: FontWeight.w600,
@@ -252,7 +235,7 @@ class _LoginPageState extends State<LoginPage> {
                                   // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "Didn’t received otp?",
+                                      "Didn't received otp?",
                                       style: textStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w400,
@@ -357,7 +340,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         Text(
                           "Login",
-                          style: GoogleFonts.roboto(
+                          style: textStyle(
                               color: Colors.black,
                               fontSize: 18,
                               fontWeight: FontWeight.w900),

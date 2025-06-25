@@ -212,306 +212,346 @@ class _FieldDetailsPageState extends State<FieldDetailsPage> {
         return true;
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF6F7FB),
         appBar: AppBar(
           backgroundColor: Colors.white,
+          elevation: 0.5,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(Icons.arrow_back, color: Colors.black),
             onPressed: () {
               provider.currentField = null;
-
               Navigator.of(context).pop();
             },
           ),
           actions: [
-            if(UserSimplePreference.checkStaffPermission("EDIT_FIELD") || UserSimplePreference.checkStaffPermission("DELETE_FIELD"))
+            if (UserSimplePreference.checkStaffPermission("EDIT_FIELD") ||
+                UserSimplePreference.checkStaffPermission("DELETE_FIELD"))
               PopupMenuButton(
                 color: Colors.white,
-              icon: const Icon(Icons.more_vert),
-              onSelected: (value) {
-                if (value == 1) {
-                  Provider.of<MyFieldsProvider>(context, listen: false)
-                      .convertFromContentToFile();
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (context) {
-                    return const EditFieldPage();
-                  }));
-                } else {
-                  // ApiService.deleteField(
-                  //     provider.currentField!.fieldId.toString(), context);
-                  deleteFieldDialog(provider.currentField!.fieldId);
-                }
-              },
-              itemBuilder: (context) {
-                return [
-                  if(UserSimplePreference.checkStaffPermission("UPDATE_FIELD"))
-                    PopupMenuItem(
-                      value: 1,
-                      // onTap: () {
-                      //   Navigator.of(context)
-                      //       .push(MaterialPageRoute(builder: (context) {
-                      //     return const EditFieldPage();
-                      //   }));
-                      //   print('tappp');
-
-                      //   // PersistentNavBarNavigator.pushNewScreen(context,
-                      //   //     withNavBar: false, screen: const EditFieldPage());
-                      // },
-                      child: Text(
-                        'Edit Field',
-                        style: GoogleFonts.poppins(
-                            fontSize: 14, color: Colors.black),
-                      )),
-                  if(UserSimplePreference.checkStaffPermission("DELETE_FIELD"))
-                    PopupMenuItem(
-                      value: 2,
-                      // onTap: () {
-                      //   ApiService.deleteField(
-                      //       provider.currentField!.fieldId.toString(), context);
-                      //   // Navigator.push(
-                      //   //     context,
-                      //   //     MaterialPageRoute(
-                      //   //         builder: (context) => const MainPage()));
-                      // },
-                      child: Text(
-                        'Delete Field',
-                        style: GoogleFonts.poppins(
-                            fontSize: 14, color: Colors.black),
-                      ))
-                ];
-              },
-            )
+                icon: const Icon(Icons.more_vert, color: Colors.black),
+                onSelected: (value) {
+                  if (value == 1) {
+                    Provider.of<MyFieldsProvider>(context, listen: false)
+                        .convertFromContentToFile();
+                    Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (context) {
+                      return const EditFieldPage();
+                    }));
+                  } else {
+                    deleteFieldDialog(provider.currentField!.fieldId);
+                  }
+                },
+                itemBuilder: (context) {
+                  return [
+                    if (UserSimplePreference.checkStaffPermission(
+                        "UPDATE_FIELD"))
+                      PopupMenuItem(
+                          value: 1,
+                          child: Text(
+                            'Edit Field',
+                            style: GoogleFonts.poppins(
+                                fontSize: 14, color: Colors.black),
+                          )),
+                    if (UserSimplePreference.checkStaffPermission(
+                        "DELETE_FIELD"))
+                      PopupMenuItem(
+                          value: 2,
+                          child: Text(
+                            'Delete Field',
+                            style: GoogleFonts.poppins(
+                                fontSize: 14, color: Colors.black),
+                          ))
+                  ];
+                },
+              )
           ],
           title: Text(
             'Field Details',
             style: GoogleFonts.poppins(
               color: const Color(0xFF1E1E1E),
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
             ),
           ),
+          centerTitle: true,
         ),
         body: provider.currentField == null
             ? const Center(
                 child: CircularProgressIndicator(color: primaryOrange),
               )
             : Padding(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
                 child: SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.max,
                     children: [
-                      Card(
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
-                        child: Container(
-                          height: SizeConfig.screenHeight * 0.35,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            color: Colors.white,
-                          ),
-                          child: Column(
-                            children: [
-                              Flexible(
-                                flex: 2,
-                                child: Stack(
-                                  children: [
-                                    PageView.builder(
-                                      itemCount: provider
-                                          .currentField!.contents!.length,
-                                      pageSnapping: true,
-                                      controller: _pageController,
-                                      onPageChanged: (page) {
-                                        setState(() {
-                                          _currentPage = page;
-                                        });
-                                      },
-                                      itemBuilder: (context, pagePosition) {
-                                        return ClipRRect(
-                                          borderRadius: const BorderRadius.only(
-                                              topLeft: Radius.circular(12),
-                                              topRight: Radius.circular(12)),
-                                          child: CachedNetworkImage(
-                                            imageUrl: provider
-                                                .currentField!
-                                                .contents![pagePosition]
-                                                .filename,
-                                            fit: BoxFit.cover,
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                    Align(
-                                      alignment: Alignment.bottomCenter,
-                                      child: Padding(
-                                        padding:
-                                            const EdgeInsets.only(bottom: 8.0),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: List.generate(
-                                              provider.currentField!.contents!
-                                                  .length,
-                                              (index) => _buildPageIndicator(
-                                                  index: index)),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Flexible(
-                                child: Container(
-                                  padding:
-                                      const EdgeInsets.symmetric(horizontal: 8),
-                                  decoration: const BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.only(
-                                          bottomLeft: Radius.circular(12),
-                                          bottomRight: Radius.circular(12))),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                      // --- IMAGE CAROUSEL CARD ---
+                      Container(
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 16),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.08),
+                              blurRadius: 16,
+                              offset: const Offset(0, 8),
+                            ),
+                          ],
+                        ),
+                        child: Card(
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(20)),
+                          child: Container(
+                            height: SizeConfig.screenHeight * 0.32,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                              color: Colors.white,
+                            ),
+                            child: Column(
+                              children: [
+                                Flexible(
+                                  flex: 2,
+                                  child: Stack(
                                     children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              provider.currentField!.fieldName,
-                                              overflow: TextOverflow.ellipsis,
-                                              maxLines: 1,
-                                              style: GoogleFonts.poppins(
-                                                  color: Colors.black,
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w700),
+                                      PageView.builder(
+                                        itemCount: provider
+                                            .currentField!.contents!.length,
+                                        pageSnapping: true,
+                                        controller: _pageController,
+                                        onPageChanged: (page) {
+                                          setState(() {
+                                            _currentPage = page;
+                                          });
+                                        },
+                                        itemBuilder: (context, pagePosition) {
+                                          return ClipRRect(
+                                            borderRadius:
+                                                const BorderRadius.only(
+                                                    topLeft:
+                                                        Radius.circular(20),
+                                                    topRight:
+                                                        Radius.circular(20)),
+                                            child: CachedNetworkImage(
+                                              imageUrl: provider
+                                                  .currentField!
+                                                  .contents![pagePosition]
+                                                  .filename,
+                                              fit: BoxFit.cover,
+                                              width: double.infinity,
                                             ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              children: [
-                                                const Icon(
-                                                  Icons.location_on_outlined,
-                                                  color: primaryOrange,
-                                                  size: 14,
-                                                ),
-                                                SizedBox(
-                                                  width: SizeConfig.screenWidth *
-                                                      0.02,
-                                                ),
-                                                Expanded(
-                                                  child: Text(
-                                                    provider.currentField!.address,
-                                                    maxLines: 3,
-                                                    overflow: TextOverflow.ellipsis,
-                                                    style: GoogleFonts.poppins(
-                                                        color:
-                                                            const Color(0xFF606063),
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.w600),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ],
+                                          );
+                                        },
+                                      ),
+                                      Align(
+                                        alignment: Alignment.bottomCenter,
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom: 12.0),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: List.generate(
+                                                provider.currentField!.contents!
+                                                    .length,
+                                                (index) => AnimatedContainer(
+                                                      duration: const Duration(
+                                                          milliseconds: 400),
+                                                      margin: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: 3),
+                                                      height: 8,
+                                                      width:
+                                                          _currentPage == index
+                                                              ? 24
+                                                              : 8,
+                                                      decoration: BoxDecoration(
+                                                        color: _currentPage ==
+                                                                index
+                                                            ? primaryOrange
+                                                            : Colors
+                                                                .grey.shade300,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8),
+                                                      ),
+                                                    )),
+                                          ),
                                         ),
                                       ),
-                                      Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          SizedBox(
-                                            height:
-                                                getProportionateScreenHeight(
-                                                    24),
-                                            child: FittedBox(
-                                              fit: BoxFit.fill,
-                                              child: provider.isChangingStatus
-                                                  ? const Center(
-                                                      child:
-                                                          CircularProgressIndicator(
-                                                      color: primaryOrange,
-                                                    ))
-                                                  : Switch(
-                                                      activeColor: Colors.white,
-                                                      activeTrackColor:
-                                                          primaryOrange,
-                                                      value: provider
-                                                          .currentField!
-                                                          .isActive,
-                                                      onChanged: (value) async {
-                                                        await provider
-                                                            .setStatus(
-                                                                value, context);
-
-                                                        setState(() {});
-                                                      },
-                                                    ),
-                                            ),
-                                          ),
-                                          Text(
-                                            'Active',
-                                            style: GoogleFonts.poppins(
-                                              color: const Color(0xFF1E1E1E),
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                          )
-                                        ],
-                                      )
                                     ],
                                   ),
                                 ),
-                              ),
-                            ],
+                                Flexible(
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 16, vertical: 8),
+                                    decoration: const BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.only(
+                                            bottomLeft: Radius.circular(20),
+                                            bottomRight: Radius.circular(20))),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text(
+                                                provider
+                                                    .currentField!.fieldName,
+                                                overflow: TextOverflow.ellipsis,
+                                                maxLines: 1,
+                                                style: GoogleFonts.poppins(
+                                                    color: Colors.black,
+                                                    fontSize: 18,
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                              ),
+                                              const SizedBox(height: 2),
+                                              Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                children: [
+                                                  const Icon(
+                                                    Icons.location_on_outlined,
+                                                    color: primaryOrange,
+                                                    size: 16,
+                                                  ),
+                                                  const SizedBox(width: 4),
+                                                  Expanded(
+                                                    child: Text(
+                                                      provider.currentField!
+                                                          .address,
+                                                      maxLines: 2,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      style: GoogleFonts.poppins(
+                                                          color: const Color(
+                                                              0xFF606063),
+                                                          fontSize: 13,
+                                                          fontWeight:
+                                                              FontWeight.w500),
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            SizedBox(
+                                              height:
+                                                  getProportionateScreenHeight(
+                                                      28),
+                                              child: FittedBox(
+                                                fit: BoxFit.fill,
+                                                child: provider.isChangingStatus
+                                                    ? const Center(
+                                                        child:
+                                                            CircularProgressIndicator(
+                                                        color: primaryOrange,
+                                                      ))
+                                                    : Switch(
+                                                        activeColor:
+                                                            Colors.white,
+                                                        activeTrackColor:
+                                                            primaryOrange,
+                                                        value: provider
+                                                            .currentField!
+                                                            .isActive,
+                                                        onChanged:
+                                                            (value) async {
+                                                          await provider
+                                                              .setStatus(value,
+                                                                  context);
+                                                          setState(() {});
+                                                        },
+                                                      ),
+                                              ),
+                                            ),
+                                            Text(
+                                              provider.currentField!.isActive
+                                                  ? 'Active'
+                                                  : 'Inactive',
+                                              style: GoogleFonts.poppins(
+                                                color: provider
+                                                        .currentField!.isActive
+                                                    ? primaryOrange
+                                                    : Colors.grey,
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            )
+                                          ],
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Slots Available',
-                            style: GoogleFonts.poppins(
-                                fontSize: 16,
-                                color: Colors.black,
-                                fontWeight: FontWeight.w600),
-                          ),
-                          
-                          if(UserSimplePreference.checkStaffPermission("MANAGE_FIELD_TIMINGS"))
-                          TextButton(
-                              onPressed: () {
-                                Navigator.of(context)
-                                    .push(MaterialPageRoute(builder: (context) {
-                                  return ManageTimeslotPage(
-                                      currentField: provider.currentField!);
-                                }));
-                              },
-                              style: TextButton.styleFrom(
-                                  padding: EdgeInsets.zero),
-                              child: Text(
-                                'Manage Timeslots',
-                                style: GoogleFonts.poppins(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w600,
-                                    color: primaryOrange,
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: primaryOrange),
-                              ))
-                        ],
+                      // --- SLOTS & DATES ---
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 24, vertical: 0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Slots Available',
+                              style: GoogleFonts.poppins(
+                                  fontSize: 17,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w600),
+                            ),
+                            if (UserSimplePreference.checkStaffPermission(
+                                "MANAGE_FIELD_TIMINGS"))
+                              TextButton(
+                                  onPressed: () {
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(builder: (context) {
+                                      return ManageTimeslotPage(
+                                          currentField: provider.currentField!);
+                                    }));
+                                  },
+                                  style: TextButton.styleFrom(
+                                      padding: EdgeInsets.zero,
+                                      minimumSize: const Size(0, 0)),
+                                  child: Text(
+                                    'Manage Timeslots',
+                                    style: GoogleFonts.poppins(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w600,
+                                        color: primaryOrange,
+                                        decoration: TextDecoration.underline,
+                                        decorationColor: primaryOrange),
+                                  ))
+                          ],
+                        ),
                       ),
                       Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 10),
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 8),
                         height: 80.0,
                         child: ListView(
                           scrollDirection: Axis.horizontal,
                           children: List.generate(dates.length, (int index) {
+                            final bool isSelected = selectedDate == index;
                             return GestureDetector(
                               onTap: () async {
                                 setState(() {
@@ -520,135 +560,100 @@ class _FieldDetailsPageState extends State<FieldDetailsPage> {
                                 await timeProvider.fetchTimeSlot(dates[index],
                                     provider.currentField!.fieldId);
                               },
-                              child: Card(
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10)),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(12),
-                                    color: selectedDate == index
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 250),
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 4, vertical: 4),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  color:
+                                      isSelected ? primaryOrange : Colors.white,
+                                  boxShadow: isSelected
+                                      ? [
+                                          BoxShadow(
+                                            color:
+                                                primaryOrange.withOpacity(0.18),
+                                            blurRadius: 8,
+                                            offset: const Offset(0, 2),
+                                          ),
+                                        ]
+                                      : [],
+                                  border: Border.all(
+                                    color: isSelected
                                         ? primaryOrange
-                                        : Colors.white,
+                                        : Colors.grey.shade300,
+                                    width: 1.2,
                                   ),
-                                  width: 60.0,
-                                  height: 50.0,
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        DateFormat('dd').format(dates[index]),
-                                        style: GoogleFonts.poppins(
-                                            fontSize: 16,
-                                            color: selectedDate == index
-                                                ? Colors.white
-                                                : Colors.black),
-                                      ),
-                                      Text(
-                                        DateFormat('EEE').format(dates[index]),
-                                        style: GoogleFonts.poppins(
-                                            fontSize: 12,
-                                            color: selectedDate == index
-                                                ? Colors.white
-                                                : Colors.black),
-                                      ),
-                                    ],
-                                  ),
+                                ),
+                                width: 62.0,
+                                height: 60.0,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      DateFormat('dd').format(dates[index]),
+                                      style: GoogleFonts.poppins(
+                                          fontSize: 17,
+                                          color: isSelected
+                                              ? Colors.white
+                                              : Colors.black,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                    Text(
+                                      DateFormat('EEE').format(dates[index]),
+                                      style: GoogleFonts.poppins(
+                                          fontSize: 13,
+                                          color: isSelected
+                                              ? Colors.white
+                                              : Colors.black54,
+                                          fontWeight: FontWeight.w500),
+                                    ),
+                                  ],
                                 ),
                               ),
                             );
                           }),
                         ),
                       ),
-                      SizedBox(
-                        height: getProportionateScreenHeight(16),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Card(
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          color: Colors.white,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 12, horizontal: 8),
+                            child: NewTimePeriod(
+                              fieldId: provider.currentField!.fieldId,
+                              date: dates[selectedDate],
+                              isClickable: false,
+                            ),
+                          ),
+                        ),
                       ),
-                      // GridView.builder(
-                      //   padding: EdgeInsets.zero,
-                      //   physics: const NeverScrollableScrollPhysics(),
-                      //   shrinkWrap: true,
-                      //   itemCount: timeIntervals.length,
-                      //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      //       crossAxisCount: 2,
-                      //       mainAxisSpacing: 4,
-                      //       crossAxisSpacing: getProportionateScreenWidth(16),
-                      //       mainAxisExtent: SizeConfig.screenHeight * 0.06),
-                      //   itemBuilder: (context, index) {
-                      //     return GestureDetector(
-                      //       onTap: () {
-                      //         // setState(() {
-                      //         //   if (closedCategories.every((element) => element == false)) {
-                      //         //     visibleTimeIntervals.insertAll(
-                      //         //         0,
-                      //         //         timeIntervals.sublist(
-                      //         //             timeBreaks[index], timeBreaks[index + 1] + 1));
-                      //
-                      //         //     closedCategories[index] = true;
-                      //         //   } else if (index != 0 &&
-                      //         //       closedCategories[index - 1] == true) {
-                      //         //     visibleTimeIntervals.insertAll(
-                      //         //         visibleTimeIntervals.length,
-                      //         //         timeIntervals.sublist(timeBreaks[index] + 1,
-                      //         //             timeBreaks[index + 1] + 1));
-                      //         //     closedCategories[index] = true;
-                      //         //   } else {
-                      //         //     visibleTimeIntervals.clear();
-                      //         //     closedCategories = List.filled(
-                      //         //         closedCategories.length, false,
-                      //         //         growable: false);
-                      //         //     visibleTimeIntervals.insertAll(
-                      //         //         visibleTimeIntervals.length,
-                      //         //         timeIntervals.sublist(
-                      //         //             timeBreaks[index], timeBreaks[index + 1] + 1));
-                      //         //     closedCategories[index] = true;
-                      //         //     selectedEndTime = -1;
-                      //         //     selectedStartTime = -1;
-                      //         //   }
-                      //         // });
-                      //       },
-                      //       child: Card(
-                      //         elevation: 6,
-                      //         shape: RoundedRectangleBorder(
-                      //             borderRadius: BorderRadius.circular(10)),
-                      //         child: Container(
-                      //           padding: const EdgeInsets.symmetric(horizontal: 5),
-                      //           decoration: BoxDecoration(
-                      //               borderRadius: BorderRadius.circular(10),
-                      //               color: index == 3
-                      //                   ? borderGrey.withOpacity(0.5)
-                      //                   : Colors.white),
-                      //           child: Center(
-                      //             child: Text(
-                      //               timeIntervals[index],
-                      //               maxLines: 1,
-                      //               style: GoogleFonts.poppins(
-                      //                   fontWeight: FontWeight.bold,
-                      //                   color: index == 3 ? greyText : borderGrey,
-                      //                   fontSize: 14),
-                      //             ),
-                      //           ),
-                      //         ),
-                      //       ),
-                      //     );
-                      //   },
-                      // ),
-                      // const TimePeriod(),
-                      NewTimePeriod(
-                          fieldId: provider.currentField!.fieldId,
-                          date: dates[selectedDate],isClickable: false,),
-                      SizedBox(
-                        height: SizeConfig.screenHeight * 0.02,
-                      ),
-                      Text(
-                        'Amenities',
-                        style: GoogleFonts.poppins(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black),
+                      const SizedBox(height: 18),
+                      // --- AMENITIES ---
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 24, vertical: 0),
+                        child: Text(
+                          'Amenities',
+                          style: GoogleFonts.poppins(
+                              fontSize: 17,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black),
+                        ),
                       ),
                       Container(
                         alignment: Alignment.centerLeft,
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 8),
                         child: Wrap(
-                            spacing: 10.0,
+                            spacing: 12.0,
+                            runSpacing: 8.0,
                             alignment: WrapAlignment.start,
                             crossAxisAlignment: WrapCrossAlignment.start,
                             runAlignment: WrapAlignment.start,
@@ -666,194 +671,205 @@ class _FieldDetailsPageState extends State<FieldDetailsPage> {
                                   : const SizedBox();
                             })),
                       ),
-                      SizedBox(
-                        height: getProportionateScreenHeight(16),
-                      ),
-
-                      if(UserSimplePreference.checkStaffPermission("VIEW_FIELD_BOOKINGS"))
-                      ...[
-                        Text(
-                          'Upcoming Bookings',
-                          style: GoogleFonts.poppins(
-                              fontSize: 16,
-                              color: Colors.black,
-                              fontWeight: FontWeight.w600),
+                      const SizedBox(height: 18),
+                      // --- UPCOMING BOOKINGS ---
+                      if (UserSimplePreference.checkStaffPermission(
+                          "VIEW_FIELD_BOOKINGS")) ...[
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 24, vertical: 0),
+                          child: Text(
+                            'Upcoming Bookings',
+                            style: GoogleFonts.poppins(
+                                fontSize: 17,
+                                color: Colors.black,
+                                fontWeight: FontWeight.w600),
+                          ),
                         ),
-                        provider.currentField!.upcomingBookings!.length>0?ListView.builder(
-                            shrinkWrap: true,
-                            itemCount:
-                            provider.currentField!.upcomingBookings!.length,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemBuilder: (context, index) {
-                              return GestureDetector(
-                                onTap: () async {
-                                  int? vendorId =
-                                  await UserSimplePreference.getVendorId();
-
-                                  // Provider.of<BookingProvider>(context,
-                                  //         listen: false)
-                                  //     .getBookingDetails(
-                                  //         value.toString(),
-                                  //         provider.currentField!
-                                  //             .upcomingBookings![index].id
-                                  //             .toString());
-                                  pushScreen(
-                                      context,
-                                      screen: BookingDetailPage(bookingId: provider.currentField!
-                                          .upcomingBookings![index].id,),withNavBar: true);
-                                },
-                                child: Container(
-                                  margin:
-                                  const EdgeInsets.only(top: 10, bottom: 10),
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                      color: const Color(0xFFF7F7F7),
-                                      borderRadius: BorderRadius.circular(8),
-                                      boxShadow: [
-                                        BoxShadow(
-                                            color: Colors.black.withOpacity(0.05),
-                                            offset: const Offset(0, 3),
-                                            blurRadius: 1)
-                                      ]),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          ClipRRect(
-                                            borderRadius:
-                                            BorderRadius.circular(100),
-                                            child: provider
-                                                .currentField!
-                                                .upcomingBookings![index]
-                                                .userProfile!=null && provider
-                                                .currentField!
-                                                .upcomingBookings![index]
-                                                .userProfile!.isNotEmpty?CachedNetworkImage(
-                                              imageUrl: provider.currentField!
-                                                  .upcomingBookings![index]
-                                                  .userProfile!,
-                                              fit: BoxFit.cover,
-                                              height:
-                                              getProportionateScreenHeight(
-                                                  50),
-                                              width: getProportionateScreenHeight(
-                                                  50),
-                                            ):Image.asset("assets/images/poster.png",
-                                                fit: BoxFit.cover,
-                                                height:
-                                                getProportionateScreenHeight(
-                                                    50),
-                                                width: getProportionateScreenHeight(
-                                                    50)),
+                        provider.currentField!.upcomingBookings!.isNotEmpty
+                            ? ListView.builder(
+                                shrinkWrap: true,
+                                itemCount: provider
+                                    .currentField!.upcomingBookings!.length,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemBuilder: (context, index) {
+                                  return GestureDetector(
+                                    onTap: () async {
+                                      int? vendorId = await UserSimplePreference
+                                          .getVendorId();
+                                      pushScreen(context,
+                                          screen: BookingDetailPage(
+                                            bookingId: provider.currentField!
+                                                .upcomingBookings![index].id,
                                           ),
-                                          SizedBox(
-                                            width:
-                                            getProportionateScreenWidth(11),
+                                          withNavBar: true);
+                                    },
+                                    child: Container(
+                                      margin: const EdgeInsets.symmetric(
+                                          horizontal: 16, vertical: 8),
+                                      padding: const EdgeInsets.all(16),
+                                      decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          boxShadow: [
+                                            BoxShadow(
+                                                color: Colors.black
+                                                    .withOpacity(0.04),
+                                                offset: const Offset(0, 2),
+                                                blurRadius: 8)
+                                          ]),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(100),
+                                                child: provider
+                                                                .currentField!
+                                                                .upcomingBookings![
+                                                                    index]
+                                                                .userProfile !=
+                                                            null &&
+                                                        provider
+                                                            .currentField!
+                                                            .upcomingBookings![
+                                                                index]
+                                                            .userProfile!
+                                                            .isNotEmpty
+                                                    ? CachedNetworkImage(
+                                                        imageUrl: provider
+                                                            .currentField!
+                                                            .upcomingBookings![
+                                                                index]
+                                                            .userProfile!,
+                                                        fit: BoxFit.cover,
+                                                        height: 48,
+                                                        width: 48,
+                                                      )
+                                                    : Image.asset(
+                                                        "assets/images/poster.png",
+                                                        fit: BoxFit.cover,
+                                                        height: 48,
+                                                        width: 48),
+                                              ),
+                                              const SizedBox(width: 14),
+                                              Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    provider
+                                                            .currentField!
+                                                            .upcomingBookings![
+                                                                index]
+                                                            .name ??
+                                                        'name',
+                                                    style: GoogleFonts.poppins(
+                                                        fontSize: 14,
+                                                        color: Colors.black,
+                                                        fontWeight:
+                                                            FontWeight.w600),
+                                                  ),
+                                                  const SizedBox(height: 3),
+                                                  Text(
+                                                    provider
+                                                            .currentField!
+                                                            .upcomingBookings![
+                                                                index]
+                                                            .teamName ??
+                                                        'Team Name',
+                                                    style: GoogleFonts.poppins(
+                                                        fontSize: 12,
+                                                        color: const Color(
+                                                            0xFF606063),
+                                                        fontWeight:
+                                                            FontWeight.w500),
+                                                  )
+                                                ],
+                                              )
+                                            ],
                                           ),
                                           Column(
                                             crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                                CrossAxisAlignment.end,
                                             children: [
                                               Text(
-                                                provider
-                                                    .currentField!
-                                                    .upcomingBookings![index]
-                                                    .name ??
-                                                    'name',
+                                                DateFormat('dd-MMM').format(
+                                                  provider
+                                                      .currentField!
+                                                      .upcomingBookings![index]
+                                                      .bookingDate,
+                                                ),
                                                 style: GoogleFonts.poppins(
-                                                    fontSize: 12,
-                                                    color: Colors.black,
-                                                    fontWeight: FontWeight.w600),
-                                              ),
-                                              const SizedBox(
-                                                height: 3,
+                                                    fontSize: 13,
+                                                    color: primaryOrange,
+                                                    fontWeight:
+                                                        FontWeight.w600),
                                               ),
                                               Text(
-                                                provider
-                                                    .currentField!
-                                                    .upcomingBookings![index]
-                                                    .teamName ??
-                                                    'Team Name',
+                                                '${DateFormat('hh:mm a').format(provider.currentField!.upcomingBookings![index].startTime)} - ${DateFormat('hh:mm a').format(provider.currentField!.upcomingBookings![index].endTime)}',
                                                 style: GoogleFonts.poppins(
-                                                    fontSize: 10,
+                                                    fontSize: 12,
                                                     color:
-                                                    const Color(0xFF606063),
-                                                    fontWeight: FontWeight.w600),
+                                                        const Color(0xFF606063),
+                                                    fontWeight:
+                                                        FontWeight.w500),
                                               )
                                             ],
                                           )
                                         ],
                                       ),
-                                      Column(
-                                        children: [
-                                          Text(
-                                            DateFormat('dd-MMM').format(
-                                              provider
-                                                  .currentField!
-                                                  .upcomingBookings![index]
-                                                  .bookingDate,
-                                            ),
-                                            style: GoogleFonts.poppins(
-                                                fontSize: 12,
-                                                color: primaryOrange,
-                                                fontWeight: FontWeight.w600),
-                                          ),
-                                          Text(
-                                            '${DateFormat('hh:mm a').format(provider.currentField!.upcomingBookings![index].startTime)}-${DateFormat('hh:mm a').format(provider.currentField!.upcomingBookings![index].endTime)}',
-                                            style: GoogleFonts.poppins(
-                                                fontSize: 10,
-                                                color: const Color(0xFF606063),
-                                                fontWeight: FontWeight.w600),
-                                          )
-                                        ],
-                                      )
-                                    ],
+                                    ),
+                                  );
+                                })
+                            : Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 24),
+                                child: Center(
+                                  child: Text(
+                                    "No upcoming bookings",
+                                    style: GoogleFonts.poppins(
+                                        fontSize: 14, color: Colors.grey),
                                   ),
                                 ),
-                              );
-                            }):Column(
-                              children: [
-                                SizedBox(height: 20,),
-                                Center(child: Text("No upcoming bookings"),),
-                              ],
-                            ),
+                              ),
                       ],
-
-                      SizedBox(
-                        height: getProportionateScreenHeight(
-                          SizeConfig.screenHeight * 0.15,
-                        ),
-                      ),
+                      const SizedBox(height: 32),
                     ],
                   ),
                 ),
               ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
         floatingActionButton: provider.currentField?.ongoingBooking == null
             ? const SizedBox()
             : GestureDetector(
                 onTap: () async {
-                  int? vendorId =
-                      await UserSimplePreference.getVendorId();
-                  // Provider.of<BookingProvider>(context, listen: false)
-                  //     .getBookingDetails(
-                  //         value.toString(),
-                  //         provider.currentField!.ongoingBooking!.id
-                  //             .toString()
-                  //             .toString());
+                  int? vendorId = await UserSimplePreference.getVendorId();
                   pushScreen(context,
-                      screen: BookingDetailPage(bookingId: provider.currentField!.ongoingBooking!.id,),withNavBar: true);
+                      screen: BookingDetailPage(
+                          bookingId: provider.currentField!.ongoingBooking!.id),
+                      withNavBar: true);
                 },
                 child: Container(
-                  width: SizeConfig.screenWidth * 0.9,
+                  width: SizeConfig.screenWidth * 0.92,
                   height: SizeConfig.screenHeight * 0.1,
+                  margin: const EdgeInsets.only(bottom: 8),
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: primaryOrange),
+                      borderRadius: BorderRadius.circular(16),
+                      color: primaryOrange,
+                      boxShadow: [
+                        BoxShadow(
+                          color: primaryOrange.withOpacity(0.18),
+                          blurRadius: 16,
+                          offset: const Offset(0, 8),
+                        ),
+                      ]),
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                      const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -866,7 +882,7 @@ class _FieldDetailsPageState extends State<FieldDetailsPage> {
                                 'team',
                             style: GoogleFonts.poppins(
                               color: Colors.white,
-                              fontSize: 14,
+                              fontSize: 16,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -875,30 +891,25 @@ class _FieldDetailsPageState extends State<FieldDetailsPage> {
                                 'username',
                             style: GoogleFonts.poppins(
                               color: Colors.white,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                           Text(
                             '${DateFormat('hh:mm a').format(provider.currentField!.ongoingBooking!.startTime)} - ${DateFormat('hh:mm a').format(provider.currentField!.ongoingBooking!.endTime)}',
                             style: GoogleFonts.poppins(
                               color: Colors.white,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
                             ),
                           )
                         ],
                       ),
-                      RefreshingPlayingStatus(endTime:  DateFormat("yyyy-MM-dd HH:mm:ss").format(provider.currentField!.ongoingBooking!.endTime),isDetailPage: true,)
-                      // Text(
-                      //   '${differenceInMinutes(provider.currentField!.ongoingBooking!.endTime)}\nmin Left',
-                      //   textAlign: TextAlign.center,
-                      //   style: GoogleFonts.poppins(
-                      //     color: Colors.white,
-                      //     fontSize: 12,
-                      //     fontWeight: FontWeight.w600,
-                      //   ),
-                      // )
+                      RefreshingPlayingStatus(
+                        endTime: DateFormat("yyyy-MM-dd HH:mm:ss").format(
+                            provider.currentField!.ongoingBooking!.endTime),
+                        isDetailPage: true,
+                      )
                     ],
                   ),
                 ),

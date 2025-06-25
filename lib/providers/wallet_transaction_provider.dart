@@ -12,7 +12,18 @@ class WalletTransactionProvider extends ChangeNotifier {
   Future<void> checkID() async {
     int? vendorId=await UserSimplePreference.getVendorId();
     await getWalletBalance();
+    // Reset pagination and clear existing transactions
+    lastTransactionId = "0";
+    transactionList.clear();
     await getVendorTransaction(vendorId.toString(), "0");
+    notifyListeners();
+  }
+  
+  // Clear transaction list and reset pagination
+  void clearTransactionList() {
+    transactionList.clear();
+    lastTransactionId = "0";
+    isEnd = false;
     notifyListeners();
   }
 
@@ -103,9 +114,12 @@ class WalletTransactionProvider extends ChangeNotifier {
   String transactionCode = "";
   String lastTransactionId = "0";
   Future<void> getVendorTransaction(String vendorId, String fromId) async {
-    isLoading = true;
-    isEnd = false;
-    notifyListeners();
+    // Only show loading indicator if it's the first page
+    if (fromId == "0") {
+      isLoading = true;
+      isEnd = false;
+      notifyListeners();
+    }
 
     try {
       var url = Uri.parse(_urlVendorTransaction);
