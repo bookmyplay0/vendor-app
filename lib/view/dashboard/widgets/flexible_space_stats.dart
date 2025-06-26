@@ -215,10 +215,12 @@ class _FlexibleSpaceStatsState extends State<FlexibleSpaceStats> {
       );
     }
 
-    if (dashboardProvider.isLoading) {
+    // Show shimmer if loading or if we haven't initialized yet
+    if (dashboardProvider.isLoading || !dashboardProvider.hasInitialized) {
       return const AppBarStatsShimmer();
     }
 
+    // Show loading text if we have initialized but no earnings data
     if (dashboardProvider.todayEarning == null &&
         dashboardProvider.weeklyEarning == null) {
       return Center(

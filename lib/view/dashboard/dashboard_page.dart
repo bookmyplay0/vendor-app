@@ -38,31 +38,41 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> with DashboardMixin {
   int _selectedStaffId = -1;
   MyVendorProvider? _myVendorProvider;
+  bool _hasError = false;
 
   @override
   void initState() {
     super.initState();
     _myVendorProvider = Provider.of<MyVendorProvider>(context, listen: false);
-    // Fetch data immediately
-    _initialize();
 
-    // Also set up a post-frame callback as a fallback
+    // Initialize data after the widget is built
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
-        final dashboardProvider =
-            Provider.of<DashboardProvider>(context, listen: false);
-        if (dashboardProvider.ongoingBookings.isEmpty) {
-          _initialize();
-        }
+        _initialize();
       }
     });
   }
 
   Future<void> _initialize() async {
-    _selectedStaffId = await UserSimplePreference.getSelectedStaffId();
-    await _myVendorProvider?.getMyVendors();
-    if (mounted) {
-      await fetchDashboardData();
+    if (!mounted) return;
+
+    setState(() {
+      _hasError = false;
+    });
+
+    try {
+      _selectedStaffId = await UserSimplePreference.getSelectedStaffId();
+      await _myVendorProvider?.getMyVendors();
+
+      if (mounted) {
+        await fetchDashboardData();
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _hasError = true;
+        });
+      }
     }
   }
 
@@ -71,8 +81,9 @@ class _DashboardPageState extends State<DashboardPage> with DashboardMixin {
     UserSimplePreference.setSelectedVendorId(vendor.vendor_id!);
     setState(() {
       _selectedStaffId = vendor.staff_id!;
+      _hasError = false;
     });
-    fetchDashboardData();
+    await fetchDashboardData();
   }
 
   Widget _buildActionButtons() {
@@ -103,17 +114,64 @@ class _DashboardPageState extends State<DashboardPage> with DashboardMixin {
   }
 
   Widget _buildContent(DashboardProvider dashboardProvider) {
-    // Show shimmer if loading or if we don't have any data yet
-    if (dashboardProvider.isLoading ||
-        (dashboardProvider.ongoingBookings.isEmpty &&
-            dashboardProvider.fields.isEmpty &&
-            dashboardProvider.upcomingEvents.isEmpty)) {
-      return const DashboardShimmer();
+    // Show error state with retry button
+    if (_hasError) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.error_outline,
+              size: 64,
+              color: Colors.grey[400],
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Failed to load dashboard',
+              style: textStyle(
+                color: Colors.grey[600],
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Please check your connection and try again',
+              style: textStyle(
+                color: Colors.grey[500],
+                fontSize: 14,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            ElevatedButton.icon(
+              onPressed: () => _initialize(),
+              icon: const Icon(Icons.refresh),
+              label: const Text('Retry'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: primaryOrange,
+                foregroundColor: Colors.white,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              ),
+            ),
+          ],
+        ),
+      );
     }
 
-    if (!dashboardProvider.isLoading &&
-        dashboardProvider.todayEarning == null &&
-        dashboardProvider.weeklyEarning == null) {
+    // Show shimmer if:
+    // 1. Dashboard provider is loading, OR
+    // 2. We haven't initialized yet and don't have any data, OR
+    // 3. We have no earnings data (which is required for stats)
+    if (dashboardProvider.isLoading ||
+        (!dashboardProvider.hasInitialized &&
+            dashboardProvider.ongoingBookings.isEmpty &&
+            dashboardProvider.fields.isEmpty &&
+            dashboardProvider.upcomingEvents.isEmpty) ||
+        (hasPermission("STATISTICS") &&
+            dashboardProvider.todayEarning == null &&
+            dashboardProvider.weeklyEarning == null)) {
       return const DashboardShimmer();
     }
 

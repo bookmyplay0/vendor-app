@@ -19,11 +19,40 @@ mixin DashboardMixin<T extends StatefulWidget> on State<T> {
     });
 
     try {
-      await Future.wait([
-        _fetchEvents(),
-        _fetchDashboardData(),
-        _fetchFields(),
-      ]);
+      // Use Future.wait to run all fetches concurrently, but handle each one individually
+      final futures = <Future<void>>[];
+
+      if (UserSimplePreference.checkStaffPermission("VIEW_EVENTS")) {
+        futures.add(_fetchEvents());
+      }
+
+      if (UserSimplePreference.checkStaffPermission("STATISTICS")) {
+        futures.add(_fetchDashboardData());
+      }
+
+      if (UserSimplePreference.checkStaffPermission("VIEW_FIELDS")) {
+        futures.add(_fetchFields());
+      }
+
+      // Wait for all futures to complete with a timeout, but don't fail if one fails
+      await Future.wait(futures.map((future) => future.catchError((error) {
+            debugPrint('Error in dashboard fetch: $error');
+            return null;
+          }))).timeout(
+        const Duration(seconds: 30),
+        onTimeout: () {
+          debugPrint('Dashboard fetch timeout');
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Request timeout. Please check your connection.'),
+                backgroundColor: Colors.orange,
+              ),
+            );
+          }
+          return <void>[];
+        },
+      );
     } catch (e) {
       debugPrint('Error fetching dashboard data: $e');
       // Optionally show error to user
@@ -45,23 +74,25 @@ mixin DashboardMixin<T extends StatefulWidget> on State<T> {
   }
 
   Future<void> _fetchEvents() async {
-    if (!UserSimplePreference.checkStaffPermission("VIEW_EVENTS")) return;
     await Provider.of<EventProvider>(context, listen: false).fetchAllEvents();
   }
 
   Future<void> _fetchDashboardData() async {
-    if (!UserSimplePreference.checkStaffPermission("STATISTICS")) return;
     await Provider.of<DashboardProvider>(context, listen: false).getDashboard();
   }
 
   Future<void> _fetchFields() async {
-    if (!UserSimplePreference.checkStaffPermission("VIEW_FIELDS")) return;
     await Provider.of<MyFieldsProvider>(context, listen: false).getAllFields();
   }
 
   /// Handles pull-to-refresh
   Future<void> onRefresh() async {
-    await fetchDashboardData();
+    try {
+      await fetchDashboardData();
+    } catch (e) {
+      debugPrint('Error during refresh: $e');
+      // Don't show error snackbar during refresh as it might be annoying
+    }
   }
 
   /// Checks if the current user has the required permission
