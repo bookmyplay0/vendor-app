@@ -13,13 +13,17 @@ class AmenitiesChip extends StatelessWidget {
       avatar: icon,
       label: Text(
         label,
-        style: GoogleFonts.poppins(color: secondaryGrey, fontSize: 12),
+        style: GoogleFonts.poppins(
+            color: const Color(0xFF606063),
+            fontSize: 13,
+            fontWeight: FontWeight.w500),
       ),
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-          side: const BorderSide(color: secondaryGrey, width: 2)),
-      backgroundColor: Colors.white,
-      // padding: const EdgeInsets.all(8.0),
+        borderRadius: BorderRadius.circular(22),
+      ),
+      backgroundColor: const Color(0xFFF6F7FB), // subtle light background
+      elevation: 0,
+      // No border
     );
   }
 }

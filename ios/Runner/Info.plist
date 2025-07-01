@@ -24,26 +24,32 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>GMSApiKey</key>
+	<string>AIzaSyAlhtBafAhTZnfbyzjNiQtmazBUx8lJ43o</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>We need access to your camera to allow you to take photos for fields, events, or your profile.</string>
 	<key>NSContactsUsageDescription</key>
-    <string>We need access to your contacts to allow you to add staff members to your Futsal Arena.</string>
-
+	<string>We need access to your contacts to allow you to add staff members to your Futsal Arena.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>We need your location to help you add and manage new fields at your Futsal Arena.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-    <string>We need your location to help you add and manage new fields at your Futsal Arena.</string>
-
+	<string>We need your location to help you add and manage new fields at your Futsal Arena.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-    <string>We need your location to help you add and manage new fields at your Futsal Arena.</string>
-
+	<string>We need your location to help you add and manage new fields at your Futsal Arena.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-    <string>We need access to your photo library to let you select photos for fields, events, or your profile.</string>
-
+	<string>We need access to your photo library to let you select photos for fields, events, or your profile.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
 		<string>remote-notification</string>
+	</array>
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
@@ -64,19 +70,5 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-    <string>We need your location to help you add and manage new fields at your Futsal Arena.</string>
-
-    <key>NSCameraUsageDescription</key>
-    <string>We need access to your camera to allow you to take photos for fields, events, or your profile.</string>
-
-    <key>UIDeviceFamily</key>
-    <array>
-        <integer>1</integer> <!-- iPhone -->
-        <!-- Omit <integer>2</integer> for iPad -->
-    </array>
-
-    <key>GMSApiKey</key>
-    <string>AIzaSyAlhtBafAhTZnfbyzjNiQtmazBUx8lJ43o</string>
 </dict>
 </plist>

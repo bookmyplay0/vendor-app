@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -8,6 +9,7 @@ import '../providers/my_fields_provider.dart';
 import '../utils/constants.dart';
 import '../utils/size_config.dart';
 import '../view/my_fields_page.dart';
+import '../widgets/modern_section_header.dart';
 
 class MyFieldsSlider extends StatefulWidget {
   final List<Field> fields;
@@ -18,147 +20,179 @@ class MyFieldsSlider extends StatefulWidget {
 }
 
 class _MyFieldsSliderState extends State<MyFieldsSlider> {
+  int _currentPage = 0;
+
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'My Fields',
-              style: GoogleFonts.poppins(
-                  fontSize: 16,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w600),
-            ),
-            TextButton(
-                onPressed: () {
-                  Provider.of<MyFieldsProvider>(context, listen: false)
-                      .getAllFields();
-                  pushScreen(context,
-                      withNavBar: false, screen: const MyFieldsPage());
-                },
-                style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                child: Text(
-                  'view all',
-                  style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      color: primaryOrange,
-                      decoration: TextDecoration.underline,
-                      decorationColor: primaryOrange),
-                ))
-          ],
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: ModernSectionHeader(
+            title: 'My Fields',
+            actionText: 'View All',
+            onAction: () {
+              Provider.of<MyFieldsProvider>(context, listen: false)
+                  .getAllFields();
+              pushScreen(context,
+                  withNavBar: false, screen: const MyFieldsPage());
+            },
+          ),
         ),
-        SizedBox(
-          height: getProportionateScreenHeight(10),
-        ),
+        const SizedBox(height: 16),
         if (widget.fields.isEmpty)
           const Center(
-              child: Text("No fields added",
-                  style: TextStyle(color: Colors.grey))),
-        if (widget.fields.length == 1)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: GestureDetector(
-              onTap: () {
-                // PersistentNavBarNavigator.pushNewScreen(context,
-                //     withNavBar: false, screen: const FieldDetailsPage());
-                Provider.of<MyFieldsProvider>(context, listen: false)
-                    .fetchCurrentField(widget.fields[0].id, context);
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 40.0),
+              child:
+                  Text("No Fields Added", style: TextStyle(color: Colors.grey)),
+            ),
+          )
+        else
+          _buildFieldsCarousel(context),
+      ],
+    );
+  }
+
+  Widget _buildFieldsCarousel(BuildContext context) {
+    return SizedBox(
+      height: 220,
+      child: Stack(
+        children: [
+          CarouselSlider.builder(
+            itemCount: widget.fields.length,
+            itemBuilder: (context, index, realIndex) {
+              return _buildFieldCard(context, widget.fields[index]);
+            },
+            options: CarouselOptions(
+              height: 220,
+              viewportFraction: 1.0,
+              enlargeCenterPage: false,
+              enableInfiniteScroll: widget.fields.length > 1,
+              onPageChanged: (index, reason) {
+                setState(() {
+                  _currentPage = index;
+                });
               },
-              child: Container(
-                margin: EdgeInsets.only(right: getProportionateScreenWidth(18)),
-                height: getProportionateScreenHeight(140),
-                width: getProportionateScreenWidth(190),
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  image: widget.fields[0].image!=null?DecorationImage(
-                      image: CachedNetworkImageProvider(widget.fields[0].image!),
-                      fit: BoxFit.cover,
-                      opacity: 0.7):DecorationImage(image: AssetImage("assets/images/poster.png")),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.fields[0].fieldName,
-                      style: GoogleFonts.poppins(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white),
-                    ),
-                    Text(
-                      widget.fields[0].address,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.poppins(
-                          fontSize: 8,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFFC4C4C4)),
-                    )
-                  ],
-                ),
-              ),
             ),
           ),
-        if (widget.fields.length >= 2)
-          SizedBox(
-            height: getProportionateScreenHeight(140),
-            child: ListView.builder(
-                shrinkWrap: true,
-                scrollDirection: Axis.horizontal,
-                itemCount: widget.fields.length,
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    onTap: () {
-                      Provider.of<MyFieldsProvider>(context, listen: false)
-                          .fetchCurrentField(widget.fields[index].id, context);
-                    },
-                    child: Container(
-                      margin: EdgeInsets.only(
-                          right: getProportionateScreenWidth(18)),
-                      height: getProportionateScreenHeight(140),
-                      width: getProportionateScreenWidth(190),
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: const Color(0xff1e1e1e),
-                        image: widget.fields[index].image!=null?DecorationImage(
-                            image: CachedNetworkImageProvider(widget.fields[index].image!),
-                            fit: BoxFit.cover,
-                            opacity: 0.7):null,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            widget.fields[index].fieldName,
-                            style: GoogleFonts.poppins(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white),
-                          ),
-                          Text(
-                            widget.fields[index].address,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.poppins(
-                                fontSize: 8,
-                                fontWeight: FontWeight.w600,
-                                color: const Color(0xFFC4C4C4)),
-                          )
-                        ],
-                      ),
-                    ),
-                  );
-                }),
+          if (widget.fields.length > 1)
+            Positioned(
+              bottom: 12,
+              right: 32,
+              child: _buildPageIndicator(),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPageIndicator() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(widget.fields.length, (index) {
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 300),
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          height: 8,
+          width: _currentPage == index ? 24 : 8,
+          decoration: BoxDecoration(
+            color: _currentPage == index
+                ? primaryOrange
+                : Colors.white.withOpacity(0.7),
+            borderRadius: BorderRadius.circular(12),
           ),
-      ],
+        );
+      }),
+    );
+  }
+
+  Widget _buildFieldCard(BuildContext context, Field field) {
+    return GestureDetector(
+      onTap: () {
+        Provider.of<MyFieldsProvider>(context, listen: false)
+            .fetchCurrentField(field.id, context);
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: Card(
+          elevation: 4,
+          shadowColor: Colors.grey.withOpacity(0.3),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          clipBehavior: Clip.antiAlias,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              _buildBackgroundImage(field),
+              _buildGradientOverlay(),
+              _buildCardContent(field),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBackgroundImage(Field field) {
+    return CachedNetworkImage(
+      imageUrl: field.image ?? '',
+      fit: BoxFit.cover,
+      placeholder: (context, url) =>
+          const Center(child: CircularProgressIndicator()),
+      errorWidget: (context, url, error) =>
+          Image.asset("assets/images/poster.png", fit: BoxFit.cover),
+    );
+  }
+
+  Widget _buildGradientOverlay() {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Colors.black.withOpacity(0.7), Colors.transparent],
+          begin: Alignment.bottomCenter,
+          end: Alignment.center,
+        ),
+      ),
+    );
+  }
+
+  String _capitalize(String text) {
+    if (text.isEmpty) return text;
+    return text.split(' ').map((word) {
+      if (word.isEmpty) return word;
+      return word[0].toUpperCase() + word.substring(1).toLowerCase();
+    }).join(' ');
+  }
+
+  Widget _buildCardContent(Field field) {
+    return Positioned(
+      bottom: 12,
+      left: 12,
+      right: 12,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            _capitalize(field.fieldName),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.poppins(
+                fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            _capitalize(field.address),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+                color: Colors.white.withOpacity(0.9)),
+          ),
+        ],
+      ),
     );
   }
 }

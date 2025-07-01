@@ -1,9 +1,9 @@
+import 'package:RegisterMyPlayOwner/view/dashboard/dashboard_page.dart';
 import 'package:RegisterMyPlayOwner/view/profile_page.dart';
 import 'package:RegisterMyPlayOwner/view/staff/service/staff_provider.dart';
 import 'package:RegisterMyPlayOwner/view/vendor_dashboard.dart';
 import 'package:RegisterMyPlayOwner/view/wallet_transactions_page.dart';
 import 'package:flutter/material.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import '../providers/event_provider.dart';
 import '../utils/shared_preferences.dart';
@@ -23,97 +23,148 @@ class MainPage extends StatefulWidget {
 }
 
 class _MainPageState extends State<MainPage> {
+  int _selectedIndex = 0;
+  final PageController _pageController = PageController();
+
+  final List<Widget> _pages = [
+    const DashboardPage(),
+    const BookingsPage(),
+    const WalletTransactionsPage(),
+    const ProfilePage(),
+  ];
 
   @override
   void initState() {
     super.initState();
-    context.read<StaffProvider>().saveVendorFcmToken(UserSimplePreference.getFcmToken());
+    context
+        .read<StaffProvider>()
+        .saveVendorFcmToken(UserSimplePreference.getFcmToken());
 
-    String type=UserSimplePreference.getType();
-    int typeId= UserSimplePreference.getTypeId();
+    String type = UserSimplePreference.getType();
+    int typeId = UserSimplePreference.getTypeId();
 
-    if(type.isNotEmpty){
+    if (type.isNotEmpty) {
       UserSimplePreference.setType("");
       UserSimplePreference.setTypeId(-1);
-      if(typeId!=-1){
-        if(type=="BOOKING"){
+      if (typeId != -1) {
+        if (type == "BOOKING") {
           //Open booking details page
-          pushScreen(
-              context,
-              screen: BookingDetailPage(bookingId: typeId),
-              withNavBar: true
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => BookingDetailPage(bookingId: typeId),
+            ),
           );
-        }else if(type=="EVENT_BOOKING"){
+        } else if (type == "EVENT_BOOKING") {
           //Open event details page
           context.read<EventProvider>().getEventById(typeId);
-          pushScreen(context, screen: const EventDetailsPage(), withNavBar: false);
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const EventDetailsPage(),
+            ),
+          );
         }
       }
-      type="";
-      typeId=-1;
+      type = "";
+      typeId = -1;
     }
   }
 
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+    _pageController.jumpToPage(index);
+  }
 
   @override
   Widget build(BuildContext context) {
-    PersistentTabController controller;
-
-    controller = PersistentTabController(initialIndex: 0);
-
-    return PersistentTabView(
-      navBarHeight: SizeConfig.screenHeight * 0.08,
-      controller: controller,
-      tabs: _tabConfig(),
-      backgroundColor: Colors.white, // Default is Colors.white.
-      handleAndroidBackButtonPress: true, // Default is true.
-      resizeToAvoidBottomInset:
-          true, // This needs to be true if you want to move up the screen when keyboard appears. Default is true.
-      stateManagement: false, // Default is true.
-      navBarBuilder: (navBarConfig) => Style8BottomNavBar(
-        navBarConfig: navBarConfig,
-      ),// Choose the nav bar style with this property.
+    return Scaffold(
+      body: PageView(
+        controller: _pageController,
+        physics: const NeverScrollableScrollPhysics(),
+        children: _pages,
+      ),
+      bottomNavigationBar: Theme(
+        data: Theme.of(context).copyWith(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+        ),
+        child: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          currentIndex: _selectedIndex,
+          selectedItemColor: primaryOrange,
+          unselectedItemColor: Colors.grey[400],
+          selectedFontSize: 12,
+          unselectedFontSize: 12,
+          selectedLabelStyle: textStyle(
+              fontSize: 12, color: primaryOrange, fontWeight: FontWeight.w600),
+          unselectedLabelStyle: textStyle(
+              fontSize: 12, color: Colors.grey, fontWeight: FontWeight.w400),
+          onTap: _onItemTapped,
+          items: [
+            BottomNavigationBarItem(
+              icon: Image.asset(
+                _selectedIndex == 0
+                    ? 'assets/icons/home-fill.png'
+                    : 'assets/icons/home.png',
+                width: SizeConfig.screenWidth * 0.07,
+                height: SizeConfig.screenWidth * 0.07,
+                color: _selectedIndex == 0
+                    ? primaryOrange
+                    : Colors.black.withOpacity(0.5),
+              ),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Image.asset(
+                _selectedIndex == 1
+                    ? 'assets/icons/booking-fill.png'
+                    : 'assets/icons/booking.png',
+                width: SizeConfig.screenWidth * 0.07,
+                height: SizeConfig.screenWidth * 0.07,
+                color: _selectedIndex == 1
+                    ? primaryOrange
+                    : Colors.black.withOpacity(0.5),
+              ),
+              label: 'Bookings',
+            ),
+            BottomNavigationBarItem(
+              icon: Image.asset(
+                _selectedIndex == 2
+                    ? 'assets/icons/rwallet-fill.png'
+                    : 'assets/icons/rwallet.png',
+                width: SizeConfig.screenWidth * 0.07,
+                height: SizeConfig.screenWidth * 0.07,
+                color: _selectedIndex == 2
+                    ? primaryOrange
+                    : Colors.black.withOpacity(0.7),
+              ),
+              label: 'Wallet',
+            ),
+            BottomNavigationBarItem(
+              icon: Image.asset(
+                _selectedIndex == 3
+                    ? 'assets/icons/avatar-fill.png'
+                    : 'assets/icons/avatar.png',
+                width: SizeConfig.screenWidth * 0.07,
+                height: SizeConfig.screenWidth * 0.07,
+                color: _selectedIndex == 3
+                    ? primaryOrange
+                    : Colors.black.withOpacity(0.5),
+              ),
+              label: 'Profile',
+            ),
+          ],
+        ),
+      ),
     );
   }
-}
-
-
-List<PersistentTabConfig>_tabConfig (){
-  return [
-    PersistentTabConfig(screen: VendorDashboard(), item: ItemConfig(
-        icon: Icon(Icons.home_rounded),title: "Home",
-      activeForegroundColor: primaryOrange,
-      inactiveForegroundColor: primaryOrange,
-      activeColorSecondary: primaryOrange.withOpacity(0.2),
-      inactiveIcon: Icon(Icons.home_outlined),
-      iconSize: SizeConfig.screenWidth * 0.07
-    ),),
-    PersistentTabConfig(screen: BookingsPage(), item: ItemConfig(
-        icon: Icon(Icons.calendar_today),title: "Bookings",
-        activeForegroundColor: primaryOrange,
-        inactiveIcon: Icon(Icons.calendar_today_outlined),
-        inactiveForegroundColor: primaryOrange,
-        activeColorSecondary: primaryOrange.withOpacity(0.2),
-        iconSize: SizeConfig.screenWidth * 0.07
-    ),),
-    PersistentTabConfig(screen: WalletTransactionsPage(), item: ItemConfig(
-        icon: SizedBox(
-            height: SizeConfig.screenWidth * 0.07,
-            width: SizeConfig.screenWidth * 0.07,
-            child: SvgPicture.asset('assets/icons/wallet_filled.svg',color: primaryOrange,)),title: "Wallet",
-        activeForegroundColor: primaryOrange,
-        inactiveIcon: SvgPicture.asset('assets/icons/wallet_outlined.svg'),
-        inactiveForegroundColor: primaryOrange,
-        activeColorSecondary: primaryOrange.withOpacity(0.2),
-        iconSize: SizeConfig.screenWidth * 0.07
-    ),),
-    PersistentTabConfig(screen: ProfilePage(), item: ItemConfig(
-        icon: Icon(Icons.person),title: "Profile",
-        activeForegroundColor: primaryOrange,
-        inactiveIcon: Icon(Icons.person_outline_rounded),
-        inactiveForegroundColor: primaryOrange,
-        activeColorSecondary: primaryOrange.withOpacity(0.2),
-        iconSize: SizeConfig.screenWidth * 0.07
-    ),),
-  ];
 }

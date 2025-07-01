@@ -12,10 +12,9 @@ import '../utils/shared_preferences.dart';
 class VendorBookingsProvider extends ChangeNotifier {
   bool isLoading = false;
 
-
   bool isEnd = false;
   Future<void> checkID() async {
-    int? vendorId=await UserSimplePreference.getVendorId();
+    int? vendorId = await UserSimplePreference.getVendorId();
     getVendorBookings(
       vendorId.toString(),
       "1",
@@ -35,10 +34,11 @@ class VendorBookingsProvider extends ChangeNotifier {
       String search, String fromId) async {
     isLoading = true;
     isEnd = false;
+    bookingsData = [];
     notifyListeners();
 
-    int? vendorId=await UserSimplePreference.getVendorId();
-    int? staffId= await UserSimplePreference.getSelectedStaffId();
+    int? vendorId = await UserSimplePreference.getVendorId();
+    int? staffId = await UserSimplePreference.getSelectedStaffId();
 
     try {
       var url = Uri.parse(_urlVendorBookings);
@@ -92,8 +92,8 @@ class VendorBookingsProvider extends ChangeNotifier {
   Future<void> addToVendorBooking(
       String vendorID, String show, String fieldId, String search) async {
     print('checkpoint1');
-    int? staffId= await UserSimplePreference.getSelectedStaffId();
-    int? vendorId=await UserSimplePreference.getVendorId();
+    int? staffId = await UserSimplePreference.getSelectedStaffId();
+    int? vendorId = await UserSimplePreference.getVendorId();
 
     if (!isEnd) {
       try {

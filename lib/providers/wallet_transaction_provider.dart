@@ -10,12 +10,24 @@ import '../utils/shared_preferences.dart';
 
 class WalletTransactionProvider extends ChangeNotifier {
   Future<void> checkID() async {
-    int? vendorId=await UserSimplePreference.getVendorId();
+    isLoading = true;
+    notifyListeners();
+    int? vendorId = await UserSimplePreference.getVendorId();
     await getWalletBalance();
+    // Reset pagination and clear existing transactions
+    lastTransactionId = "0";
+    transactionList.clear();
     await getVendorTransaction(vendorId.toString(), "0");
     notifyListeners();
   }
 
+  // Clear transaction list and reset pagination
+  void clearTransactionList() {
+    transactionList.clear();
+    lastTransactionId = "0";
+    isEnd = false;
+    notifyListeners();
+  }
 
   TransactionDatum? transactionDatum;
 
@@ -24,24 +36,28 @@ class WalletTransactionProvider extends ChangeNotifier {
     notifyListeners();
     try {
       var url = Uri.parse(_urlWithdrawalStatus);
-      int? staffId= await UserSimplePreference.getSelectedStaffId();
-      int? vendorId=await UserSimplePreference.getVendorId();
+      int? staffId = await UserSimplePreference.getSelectedStaffId();
+      int? vendorId = await UserSimplePreference.getVendorId();
 
-      var queryParams = {"vendor_id": vendorId.toString(),"staff_id":staffId.toString(), "txn_id": txnId};
+      var queryParams = {
+        "vendor_id": vendorId.toString(),
+        "staff_id": staffId.toString(),
+        "txn_id": txnId
+      };
       var response = await http.post(url, body: queryParams);
       if (response.statusCode == 200) {
         var jsonResponse = jsonDecode(response.body);
-        if(jsonResponse['code']=="SC_01"){
+        if (jsonResponse['code'] == "SC_01") {
           transactionDatum = TransactionDatum.fromJson(jsonResponse['data']);
           isLoading = false;
           notifyListeners();
           return transactionDatum!;
-        }else{
+        } else {
           isLoading = false;
           notifyListeners();
           throw Exception(vendorTransactionModel!.message);
         }
-      }else{
+      } else {
         isLoading = false;
         notifyListeners();
         throw Exception("Something went wrong");
@@ -63,8 +79,8 @@ class WalletTransactionProvider extends ChangeNotifier {
   Future<void> getWalletBalance() async {
     try {
       var url = Uri.parse(_urlWalletBalance);
-      int? staffId= await UserSimplePreference.getSelectedStaffId();
-      int? vendorId=await UserSimplePreference.getVendorId();
+      int? staffId = await UserSimplePreference.getSelectedStaffId();
+      int? vendorId = await UserSimplePreference.getVendorId();
 
       var queryParams = {
         "vendor_id": vendorId.toString(),
@@ -103,16 +119,24 @@ class WalletTransactionProvider extends ChangeNotifier {
   String transactionCode = "";
   String lastTransactionId = "0";
   Future<void> getVendorTransaction(String vendorId, String fromId) async {
-    isLoading = true;
-    isEnd = false;
-    notifyListeners();
+    // Only show loading indicator if it's the first page
+    if (fromId == "0") {
+      isLoading = true;
+      isEnd = false;
+      transactionList = [];
+      notifyListeners();
+    }
 
     try {
       var url = Uri.parse(_urlVendorTransaction);
-      int? staffId= await UserSimplePreference.getSelectedStaffId();
-      int? vendorId=await UserSimplePreference.getVendorId();
+      int? staffId = await UserSimplePreference.getSelectedStaffId();
+      int? vendorId = await UserSimplePreference.getVendorId();
 
-      var queryParams = {"vendor_id": vendorId.toString(),"staff_id":staffId.toString(), "from_id": fromId};
+      var queryParams = {
+        "vendor_id": vendorId.toString(),
+        "staff_id": staffId.toString(),
+        "from_id": fromId
+      };
       var response = await http.post(url, body: queryParams);
       if (response.statusCode == 200) {
         var jsonResponse = jsonDecode(response.body);
@@ -142,8 +166,8 @@ class WalletTransactionProvider extends ChangeNotifier {
     if (!isEnd) {
       try {
         var url = Uri.parse(_urlVendorTransaction);
-        int? staffId= await UserSimplePreference.getSelectedStaffId();
-        int? vendorId=await UserSimplePreference.getVendorId();
+        int? staffId = await UserSimplePreference.getSelectedStaffId();
+        int? vendorId = await UserSimplePreference.getVendorId();
 
         var queryParams = {
           "vendor_id": vendorId.toString(),
@@ -182,7 +206,7 @@ class WalletTransactionProvider extends ChangeNotifier {
 
     try {
       var url = Uri.parse(_urlVendorTransaction);
-      int? staffId= await UserSimplePreference.getSelectedStaffId();
+      int? staffId = await UserSimplePreference.getSelectedStaffId();
 
       var queryParams = {
         "vendor_id": vendorId.toString(),
@@ -219,7 +243,7 @@ class WalletTransactionProvider extends ChangeNotifier {
       BuildContext context) async {
     try {
       var url = Uri.parse(_urlWithdraw);
-      int? staffId= await UserSimplePreference.getSelectedStaffId();
+      int? staffId = await UserSimplePreference.getSelectedStaffId();
 
       var queryParams = {
         "vendor_id": vendorId.toString(),
@@ -231,8 +255,8 @@ class WalletTransactionProvider extends ChangeNotifier {
         var jsonResponse = jsonDecode(response.body);
         withdrawModel = WithdrawModel.fromJson(jsonResponse);
         withdrawCode = withdrawModel?.code ?? "";
-        if(jsonResponse['data']['txn_id']!=null){
-          txnId=jsonResponse['data']['txn_id'].toString();
+        if (jsonResponse['data']['txn_id'] != null) {
+          txnId = jsonResponse['data']['txn_id'].toString();
         }
       } else {
         showToast("Something went wrong !");
@@ -253,7 +277,7 @@ class WalletTransactionProvider extends ChangeNotifier {
         getWalletBalance();
         getVendorTransaction(vendorId.toString(), "0");
 
-        showToast(withdrawModel?.message ?? "  Request sent  ",isError: false);
+        showToast(withdrawModel?.message ?? "  Request sent  ", isError: false);
       }
 
       Navigator.pop(context);
@@ -275,11 +299,10 @@ class WalletTransactionProvider extends ChangeNotifier {
     isLoadingW = true;
     notifyListeners();
 
-
     // try {
     var url = Uri.parse(_urlTransactionsDetails);
-    int? staffId= await UserSimplePreference.getSelectedStaffId();
-    int? vendorId=await UserSimplePreference.getVendorId();
+    int? staffId = await UserSimplePreference.getSelectedStaffId();
+    int? vendorId = await UserSimplePreference.getVendorId();
 
     var queryParams = {
       "vendor_id": vendorId.toString(),
@@ -320,7 +343,7 @@ class WalletTransactionProvider extends ChangeNotifier {
       String ifsc, BuildContext context) async {
     try {
       var url = Uri.parse(_urlAccountSave);
-      int? staffId= await UserSimplePreference.getSelectedStaffId();
+      int? staffId = await UserSimplePreference.getSelectedStaffId();
 
       var queryParams = {
         "vendor_id": vendorId.toString(),
