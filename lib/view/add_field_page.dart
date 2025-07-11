@@ -31,7 +31,7 @@ class _AddFieldPageState extends State<AddFieldPage> {
   bool checkbox6Value = false;
 
   bool isToggled = false;
-  bool isLoading=false;
+  bool isLoading = false;
 
   List<Amenities> amenities = [];
 
@@ -49,6 +49,11 @@ class _AddFieldPageState extends State<AddFieldPage> {
     Provider.of<ProviderMaps>(context, listen: false).clearLocation();
 
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   @override
@@ -72,7 +77,7 @@ class _AddFieldPageState extends State<AddFieldPage> {
         return true;
       },
       child: GestureDetector(
-        onTap: (){
+        onTap: () {
           FocusScope.of(context).unfocus();
         },
         child: Scaffold(
@@ -82,14 +87,12 @@ class _AddFieldPageState extends State<AddFieldPage> {
             leading: IconButton(
                 onPressed: () async {
                   await provider
-                      .displayDialogBoxToSaveOrDiscardChanges(
-                      context)
+                      .displayDialogBoxToSaveOrDiscardChanges(context)
                       .then((value) {
                     // Navigator.pop(context);
                   });
                 },
-                icon: const Icon(Icons.arrow_back,
-                    color: Color(0xFF232329))),
+                icon: const Icon(Icons.arrow_back, color: Color(0xFF232329))),
             title: Align(
               alignment: Alignment.centerLeft,
               child: Text('Add Field',
@@ -143,8 +146,9 @@ class _AddFieldPageState extends State<AddFieldPage> {
                           width: SizeConfig.screenWidth * 0.42,
                           margin: const EdgeInsets.symmetric(vertical: 10),
                           child: TextField(
-                            onTap: () async{
-                              bool granted = await PermissionHelper.checkLocationPermission(
+                            onTap: () async {
+                              bool granted = await PermissionHelper
+                                  .checkLocationPermission(
                                 context: context,
                                 onPermissionGranted: () {
                                   Navigator.of(context).pop();
@@ -152,7 +156,7 @@ class _AddFieldPageState extends State<AddFieldPage> {
                                 },
                               );
 
-                              if(granted){
+                              if (granted) {
                                 pushScreen(context, screen: Gmap(false));
                               }
                             },
@@ -248,7 +252,8 @@ class _AddFieldPageState extends State<AddFieldPage> {
                         return Row(
                           children: [
                             Checkbox(
-                              value: provider.amenities.contains(amenities[index].id),
+                              value: provider.amenities
+                                  .contains(amenities[index].id),
                               activeColor: primaryOrange,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(4.0),
@@ -346,7 +351,8 @@ class _AddFieldPageState extends State<AddFieldPage> {
                                   child: ElevatedButton(
                                       style: ElevatedButton.styleFrom(
                                         elevation: 0,
-                                        backgroundColor: const Color(0xffDDDEEE),
+                                        backgroundColor:
+                                            const Color(0xffDDDEEE),
                                         minimumSize: Size(
                                             SizeConfig.screenWidth * 0.2,
                                             SizeConfig.screenHeight * 0.04),
@@ -358,15 +364,19 @@ class _AddFieldPageState extends State<AddFieldPage> {
                                       onPressed: () {
                                         provider.openGallery();
                                       },
-                                      child: !provider.imgUploading?Text("Add more images/videos",
-                                          style: TextStyle(
-                                              fontSize: 12.0,
-                                              color: Color(0xFf333333),
-                                              fontFamily: 'Poppins',
-                                              fontWeight: FontWeight.w500)):SizedBox(
-                                                  width:16,
-                                                  height:16,
-                                                  child: CircularProgressIndicator(color: primaryOrange,))),
+                                      child: !provider.imgUploading
+                                          ? Text("Add more images/videos",
+                                              style: TextStyle(
+                                                  fontSize: 12.0,
+                                                  color: Color(0xFf333333),
+                                                  fontFamily: 'Poppins',
+                                                  fontWeight: FontWeight.w500))
+                                          : SizedBox(
+                                              width: 16,
+                                              height: 16,
+                                              child: CircularProgressIndicator(
+                                                color: primaryOrange,
+                                              ))),
                                 ),
                               ],
                             )
@@ -389,7 +399,7 @@ class _AddFieldPageState extends State<AddFieldPage> {
                                       borderRadius: BorderRadius.circular(4.5),
                                     ),
                                   ),
-                                  onPressed: () async{
+                                  onPressed: () async {
                                     provider.openGallery();
 
                                     //
@@ -419,45 +429,47 @@ class _AddFieldPageState extends State<AddFieldPage> {
                             );
                     }),
                   ),
-                  SizedBox(height: 40,),
+                  SizedBox(
+                    height: 40,
+                  ),
                   InkWell(
-                    onTap: () async{
-                      if(isLoading){
+                    onTap: () async {
+                      if (isLoading) {
                         return;
                       }
 
-                      if(provider.fieldName.isEmpty){
-                        showToast("Enter field name",isError: true);
+                      if (provider.fieldName.isEmpty) {
+                        showToast("Enter field name", isError: true);
                         return;
                       }
 
-                      if(provider.address.isEmpty){
-                        showToast("Enter field address",isError: true);
+                      if (provider.address.isEmpty) {
+                        showToast("Enter field address", isError: true);
                         return;
                       }
 
-                      if(provider.hourlyRate<=0){
-                        showToast("Enter hourly rate",isError: true);
+                      if (provider.hourlyRate <= 0) {
+                        showToast("Enter hourly rate", isError: true);
                         return;
                       }
 
-                      if(provider.content.isEmpty){
-                        showToast("Select Image",isError: true);
+                      if (provider.content.isEmpty) {
+                        showToast("Select Image", isError: true);
                         return;
                       }
 
-                      if(!provider.imgUploading){
+                      if (!provider.imgUploading) {
                         setState(() {
-                          isLoading=true;
+                          isLoading = true;
                         });
-                        provider.submitForm(context).then((value){
+                        provider.submitForm(context).then((value) {
                           setState(() {
-                            isLoading=false;
+                            isLoading = false;
                           });
                           myFieldsProvider.getAllFields();
-                        }).onError((e,s){
+                        }).onError((e, s) {
                           setState(() {
-                            isLoading=false;
+                            isLoading = false;
                           });
                         });
                         //My fields provider
@@ -471,18 +483,24 @@ class _AddFieldPageState extends State<AddFieldPage> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Center(
-                          child: isLoading?SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(color: Colors.white,)):Text('SAVE FIELD',
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.white,
-                                  fontFamily: 'Poppins',
-                                  fontWeight: FontWeight.w500))),
+                          child: isLoading
+                              ? SizedBox(
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                  ))
+                              : Text('SAVE FIELD',
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      color: Colors.white,
+                                      fontFamily: 'Poppins',
+                                      fontWeight: FontWeight.w500))),
                     ),
                   ),
-                  SizedBox(height: 20,)
+                  SizedBox(
+                    height: 20,
+                  )
                 ],
               ),
             ),
@@ -515,44 +533,45 @@ class _AddFieldPageState extends State<AddFieldPage> {
                     borderRadius: BorderRadius.circular(12),
                     color: const Color(0xffC4C4C4))),
           ),
-
-          if(!provider.indexLoading.contains(position))
-          Positioned(
-            top: 10,
-            right: 2,
-            child: isLoading
-                ? const SizedBox(
-              height: 24,
-              width: 24,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                valueColor: AlwaysStoppedAnimation<Color>(primaryOrange),
-              ),
-            ) : GestureDetector(
-              onTap: isAnyLoading
-                  ? null // Disable tap if *any* item is loading
-                  : () async {
-                provider.setLoadingIndex(position);
-                await provider.deleteData(position);
-                provider.setLoadingIndex(-1);
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2),
-                ),
-                child: const CircleAvatar(
-                  radius: 12,
-                  backgroundColor: primaryOrange,
-                  child: Icon(
-                    Icons.close,
-                    color: Colors.white,
-                    size: 12,
-                  ),
-                ),
-              ),
+          if (!provider.indexLoading.contains(position))
+            Positioned(
+              top: 10,
+              right: 2,
+              child: isLoading
+                  ? const SizedBox(
+                      height: 24,
+                      width: 24,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        valueColor:
+                            AlwaysStoppedAnimation<Color>(primaryOrange),
+                      ),
+                    )
+                  : GestureDetector(
+                      onTap: isAnyLoading
+                          ? null // Disable tap if *any* item is loading
+                          : () async {
+                              provider.setLoadingIndex(position);
+                              await provider.deleteData(position);
+                              provider.setLoadingIndex(-1);
+                            },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white, width: 2),
+                        ),
+                        child: const CircleAvatar(
+                          radius: 12,
+                          backgroundColor: primaryOrange,
+                          child: Icon(
+                            Icons.close,
+                            color: Colors.white,
+                            size: 12,
+                          ),
+                        ),
+                      ),
+                    ),
             ),
-          ),
         ],
       ),
     );

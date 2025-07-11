@@ -16,10 +16,11 @@ import '../utils/constants.dart';
 import '../utils/shared_preferences.dart';
 import '../view/main_page.dart';
 import 'my_fields_provider.dart';
+import '../view/field_details_page.dart';
 
 class AddFieldProvider extends ChangeNotifier {
   List<File> dataList = [];
-  List<int>indexLoading=[];
+  List<int> indexLoading = [];
 
   String fieldName = '';
   String address = '';
@@ -30,7 +31,7 @@ class AddFieldProvider extends ChangeNotifier {
   List<int> amenities = [];
   List<ContentUploadResponse> content = [];
 
-  bool imgUploading=false;
+  bool imgUploading = false;
 
   File? imgFile;
   final imgPicker = ImagePicker();
@@ -57,12 +58,12 @@ class AddFieldProvider extends ChangeNotifier {
     hourlyRate = 0.0;
     isActive = false;
     amenities.clear();
-    if(content.isNotEmpty){
+    if (content.isNotEmpty) {
       await FileUploadService.deleteTempFiles(content).then((value) {
         content.clear();
         dataList.clear();
       });
-    }else{
+    } else {
       dataList.clear();
     }
 
@@ -78,18 +79,18 @@ class AddFieldProvider extends ChangeNotifier {
 
   void openGallery() async {
     var imgGallery = await imgPicker.pickImage(source: ImageSource.gallery);
-    if(imgGallery!=null){
+    if (imgGallery != null) {
       imgFile = File(imgGallery.path);
       dataList.add(imgFile!);
       log(imgFile!.path.toString());
-      imgUploading=true;
-      indexLoading.add(dataList.length-1);
+      imgUploading = true;
+      indexLoading.add(dataList.length - 1);
       notifyListeners();
       ContentUploadResponse response =
-      await FileUploadService.uploadSingleFile(imgFile!);
+          await FileUploadService.uploadSingleFile(imgFile!);
       content.add(response);
-      imgUploading=false;
-      indexLoading.remove(dataList.length-1);
+      imgUploading = false;
+      indexLoading.remove(dataList.length - 1);
       notifyListeners();
       notifyListeners();
     }
@@ -109,10 +110,10 @@ class AddFieldProvider extends ChangeNotifier {
     await FileUploadService.deleteFile(content[index].filename).then((value) {
       dataList.removeAt(index);
       content.removeAt(index);
-      _loadingIndex=-1;
+      _loadingIndex = -1;
       notifyListeners();
-    }).onError((error,stack){
-      _loadingIndex=-1;
+    }).onError((error, stack) {
+      _loadingIndex = -1;
       notifyListeners();
     });
   }
@@ -178,7 +179,7 @@ class AddFieldProvider extends ChangeNotifier {
           return alert;
         },
       );
-    }else{
+    } else {
       Navigator.of(context).pop();
     }
   }
@@ -214,8 +215,8 @@ class ApiService {
     BuildContext context,
   ) async {
     try {
-      int? vendorId=await UserSimplePreference.getVendorId();
-      int? staffId= await UserSimplePreference.getSelectedStaffId();
+      int? vendorId = await UserSimplePreference.getVendorId();
+      int? staffId = await UserSimplePreference.getSelectedStaffId();
 
       final fieldData = {
         'vendor_id': vendorId.toString(),
@@ -246,10 +247,15 @@ class ApiService {
         if (jsonDecode(response.body)['code'] == 'SC_01') {
           print('Form submitted successfully');
           final data = jsonDecode(response.body)['data'];
-          Navigator.popUntil(context, (route) => route.isFirst);
+          // Instead of popUntil, just push FieldDetailsPage
           if (context.mounted) {
             Provider.of<MyFieldsProvider>(context, listen: false)
                 .fetchCurrentField(int.parse(data['id'].toString()), context);
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => const FieldDetailsPage(),
+              ),
+            );
           }
         } else {
           print(
@@ -274,7 +280,7 @@ class ApiService {
   static Future<void> deleteField(String fieldId, BuildContext context) async {
     try {
       int? vendorId = await UserSimplePreference.getVendorId();
-      int? staffId= await UserSimplePreference.getSelectedStaffId();
+      int? staffId = await UserSimplePreference.getSelectedStaffId();
 
       final response = await http.post(
           Uri.parse(
@@ -294,8 +300,7 @@ class ApiService {
               backgroundColor: Colors.green,
             ),
           );
-          pushScreen(context,
-              screen: const MainPage(),withNavBar: true);
+          pushScreen(context, screen: const MainPage(), withNavBar: true);
         }
         print('Field deleted successfully');
         log(response.body);

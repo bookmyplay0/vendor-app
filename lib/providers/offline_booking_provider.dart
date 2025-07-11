@@ -34,6 +34,8 @@ class OfflineBookingProvider extends ChangeNotifier {
     if (currentBookingCustomerName == '' ||
         currentBookingTeamName == '' ||
         mobile == '' && context.mounted) {
+      isBookingLoading = false;
+      notifyListeners();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please fill all the fields'),
@@ -44,71 +46,70 @@ class OfflineBookingProvider extends ChangeNotifier {
     }
 
     // try {
-      isBookingLoading = true;
-      notifyListeners();
-      int? vendorId = await UserSimplePreference.getVendorId();
-    int? staffId= await UserSimplePreference.getSelectedStaffId();
+    isBookingLoading = true;
+    notifyListeners();
+    int? vendorId = await UserSimplePreference.getVendorId();
+    int? staffId = await UserSimplePreference.getSelectedStaffId();
 
     final body = {
-        'vendor_id': vendorId.toString(),
-        'staff_id': staffId.toString(),
-        'field_id': currentFieldId,
-        'date': DateFormat('yyyy-MM-dd').format(currentDate!),
-        'start_time': DateFormat('HH:mm').format(currentStartTime!),
-        'end_time': DateFormat('HH:mm').format(currentEndTime!),
-      };
+      'vendor_id': vendorId.toString(),
+      'staff_id': staffId.toString(),
+      'field_id': currentFieldId,
+      'date': DateFormat('yyyy-MM-dd').format(currentDate!),
+      'start_time': DateFormat('HH:mm').format(currentStartTime!),
+      'end_time': DateFormat('HH:mm').format(currentEndTime!),
+    };
 
-      print(body);
+    print(body);
 
-      final response = await http.post(Uri.parse(apiUrl),
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode(body));
+    final response = await http.post(Uri.parse(apiUrl),
+        headers: {'Content-Type': 'application/json'}, body: jsonEncode(body));
 
-      if (response.statusCode == 200) {
-        final jsonResponse = jsonDecode(response.body);
+    if (response.statusCode == 200) {
+      final jsonResponse = jsonDecode(response.body);
 
-        final data = jsonResponse['data'];
-
-        grandTotal = data['grand_total'];
-
-        final fieldData = data['field'];
-        currentField = BookingFieldModel.fromJson(fieldData);
-
-        final billSummaryData = data['bill_summary'] as List<dynamic>;
-
-        print("Bill summary");
-        print(billSummaryData.first.toString());
-        currentBillSummary = billSummaryData
-            .map<BillSummaryModel>((item) => BillSummaryModel.fromJson(item))
-            .toList();
-
+      final data = jsonResponse['data'];
+      if (data == null ||
+          data['grand_total'] == null ||
+          data['field'] == null ||
+          data['bill_summary'] == null) {
+        isBookingLoading = false;
         notifyListeners();
-
-        // if (context.mounted) {
-        //   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        //       content: Text(
-        //     jsonResponse['message'],
-        //     style: GoogleFonts.poppins(
-        //       fontSize: 14,
-        //       color: Colors.white,
-        //       fontWeight: FontWeight.w500,
-        //     ),
-        //   )));
-        // }
-
-        if (context.mounted && jsonResponse['code'] == "SC_01") {
-          pushScreen(
-            context,
-            screen: const ConfirmOfflineBookingPage(),
-            withNavBar: true
-          );
-          // clear();
-        }
-      } else {
-        throw Exception('Failed to fetch data');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+                jsonResponse['message'] ?? 'Failed to fetch booking details.'),
+            backgroundColor: Colors.red,
+          ),
+        );
+        return;
       }
-      isBookingLoading = false;
+
+      grandTotal = data['grand_total'];
+
+      final fieldData = data['field'];
+      currentField = BookingFieldModel.fromJson(fieldData);
+
+      final billSummaryData = data['bill_summary'] as List<dynamic>;
+
+      print("Bill summary");
+      print(billSummaryData.first.toString());
+      currentBillSummary = billSummaryData
+          .map<BillSummaryModel>((item) => BillSummaryModel.fromJson(item))
+          .toList();
+
       notifyListeners();
+
+      if (context.mounted && jsonResponse['code'] == "SC_01") {
+        pushScreen(context,
+            screen: const ConfirmOfflineBookingPage(), withNavBar: true);
+        // clear();
+      }
+    } else {
+      throw Exception('Failed to fetch data');
+    }
+    isBookingLoading = false;
+    notifyListeners();
     // } catch (error) {
     //   isBookingLoading = false;
     //   notifyListeners();
@@ -170,7 +171,6 @@ class OfflineBookingProvider extends ChangeNotifier {
     isBookingLoading = false;
     notifyListeners();
   }
-
 
   //to clear
   void clearFields(BuildContext context) {

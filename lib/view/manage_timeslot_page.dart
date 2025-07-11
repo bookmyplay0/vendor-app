@@ -157,80 +157,85 @@ class _ManageTimeslotPageState extends State<ManageTimeslotPage> {
               //   {
               //     return CircularProgressIndicator(color: primaryOrange);
               //   }
-              return timeProviderModel.defaultTimeCategories.length>0?GridView.builder(
-                padding: EdgeInsets.zero,
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                itemCount: timeProviderModel.defaultTimeCategories.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 4,
-                    crossAxisSpacing: getProportionateScreenWidth(16),
-                    mainAxisExtent: SizeConfig.screenHeight * 0.06),
-                itemBuilder: (context, index) {
-                  return Stack(
-                    children: [
-                      GestureDetector(
-                        onTap: () {},
-                        child: Card(
-                          elevation: 6,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10)),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 5),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: Colors.white),
-                            child: Center(
-                              child: Text(
-                                '${DateFormat('hh:mm a').format(DateFormat("HH:mm:ss").parse(timeProviderModel.defaultTimeCategories[index].startTime))}-'
-                                '${DateFormat('hh:mm a').format(DateFormat("HH:mm:ss").parse(timeProviderModel.defaultTimeCategories[index].endTime))}',
-                                maxLines: 1,
-                                style: GoogleFonts.poppins(
-                                    fontWeight: FontWeight.bold,
-                                    color: borderGrey,
-                                    fontSize: 14),
+              return timeProviderModel.defaultTimeCategories.length > 0
+                  ? GridView.builder(
+                      padding: EdgeInsets.zero,
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: timeProviderModel.defaultTimeCategories.length,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisSpacing: 4,
+                          crossAxisSpacing: getProportionateScreenWidth(16),
+                          mainAxisExtent: SizeConfig.screenHeight * 0.06),
+                      itemBuilder: (context, index) {
+                        return Stack(
+                          children: [
+                            GestureDetector(
+                              onTap: () {},
+                              child: Card(
+                                elevation: 6,
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10)),
+                                child: Container(
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 5),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(10),
+                                      color: Colors.white),
+                                  child: Center(
+                                    child: Text(
+                                      '${DateFormat('hh:mm a').format(DateFormat("HH:mm:ss").parse(timeProviderModel.defaultTimeCategories[index].startTime))}-'
+                                      '${DateFormat('hh:mm a').format(DateFormat("HH:mm:ss").parse(timeProviderModel.defaultTimeCategories[index].endTime))}',
+                                      maxLines: 1,
+                                      style: GoogleFonts.poppins(
+                                          fontWeight: FontWeight.bold,
+                                          color: borderGrey,
+                                          fontSize: 14),
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        right: 0,
-                        top: 0,
-                        child: GestureDetector(
-                          onTap: () {
-                            timeProviderModel.deleteDefaultTimeSlots(
-                                widget.currentField.fieldId,
-                                timeProviderModel
-                                    .defaultTimeCategories[index].id
-                                    .toString(),
-                                context);
-                          },
-                          child: Container(
-                            margin: const EdgeInsets.all(2),
-                            decoration: BoxDecoration(
-                                color: primaryOrange,
-                                border:
-                                    Border.all(color: Colors.white, width: 2),
-                                borderRadius: const BorderRadius.all(
-                                    Radius.circular(10))),
-                            // child: SvgPicture.asset(
-                            //   'assets/icons/cross.svg',
-                            //   height: 10,
-                            // ),
-                            child: const Icon(
-                              Icons.close,
-                              size: 12,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      )
-                    ],
-                  );
-                },
-              ):Center(child: Text("No timeslots found"),);
+                            Positioned(
+                              right: 0,
+                              top: 0,
+                              child: GestureDetector(
+                                onTap: () {
+                                  timeProviderModel.deleteDefaultTimeSlots(
+                                      widget.currentField.fieldId,
+                                      timeProviderModel
+                                          .defaultTimeCategories[index].id
+                                          .toString(),
+                                      context);
+                                },
+                                child: Container(
+                                  margin: const EdgeInsets.all(2),
+                                  decoration: BoxDecoration(
+                                      color: primaryOrange,
+                                      border: Border.all(
+                                          color: Colors.white, width: 2),
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(10))),
+                                  // child: SvgPicture.asset(
+                                  //   'assets/icons/cross.svg',
+                                  //   height: 10,
+                                  // ),
+                                  child: const Icon(
+                                    Icons.close,
+                                    size: 12,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            )
+                          ],
+                        );
+                      },
+                    )
+                  : Center(
+                      child: Text("No timeslots found"),
+                    );
             }),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -273,14 +278,19 @@ class _ManageTimeslotPageState extends State<ManageTimeslotPage> {
             ),
             Expanded(
               child: Consumer<TimeProvider>(builder: (context, value, child) {
-                return value.customDates.length>0?ListView.builder(
-                    itemCount: value.customDates.length,
-                    shrinkWrap: true,
-                    padding: EdgeInsets.zero,
-                    itemBuilder: (BuildContext context, int outerIndex) {
-                      return customTimeCard(value.customDates[outerIndex].date,
-                          value.customDates[outerIndex].timeslots);
-                    }):Center(child: Text("No timeslots found"),);
+                return value.customDates.length > 0
+                    ? ListView.builder(
+                        itemCount: value.customDates.length,
+                        shrinkWrap: true,
+                        padding: EdgeInsets.zero,
+                        itemBuilder: (BuildContext context, int outerIndex) {
+                          return customTimeCard(
+                              value.customDates[outerIndex].date,
+                              value.customDates[outerIndex].timeslots);
+                        })
+                    : Center(
+                        child: Text("No timeslots found"),
+                      );
               }),
             )
           ],
