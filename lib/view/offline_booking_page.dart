@@ -30,32 +30,48 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
             DateTime.now().month,
             DateTime.now().day,
           ).add(Duration(days: i)));
+
+  late TextEditingController customerNameController;
+  late TextEditingController teamNameController;
+  late TextEditingController mobileController;
+
   @override
   void initState() {
     super.initState();
+    final provider =
+        Provider.of<OfflineBookingProvider>(context, listen: false);
+    customerNameController =
+        TextEditingController(text: provider.currentBookingCustomerName ?? '');
+    teamNameController =
+        TextEditingController(text: provider.currentBookingTeamName ?? '');
+    mobileController = TextEditingController(text: provider.mobile ?? '');
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (Provider.of<MyFieldsProvider>(context, listen: false)
           .allFields
           .isNotEmpty) {
-        Provider.of<OfflineBookingProvider>(context, listen: false)
-            .clear(context);
+        // Only clear on first load, not on every field/date change
+        provider.clear(context);
 
-        Provider.of<OfflineBookingProvider>(context, listen: false)
-                .currentFieldId =
+        provider.currentFieldId =
             Provider.of<MyFieldsProvider>(context, listen: false)
                 .allFields[0]
                 .fieldId;
 
-        Provider.of<OfflineBookingProvider>(context, listen: false)
-            .currentDate = dates[0];
+        provider.currentDate = dates[0];
 
-        Provider.of<TimePeriodProvider>(context, listen: false).fetchTimeSlot(
-            dates[0],
-            Provider.of<OfflineBookingProvider>(context, listen: false)
-                .currentFieldId!);
+        Provider.of<TimePeriodProvider>(context, listen: false)
+            .fetchTimeSlot(dates[0], provider.currentFieldId!);
       }
     });
+  }
+
+  @override
+  void dispose() {
+    customerNameController.dispose();
+    teamNameController.dispose();
+    mobileController.dispose();
+    super.dispose();
   }
 
   @override
@@ -63,6 +79,17 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
     final provider = Provider.of<OfflineBookingProvider>(context, listen: true);
     final fieldProvider = Provider.of<MyFieldsProvider>(context);
     final timeProvider = Provider.of<TimePeriodProvider>(context, listen: true);
+    // Keep controllers in sync with provider if changed elsewhere (e.g. after booking)
+    if (customerNameController.text !=
+        (provider.currentBookingCustomerName ?? '')) {
+      customerNameController.text = provider.currentBookingCustomerName ?? '';
+    }
+    if (teamNameController.text != (provider.currentBookingTeamName ?? '')) {
+      teamNameController.text = provider.currentBookingTeamName ?? '';
+    }
+    if (mobileController.text != (provider.mobile ?? '')) {
+      mobileController.text = provider.mobile ?? '';
+    }
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -99,7 +126,10 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                 children: [
                   Consumer<FieldProvider>(
                       builder: (context, fieldProviderModel, child) {
-                    return fieldProvider.allFields.isEmpty
+                    final activeFields = fieldProvider.allFields
+                        .where((f) => f.isActive)
+                        .toList();
+                    return activeFields.isEmpty
                         ? const Text('Please make a field before proceeding')
                         : SizedBox(
                             height: getProportionateScreenHeight(110),
@@ -107,14 +137,16 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                               padding: EdgeInsets.only(left: 8),
                               separatorBuilder: (_, __) => SizedBox(width: 12),
                               shrinkWrap: true,
-                              itemCount: fieldProvider.allFields.length,
+                              itemCount: activeFields.length,
                               scrollDirection: Axis.horizontal,
                               itemBuilder: (context, index) {
-                                final field = fieldProvider.allFields[index];
+                                final field = activeFields[index];
                                 final isSelected = index == selectedField;
                                 return GestureDetector(
                                   onTap: () async {
                                     provider.currentFieldId = field.fieldId;
+                                    provider.currentStartTime = null;
+                                    provider.currentEndTime = null;
                                     setState(() {
                                       selectedField = index;
                                     });
@@ -138,8 +170,8 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                                                 ? LinearGradient(
                                                     colors: [
                                                       primaryOrange,
-                                                      primaryOrange
-                                                          .withOpacity(0.7),
+                                                      Color.lerp(primaryOrange,
+                                                          Colors.black, 0.3)!,
                                                     ],
                                                     begin: Alignment.topLeft,
                                                     end: Alignment.bottomRight,
@@ -149,7 +181,7 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                                                 ? null
                                                 : Colors.white,
                                             borderRadius:
-                                                BorderRadius.circular(18),
+                                                BorderRadius.circular(8),
                                             boxShadow: [
                                               if (isSelected)
                                                 BoxShadow(
@@ -280,14 +312,13 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                         return GestureDetector(
                           onTap: () async {
                             provider.currentDate = dates[index];
+                            provider.currentStartTime = null;
+                            provider.currentEndTime = null;
                             timeProvider.startTime = "";
                             timeProvider.endTime = "";
-
-                            // provider.fetchTimingGrid();
                             setState(() {
                               selectedDate = index;
                             });
-                            print(provider.currentFieldId);
                             await timeProvider.fetchTimeSlot(
                                 dates[index], provider.currentFieldId!);
                           },
@@ -296,20 +327,21 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                                 borderRadius: BorderRadius.circular(10)),
                             child: Container(
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                                 color: selectedDate == index
                                     ? primaryOrange
                                     : Colors.white,
                               ),
-                              width: 60.0,
-                              height: 50.0,
+                              width: 70.0,
+                              height: 60.0,
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
                                     DateFormat('dd').format(dates[index]),
                                     style: textStyle(
-                                        fontSize: 16,
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
                                         color: selectedDate == index
                                             ? Colors.white
                                             : Colors.black),
@@ -407,25 +439,25 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                           _buildInputField(
                             label: 'Customer Name',
                             icon: Icons.person,
+                            controller: customerNameController,
                             onChanged: (value) =>
                                 provider.currentBookingCustomerName = value,
-                            initialValue: provider.currentBookingCustomerName,
                           ),
                           SizedBox(height: 22),
                           _buildInputField(
                             label: 'Team Name',
                             icon: Icons.group,
+                            controller: teamNameController,
                             onChanged: (value) =>
                                 provider.currentBookingTeamName = value,
-                            initialValue: provider.currentBookingTeamName,
                           ),
                           SizedBox(height: 22),
                           _buildInputField(
                             label: 'Mobile Number',
                             icon: Icons.phone,
                             keyboardType: TextInputType.phone,
+                            controller: mobileController,
                             onChanged: (value) => provider.mobile = value,
-                            initialValue: provider.mobile,
                           ),
                         ],
                       ),
@@ -447,14 +479,13 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                     ),
                     onButtonClicked: () {
                       if (provider.isBookingLoading) return;
-                      if (timeProvider.startTime.isNotEmpty &&
-                          timeProvider.endTime.isNotEmpty) {
-                        provider.setStartAndEndTime(
-                          convertTimeToDateTime(
-                              dates[selectedDate], timeProvider.startTime),
-                          convertTimeToDateTime(
-                              dates[selectedDate], timeProvider.endTime),
-                        );
+                      // Check both provider and timeProvider for valid time slot selection
+                      if ((provider.currentStartTime == null ||
+                              provider.currentEndTime == null) ||
+                          (timeProvider.startTime.isEmpty ||
+                              timeProvider.endTime.isEmpty)) {
+                        Fluttertoast.showToast(msg: 'Please select time');
+                        return;
                       }
                       if (provider.currentFieldId == null) {
                         Fluttertoast.showToast(msg: 'Please select a field');
@@ -462,16 +493,6 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                       }
                       if (provider.currentDate == null) {
                         Fluttertoast.showToast(msg: 'Please select a date');
-                        return;
-                      }
-                      if (provider.currentStartTime == null ||
-                          timeProvider.startTime.isEmpty) {
-                        Fluttertoast.showToast(msg: 'Please select time');
-                        return;
-                      }
-                      if (provider.currentEndTime == null ||
-                          timeProvider.endTime.isEmpty) {
-                        Fluttertoast.showToast(msg: 'Please select time');
                         return;
                       }
                       if (provider.currentBookingCustomerName == null ||
@@ -492,6 +513,12 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
                             msg: 'Please enter valid mobile number ');
                         return;
                       }
+                      provider.setStartAndEndTime(
+                        convertTimeToDateTime(
+                            dates[selectedDate], timeProvider.startTime),
+                        convertTimeToDateTime(
+                            dates[selectedDate], timeProvider.endTime),
+                      );
                       provider.fetchBill(context);
                     },
                   ),
@@ -506,6 +533,7 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
   Widget _buildInputField({
     required String label,
     required IconData icon,
+    TextEditingController? controller,
     String? initialValue,
     TextInputType keyboardType = TextInputType.text,
     required Function(String) onChanged,
@@ -513,7 +541,7 @@ class _OfflineBookingPageState extends State<OfflineBookingPage> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: TextFormField(
-        initialValue: initialValue,
+        controller: controller,
         onChanged: onChanged,
         keyboardType: keyboardType,
         style: textStyle(

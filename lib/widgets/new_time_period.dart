@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/time_period_provider.dart';
 import '../utils/constants.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../providers/offline_booking_provider.dart';
 
 class NewTimePeriod extends StatefulWidget {
   const NewTimePeriod({
@@ -49,9 +50,37 @@ class _NewTimePeriodState extends State<NewTimePeriod>
     final provider = Provider.of<TimePeriodProvider>(context, listen: true);
 
     return provider.isTimeLoading
-        ? const Center(
-            child: CircularProgressIndicator(
-              color: primaryOrange,
+        ? Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.0),
+            child: GridView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                mainAxisSpacing: 14,
+                crossAxisSpacing: 14,
+                childAspectRatio: 1.3,
+              ),
+              itemCount: 6, // Show 6 skeletons
+              itemBuilder: (context, index) {
+                return Container(
+                  decoration: BoxDecoration(
+                    color: Colors.grey[300],
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  margin: EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+                  child: Center(
+                    child: Container(
+                      width: 60,
+                      height: 16,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[200],
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
           )
         : provider.timeSlots.isEmpty
@@ -64,9 +93,9 @@ class _NewTimePeriodState extends State<NewTimePeriod>
                   physics: NeverScrollableScrollPhysics(),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
-                    mainAxisSpacing: 14,
-                    crossAxisSpacing: 14,
-                    childAspectRatio: 1.3,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 16,
+                    childAspectRatio: 1.5,
                   ),
                   itemCount: provider.visibleTimeSlots.length,
                   itemBuilder: (context, parentIndex) {
@@ -75,7 +104,35 @@ class _NewTimePeriodState extends State<NewTimePeriod>
                     final isBooked = slot.isBooked;
                     return GestureDetector(
                       onTap: !isBooked && widget.isClickable!
-                          ? () => provider.toggleSlotSelection(slot)
+                          ? () {
+                              provider.toggleSlotSelection(slot);
+                              // After toggling, update OfflineBookingProvider with the selected time
+                              final timeProvider =
+                                  Provider.of<TimePeriodProvider>(context,
+                                      listen: false);
+                              final bookingProvider =
+                                  Provider.of<OfflineBookingProvider>(context,
+                                      listen: false);
+                              if (timeProvider.startTime.isNotEmpty &&
+                                  timeProvider.endTime.isNotEmpty) {
+                                // Convert to DateTime using widget.date and the selected time strings
+                                DateTime start = DateTime.parse(
+                                  '${widget.date.year.toString().padLeft(4, '0')}-'
+                                  '${widget.date.month.toString().padLeft(2, '0')}-'
+                                  '${widget.date.day.toString().padLeft(2, '0')} '
+                                  '${timeProvider.startTime}',
+                                );
+                                DateTime end = DateTime.parse(
+                                  '${widget.date.year.toString().padLeft(4, '0')}-'
+                                  '${widget.date.month.toString().padLeft(2, '0')}-'
+                                  '${widget.date.day.toString().padLeft(2, '0')} '
+                                  '${timeProvider.endTime}',
+                                );
+                                bookingProvider.setStartAndEndTime(start, end);
+                              } else {
+                                bookingProvider.setStartAndEndTime(null, null);
+                              }
+                            }
                           : null,
                       child: AnimatedContainer(
                         duration: Duration(milliseconds: 200),
@@ -85,7 +142,7 @@ class _NewTimePeriodState extends State<NewTimePeriod>
                               : isSelected
                                   ? primaryOrange
                                   : Colors.white,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(10),
                           boxShadow: [
                             if (isSelected)
                               BoxShadow(

@@ -20,8 +20,7 @@ class VendorServices {
     };
 
     // Make the POST request
-    Uri url = Uri.parse(
-        '${baseUrl}get_vendor_profile');
+    Uri url = Uri.parse('${baseUrl}get_vendor_profile');
     http.Response response = await http.post(url, body: requestBody);
 
     if (response.statusCode == 200) {
@@ -43,14 +42,9 @@ class VendorServices {
   }
 
   Future<FieldData> fetchFieldData(int fieldId, BuildContext context) async {
-    if (context.mounted) {
-      pushScreen(context,
-          screen: const FieldDetailsPage(), withNavBar: false);
-    }
-    final url = Uri.parse(
-        "${baseUrl}get_vendor_field_details");
+    final url = Uri.parse("${baseUrl}get_vendor_field_details");
     int? vendorId = await UserSimplePreference.getVendorId();
-    int? staffId= await UserSimplePreference.getSelectedStaffId();
+    int? staffId = await UserSimplePreference.getSelectedStaffId();
 
     final response = await http.post(url, body: {
       'field_id': fieldId.toString(),
@@ -78,10 +72,9 @@ class VendorServices {
     required int fieldId,
     required DateTime date,
   }) async {
-    const apiUrl =
-        '${baseUrl}get_vendor_field_timeslots_by_date';
+    const apiUrl = '${baseUrl}get_vendor_field_timeslots_by_date';
     int? vendorId = await UserSimplePreference.getVendorId();
-    int? staffId= await UserSimplePreference.getSelectedStaffId();
+    int? staffId = await UserSimplePreference.getSelectedStaffId();
 
     final requestBody = {
       'field_id': fieldId.toString(),
@@ -103,9 +96,8 @@ class VendorServices {
   }
 
   Future<void> deleteVendorField(int vendorId, int fieldId) async {
-    const apiUrl =
-        '${baseUrl}delete_vendor_field';
-    int? staffId= await UserSimplePreference.getSelectedStaffId();
+    const apiUrl = '${baseUrl}delete_vendor_field';
+    int? staffId = await UserSimplePreference.getSelectedStaffId();
 
     final response = await http.post(
       Uri.parse(apiUrl),
@@ -125,9 +117,8 @@ class VendorServices {
 
   //To get all fields
   Future<List<FieldData>> fetchAllFields(int vendorId) async {
-    final url = Uri.parse(
-        "${baseUrl}get_vendor_all_fields");
-    int? staffId= await UserSimplePreference.getSelectedStaffId();
+    final url = Uri.parse("${baseUrl}get_vendor_all_fields");
+    int? staffId = await UserSimplePreference.getSelectedStaffId();
 
     final response = await http.post(url, body: {
       'vendor_id': vendorId.toString(),
@@ -146,8 +137,7 @@ class VendorServices {
   //To get all amenities
 
   Future<List<Amenities>> fetchAmenities() async {
-    const apiUrl =
-        '${baseUrl}get_vendor_amenities';
+    const apiUrl = '${baseUrl}get_vendor_amenities';
     final response = await http.get(Uri.parse(apiUrl));
 
     if (response.statusCode == 200) {
